@@ -360,10 +360,11 @@ def extract_response(resp):
     return thinking_blocks, text_content, parsed_json
 
 
-def run_grader_pass(content_blocks, system_blocks, budget_tokens=10000, correction_guidance=None):
+def run_grader_pass(content_blocks, system_blocks, use_thinking=False, budget_tokens=10000, correction_guidance=None):
     """
-    Grader pass with extended thinking.
-    Thinking is incompatible with temperature, so temperature stays at default.
+    Grader pass. Phase 1 runs at temperature=0 (no thinking). Phase 3 re-grade
+    uses thinking for deeper reasoning with correction guidance.
+    Temperature and thinking cannot coexist (API constraint).
     """
     user_content = list(content_blocks)
 
@@ -378,14 +379,19 @@ def run_grader_pass(content_blocks, system_blocks, budget_tokens=10000, correcti
 
     user_content.append({"type": "text", "text": instruction})
 
-    resp = client.messages.create(
-        model=MODEL,
-        max_tokens=16000,
-        thinking={"type": "enabled", "budget_tokens": budget_tokens},
-        system=system_blocks,
-        messages=[{"role": "user", "content": user_content}],
-    )
+    kwargs = {
+        "model": MODEL,
+        "max_tokens": 16000,
+        "system": system_blocks,
+        "messages": [{"role": "user", "content": user_content}],
+    }
 
+    if use_thinking:
+        kwargs["thinking"] = {"type": "enabled", "budget_tokens": budget_tokens}
+    else:
+        kwargs["temperature"] = 0
+
+    resp = client.messages.create(**kwargs)
     return extract_response(resp)
 
 
@@ -508,17 +514,17 @@ def grade():
         pipeline_log = []
         ref_filenames = [entry["filename"] for entry in refs]
 
-        # --- Pass 1: Initial grading with thinking ---
+        # --- Pass 1: Initial grading at temperature=0 ---
         pipeline_log.append({
             "pass": 1,
             "label": "Initial Grading",
-            "description": "Grading with extended thinking enabled",
+            "description": "Grading at temperature=0 for deterministic output",
             "references_used": ref_filenames,
         })
 
         t0 = time.time()
         thinking_1, text_1, grading_1 = run_grader_pass(
-            all_content_blocks, system_blocks, budget_tokens=10000
+            all_content_blocks, system_blocks, use_thinking=False
         )
         elapsed_1 = round(time.time() - t0, 1)
 
@@ -566,6 +572,7 @@ def grade():
         t0 = time.time()
         thinking_3, text_3, grading_3 = run_grader_pass(
             all_content_blocks, system_blocks,
+            use_thinking=True,
             budget_tokens=12000,
             correction_guidance=correction_guidance,
         )
