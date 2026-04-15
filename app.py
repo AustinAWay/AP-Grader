@@ -17,6 +17,9 @@ import traceback
 import time
 from pathlib import Path
 
+import csv
+import io
+
 import fitz
 import anthropic
 from flask import Flask, render_template, request, jsonify
@@ -38,11 +41,12 @@ SCORED_SAMPLES_DIR = os.path.join(BASE_DIR, "scored_sample_responses")
 SAMPLE_INDEX_PATH = os.path.join(BASE_DIR, "sample_index.json")
 SYSTEM_PROMPT_PATH = os.path.join(BASE_DIR, "system_prompt.txt")
 
-ALLOWED_EXTENSIONS = {"pdf", "png", "jpg", "jpeg", "gif", "webp", "txt", "md"}
-IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
+IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp", "bmp", "tiff", "tif", "svg"}
+TEXT_EXTENSIONS = {"txt", "md", "csv", "tsv", "json", "xml", "html", "htm", "log", "ini", "cfg", "yaml", "yml"}
 MIME_MAP = {
     "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
-    "gif": "image/gif", "webp": "image/webp",
+    "gif": "image/gif", "webp": "image/webp", "bmp": "image/bmp",
+    "tiff": "image/tiff", "tif": "image/tiff", "svg": "image/svg+xml",
 }
 MAX_FILE_SIZE = 20 * 1024 * 1024
 
@@ -98,8 +102,74 @@ def extract_pdf_content(pdf_bytes, filename):
     return blocks
 
 
+def extract_docx_content(raw, filename):
+    """Extract text from a .docx file."""
+    from docx import Document as DocxDocument
+    doc = DocxDocument(io.BytesIO(raw))
+    paragraphs = [p.text for p in doc.paragraphs if p.text.strip()]
+    text = "\n".join(paragraphs)
+    if not text.strip():
+        for table in doc.tables:
+            for row in table.rows:
+                cells = [c.text.strip() for c in row.cells]
+                text += "\t".join(cells) + "\n"
+    return [{"type": "text", "text": f"<document filename=\"{filename}\">\n{text}\n</document>"}]
+
+
+def extract_pptx_content(raw, filename):
+    """Extract text from a .pptx file."""
+    from pptx import Presentation
+    prs = Presentation(io.BytesIO(raw))
+    slides_text = []
+    for i, slide in enumerate(prs.slides, 1):
+        parts = []
+        for shape in slide.shapes:
+            if shape.has_text_frame:
+                for para in shape.text_frame.paragraphs:
+                    t = para.text.strip()
+                    if t:
+                        parts.append(t)
+        if parts:
+            slides_text.append(f"[Slide {i}]\n" + "\n".join(parts))
+    text = "\n\n".join(slides_text)
+    return [{"type": "text", "text": f"<document filename=\"{filename}\">\n{text}\n</document>"}]
+
+
+def extract_xlsx_content(raw, filename):
+    """Extract text from a .xlsx/.xls file."""
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+    sheets_text = []
+    for sheet_name in wb.sheetnames:
+        ws = wb[sheet_name]
+        rows = []
+        for row in ws.iter_rows(values_only=True):
+            cells = [str(c) if c is not None else "" for c in row]
+            if any(cells):
+                rows.append("\t".join(cells))
+        if rows:
+            sheets_text.append(f"[Sheet: {sheet_name}]\n" + "\n".join(rows))
+    wb.close()
+    text = "\n\n".join(sheets_text)
+    return [{"type": "text", "text": f"<document filename=\"{filename}\">\n{text}\n</document>"}]
+
+
+def extract_rtf_content(raw, filename):
+    """Extract text from a .rtf file."""
+    from striprtf.striprtf import rtf_to_text
+    rtf_str = raw.decode("utf-8", errors="replace")
+    text = rtf_to_text(rtf_str)
+    return [{"type": "text", "text": f"<document filename=\"{filename}\">\n{text}\n</document>"}]
+
+
+def extract_csv_content(raw, filename):
+    """Extract text from a .csv/.tsv file."""
+    text = raw.decode("utf-8", errors="replace")
+    return [{"type": "text", "text": f"<document filename=\"{filename}\">\n{text}\n</document>"}]
+
+
 def process_uploaded_file(file_storage):
-    """Convert an uploaded file into content blocks for the API."""
+    """Convert any uploaded file into content blocks for the API."""
     filename = file_storage.filename or "unknown"
     ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
     raw = file_storage.read()
@@ -109,18 +179,66 @@ def process_uploaded_file(file_storage):
 
     if ext == "pdf":
         return extract_pdf_content(raw, filename)
-    elif ext in IMAGE_EXTENSIONS:
+
+    if ext in ("docx", "doc"):
+        if ext == "doc":
+            return _try_text_fallback(raw, filename, "Legacy .doc format — extracted as plain text")
+        return extract_docx_content(raw, filename)
+
+    if ext in ("pptx", "ppt"):
+        if ext == "ppt":
+            return _try_text_fallback(raw, filename, "Legacy .ppt format — extracted as plain text")
+        return extract_pptx_content(raw, filename)
+
+    if ext in ("xlsx", "xls"):
+        if ext == "xls":
+            return _try_text_fallback(raw, filename, "Legacy .xls format — extracted as plain text")
+        return extract_xlsx_content(raw, filename)
+
+    if ext == "rtf":
+        return extract_rtf_content(raw, filename)
+
+    if ext in ("csv", "tsv"):
+        return extract_csv_content(raw, filename)
+
+    if ext in IMAGE_EXTENSIONS:
         mime = MIME_MAP.get(ext, "image/png")
         b64 = base64.b64encode(raw).decode("ascii")
         return [
             {"type": "text", "text": f"[Image: {filename}]"},
             {"type": "image", "source": {"type": "base64", "media_type": mime, "data": b64}},
         ]
-    elif ext in ("txt", "md"):
+
+    if ext in TEXT_EXTENSIONS:
         text = raw.decode("utf-8", errors="replace")
         return [{"type": "text", "text": f"<document filename=\"{filename}\">\n{text}\n</document>"}]
-    else:
-        raise ValueError(f"Unsupported file type: {ext}")
+
+    return _try_text_fallback(raw, filename)
+
+
+def _try_text_fallback(raw, filename, note=None):
+    """Try to read as text; if that fails, send as image for vision."""
+    try:
+        text = raw.decode("utf-8")
+        if text.strip() and len([c for c in text[:500] if c.isprintable() or c in '\n\r\t']) > len(text[:500]) * 0.8:
+            prefix = f"[{note}]\n" if note else ""
+            return [{"type": "text", "text": f"<document filename=\"{filename}\">\n{prefix}{text}\n</document>"}]
+    except (UnicodeDecodeError, ValueError):
+        pass
+
+    try:
+        text = raw.decode("latin-1")
+        if text.strip() and len([c for c in text[:500] if c.isprintable() or c in '\n\r\t']) > len(text[:500]) * 0.7:
+            prefix = f"[{note}]\n" if note else "[Decoded as Latin-1]\n"
+            return [{"type": "text", "text": f"<document filename=\"{filename}\">\n{prefix}{text}\n</document>"}]
+    except (UnicodeDecodeError, ValueError):
+        pass
+
+    b64 = base64.b64encode(raw).decode("ascii")
+    return [
+        {"type": "text", "text": f"[Binary file: {filename} — sent as image for visual inspection]"},
+        {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": b64}},
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -345,9 +463,6 @@ def grade():
         for f in files:
             if f.filename == "":
                 continue
-            ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
-            if ext not in ALLOWED_EXTENSIONS:
-                return jsonify({"error": f"Unsupported file type: {f.filename}"}), 400
             blocks = process_uploaded_file(f)
             all_content_blocks.extend(blocks)
 
