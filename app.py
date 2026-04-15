@@ -379,8 +379,8 @@ def collect_stream(stream):
     return thinking_blocks, text_content, parsed_json
 
 
-def run_grader_pass(content_blocks, system_blocks, budget_tokens=16000, correction_guidance=None):
-    """Grader pass with extended thinking. Uses streaming to avoid HTTP timeouts."""
+def run_grader_pass(content_blocks, system_blocks, correction_guidance=None):
+    """Grader pass with adaptive thinking (no budget cap). Uses streaming to avoid HTTP timeouts."""
     user_content = list(content_blocks)
 
     instruction = "Grade the student response(s) against the rubric provided. Return your assessment as JSON matching the schema specified in your instructions."
@@ -396,8 +396,8 @@ def run_grader_pass(content_blocks, system_blocks, budget_tokens=16000, correcti
 
     stream = client.messages.stream(
         model=MODEL,
-        max_tokens=32000,
-        thinking={"type": "enabled", "budget_tokens": budget_tokens},
+        max_tokens=128000,
+        thinking={"type": "adaptive"},
         system=system_blocks,
         messages=[{"role": "user", "content": user_content}],
     )
@@ -406,7 +406,7 @@ def run_grader_pass(content_blocks, system_blocks, budget_tokens=16000, correcti
 
 
 def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
-    """Reviewer pass with extended thinking. Uses streaming to avoid HTTP timeouts."""
+    """Reviewer pass with adaptive thinking (no budget cap). Uses streaming to avoid HTTP timeouts."""
     review_instruction = (
         "You are a senior AP Human Geography scoring reviewer. Your job is to audit a grading assessment "
         "for accuracy. You have the original rubric, student response, scored sample references, and the "
@@ -447,8 +447,8 @@ def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
 
     stream = client.messages.stream(
         model=MODEL,
-        max_tokens=32000,
-        thinking={"type": "enabled", "budget_tokens": 16000},
+        max_tokens=128000,
+        thinking={"type": "adaptive"},
         system=reviewer_system,
         messages=[{"role": "user", "content": user_content}],
     )
@@ -530,13 +530,13 @@ def grade():
         pipeline_log.append({
             "pass": 1,
             "label": "Initial Grading",
-            "description": "Grading with extended thinking (budget: 16K tokens)",
+            "description": "Grading with adaptive thinking (uncapped)",
             "references_used": ref_filenames,
         })
 
         t0 = time.time()
         thinking_1, text_1, grading_1 = run_grader_pass(
-            all_content_blocks, system_blocks, budget_tokens=16000
+            all_content_blocks, system_blocks
         )
         elapsed_1 = round(time.time() - t0, 1)
 
@@ -552,7 +552,7 @@ def grade():
         pipeline_log.append({
             "pass": 2,
             "label": "Verification Review",
-            "description": "Reviewing with extended thinking (budget: 16K tokens), full references",
+            "description": "Reviewing with adaptive thinking (uncapped), full references",
         })
 
         grading_json_str = json.dumps(grading_1, indent=2)
@@ -578,14 +578,13 @@ def grade():
         pipeline_log.append({
             "pass": 3,
             "label": "Corrected Re-grade",
-            "description": "Re-grading with extended thinking (budget: 16K tokens) and reviewer corrections",
+            "description": "Re-grading with adaptive thinking (uncapped) and reviewer corrections",
             "correction_guidance": correction_guidance,
         })
 
         t0 = time.time()
         thinking_3, text_3, grading_3 = run_grader_pass(
             all_content_blocks, system_blocks,
-            budget_tokens=16000,
             correction_guidance=correction_guidance,
         )
         elapsed_3 = round(time.time() - t0, 1)
