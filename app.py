@@ -341,42 +341,50 @@ def run_selector(content_blocks):
 # Three-pass grading pipeline
 # ---------------------------------------------------------------------------
 
-def collect_stream(stream):
-    """Collect thinking blocks and text from a streaming response."""
-    thinking_blocks = []
-    text_parts = []
-    current_thinking = []
+def collect_stream(stream_fn, max_retries=2):
+    """Collect thinking blocks and text from a streaming response, with retry on connection errors."""
+    for attempt in range(max_retries + 1):
+        try:
+            thinking_blocks = []
+            text_parts = []
+            current_thinking = []
 
-    with stream as s:
-        for event in s:
-            if event.type == "content_block_start":
-                if hasattr(event.content_block, "type"):
-                    if event.content_block.type == "thinking":
-                        current_thinking = []
-                    elif event.content_block.type == "text":
+            with stream_fn() as s:
+                for event in s:
+                    if event.type == "content_block_start":
+                        if hasattr(event.content_block, "type"):
+                            if event.content_block.type == "thinking":
+                                current_thinking = []
+                    elif event.type == "content_block_delta":
+                        if hasattr(event.delta, "thinking"):
+                            current_thinking.append(event.delta.thinking)
+                        elif hasattr(event.delta, "text"):
+                            text_parts.append(event.delta.text)
+                    elif event.type == "content_block_stop":
+                        if current_thinking:
+                            thinking_blocks.append("".join(current_thinking))
+                            current_thinking = []
+
+            text_content = "".join(text_parts).strip() if text_parts else None
+
+            parsed_json = None
+            if text_content:
+                match = re.search(r"\{.*\}", text_content, re.DOTALL)
+                if match:
+                    try:
+                        parsed_json = json.loads(match.group())
+                    except json.JSONDecodeError:
                         pass
-            elif event.type == "content_block_delta":
-                if hasattr(event.delta, "thinking"):
-                    current_thinking.append(event.delta.thinking)
-                elif hasattr(event.delta, "text"):
-                    text_parts.append(event.delta.text)
-            elif event.type == "content_block_stop":
-                if current_thinking:
-                    thinking_blocks.append("".join(current_thinking))
-                    current_thinking = []
 
-    text_content = "".join(text_parts).strip() if text_parts else None
+            return thinking_blocks, text_content, parsed_json
 
-    parsed_json = None
-    if text_content:
-        match = re.search(r"\{.*\}", text_content, re.DOTALL)
-        if match:
-            try:
-                parsed_json = json.loads(match.group())
-            except json.JSONDecodeError:
-                pass
-
-    return thinking_blocks, text_content, parsed_json
+        except (ConnectionError, OSError, anthropic.APIConnectionError) as e:
+            if attempt < max_retries:
+                wait = 3 * (attempt + 1)
+                print(f"[Retry {attempt + 1}/{max_retries}] Connection error: {e}. Retrying in {wait}s...")
+                time.sleep(wait)
+            else:
+                raise
 
 
 def run_grader_pass(content_blocks, system_blocks, correction_guidance=None):
@@ -394,15 +402,16 @@ def run_grader_pass(content_blocks, system_blocks, correction_guidance=None):
 
     user_content.append({"type": "text", "text": instruction})
 
-    stream = client.messages.stream(
-        model=MODEL,
-        max_tokens=48000,
-        thinking={"type": "enabled", "budget_tokens": 32000},
-        system=system_blocks,
-        messages=[{"role": "user", "content": user_content}],
-    )
+    def make_stream():
+        return client.messages.stream(
+            model=MODEL,
+            max_tokens=48000,
+            thinking={"type": "enabled", "budget_tokens": 32000},
+            system=system_blocks,
+            messages=[{"role": "user", "content": user_content}],
+        )
 
-    return collect_stream(stream)
+    return collect_stream(make_stream)
 
 
 def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
@@ -445,15 +454,16 @@ def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
                 "the student response, and the scored sample references. Return JSON."
     })
 
-    stream = client.messages.stream(
-        model=MODEL,
-        max_tokens=48000,
-        thinking={"type": "enabled", "budget_tokens": 32000},
-        system=reviewer_system,
-        messages=[{"role": "user", "content": user_content}],
-    )
+    def make_stream():
+        return client.messages.stream(
+            model=MODEL,
+            max_tokens=48000,
+            thinking={"type": "enabled", "budget_tokens": 32000},
+            system=reviewer_system,
+            messages=[{"role": "user", "content": user_content}],
+        )
 
-    return collect_stream(stream)
+    return collect_stream(make_stream)
 
 
 def build_correction_guidance(review_result):
