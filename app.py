@@ -311,9 +311,10 @@ def select_references(selector_result, sample_index):
 
 
 def run_selector(content_blocks):
-    """Call 1: fast topic identification."""
+    """Call 0: fast topic identification via streaming."""
     try:
-        resp = client.messages.create(
+        text_parts = []
+        with client.messages.stream(
             model=MODEL,
             max_tokens=500,
             system=(
@@ -323,8 +324,11 @@ def run_selector(content_blocks):
                 "Return ONLY valid JSON: {\"units\": [int], \"concepts\": [str], \"question_type\": str}"
             ),
             messages=[{"role": "user", "content": content_blocks}],
-        )
-        text = resp.content[0].text.strip()
+        ) as stream:
+            for event in stream:
+                if event.type == "content_block_delta" and hasattr(event.delta, "text"):
+                    text_parts.append(event.delta.text)
+        text = "".join(text_parts).strip()
         match = re.search(r"\{.*\}", text, re.DOTALL)
         if match:
             return json.loads(match.group())
@@ -337,16 +341,31 @@ def run_selector(content_blocks):
 # Three-pass grading pipeline
 # ---------------------------------------------------------------------------
 
-def extract_response(resp):
-    """Extract thinking blocks and text/JSON from an API response."""
+def collect_stream(stream):
+    """Collect thinking blocks and text from a streaming response."""
     thinking_blocks = []
-    text_content = None
+    text_parts = []
+    current_thinking = []
 
-    for block in resp.content:
-        if block.type == "thinking":
-            thinking_blocks.append(block.thinking)
-        elif block.type == "text":
-            text_content = block.text.strip()
+    with stream as s:
+        for event in s:
+            if event.type == "content_block_start":
+                if hasattr(event.content_block, "type"):
+                    if event.content_block.type == "thinking":
+                        current_thinking = []
+                    elif event.content_block.type == "text":
+                        pass
+            elif event.type == "content_block_delta":
+                if hasattr(event.delta, "thinking"):
+                    current_thinking.append(event.delta.thinking)
+                elif hasattr(event.delta, "text"):
+                    text_parts.append(event.delta.text)
+            elif event.type == "content_block_stop":
+                if current_thinking:
+                    thinking_blocks.append("".join(current_thinking))
+                    current_thinking = []
+
+    text_content = "".join(text_parts).strip() if text_parts else None
 
     parsed_json = None
     if text_content:
@@ -361,10 +380,7 @@ def extract_response(resp):
 
 
 def run_grader_pass(content_blocks, system_blocks, budget_tokens=16000, correction_guidance=None):
-    """
-    Grader pass with extended thinking at maximum budget.
-    All passes use thinking for deepest reasoning.
-    """
+    """Grader pass with extended thinking. Uses streaming to avoid HTTP timeouts."""
     user_content = list(content_blocks)
 
     instruction = "Grade the student response(s) against the rubric provided. Return your assessment as JSON matching the schema specified in your instructions."
@@ -378,7 +394,7 @@ def run_grader_pass(content_blocks, system_blocks, budget_tokens=16000, correcti
 
     user_content.append({"type": "text", "text": instruction})
 
-    resp = client.messages.create(
+    stream = client.messages.stream(
         model=MODEL,
         max_tokens=32000,
         thinking={"type": "enabled", "budget_tokens": budget_tokens},
@@ -386,14 +402,11 @@ def run_grader_pass(content_blocks, system_blocks, budget_tokens=16000, correcti
         messages=[{"role": "user", "content": user_content}],
     )
 
-    return extract_response(resp)
+    return collect_stream(stream)
 
 
 def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
-    """
-    Reviewer pass with extended thinking at maximum budget.
-    Gets the full system prompt + scored sample references + uploaded documents.
-    """
+    """Reviewer pass with extended thinking. Uses streaming to avoid HTTP timeouts."""
     review_instruction = (
         "You are a senior AP Human Geography scoring reviewer. Your job is to audit a grading assessment "
         "for accuracy. You have the original rubric, student response, scored sample references, and the "
@@ -432,7 +445,7 @@ def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
                 "the student response, and the scored sample references. Return JSON."
     })
 
-    resp = client.messages.create(
+    stream = client.messages.stream(
         model=MODEL,
         max_tokens=32000,
         thinking={"type": "enabled", "budget_tokens": 16000},
@@ -440,8 +453,7 @@ def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
         messages=[{"role": "user", "content": user_content}],
     )
 
-    thinking_blocks, text_content, parsed = extract_response(resp)
-    return thinking_blocks, text_content, parsed
+    return collect_stream(stream)
 
 
 def build_correction_guidance(review_result):
