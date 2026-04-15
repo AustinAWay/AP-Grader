@@ -27,7 +27,8 @@
 
     <div class="loading" id="loading">
         <span class="spinner"></span>
-        <span id="loadingText">Grading&hellip; this may take a few minutes.</span>
+        <span id="loadingText">Starting...</span>
+        <div class="status-log" id="statusLog"></div>
     </div>
 
     <div class="error-msg" id="errorMsg"></div>
@@ -98,12 +99,15 @@ function renderFileList() {
     gradeBtn.disabled = selectedFiles.length === 0;
 }
 
+const statusLog = document.getElementById("statusLog");
+
 gradeBtn.addEventListener("click", async () => {
     if (selectedFiles.length === 0) return;
 
     gradeBtn.disabled = true;
     loading.classList.add("visible");
-    loadingText.textContent = "Running grading pipeline\u2026 this involves multiple passes and may take a few minutes.";
+    loadingText.textContent = "Uploading files...";
+    statusLog.innerHTML = "";
     errorMsg.classList.remove("visible");
     resultsDiv.classList.remove("visible");
     resultsDiv.innerHTML = "";
@@ -113,29 +117,89 @@ gradeBtn.addEventListener("click", async () => {
 
     try {
         const resp = await fetch("/grade", { method: "POST", body: formData });
-        const data = await resp.json();
 
-        if (!resp.ok || data.error) {
-            showError(data.error || "Unknown error");
-            return;
-        }
+        if (resp.headers.get("content-type")?.includes("text/event-stream")) {
+            const reader = resp.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = "";
 
-        if (data.context_sufficient === false) {
-            renderMissingContext(data.missing_context || "Additional documents are needed.");
-        } else if (data.parts) {
-            renderResults(data);
-        } else if (data.raw_text) {
-            renderRawText(data.raw_text);
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                buffer += decoder.decode(value, { stream: true });
+
+                const lines = buffer.split("\n");
+                buffer = lines.pop();
+
+                let eventType = null;
+                for (const line of lines) {
+                    if (line.startsWith("event: ")) {
+                        eventType = line.slice(7).trim();
+                    } else if (line.startsWith("data: ") && eventType) {
+                        try {
+                            const data = JSON.parse(line.slice(6));
+                            handleSSE(eventType, data);
+                        } catch (e) {}
+                        eventType = null;
+                    }
+                }
+            }
         } else {
-            renderRawText(JSON.stringify(data, null, 2));
+            const data = await resp.json();
+            if (!resp.ok || data.error) {
+                showError(data.error || "Unknown error");
+            } else {
+                handleResult(data);
+            }
         }
     } catch (e) {
-        showError("Network error: " + e.message);
+        showError("Connection error: " + e.message);
     } finally {
         loading.classList.remove("visible");
         gradeBtn.disabled = selectedFiles.length === 0;
     }
 });
+
+function handleSSE(eventType, data) {
+    if (eventType === "status") {
+        loadingText.textContent = data.message || "Working...";
+        addStatusEntry(data.message);
+
+        if (data.references) {
+            const refNames = data.references.map(r => {
+                const p = r.replace('.md','').split('_');
+                return `${p[0]} ${(p[1]||'').replace('set','Set ')} ${(p[2]||'').toUpperCase().replace('Q','Q')}`;
+            });
+            addStatusEntry("References: " + refNames.join(", "), "ref");
+        }
+    } else if (eventType === "result") {
+        handleResult(data);
+    } else if (eventType === "error") {
+        loading.classList.remove("visible");
+        showError(data.message || "An error occurred");
+    }
+}
+
+function addStatusEntry(msg, cls) {
+    const el = document.createElement("div");
+    el.className = "status-entry" + (cls ? " " + cls : "");
+    el.textContent = msg;
+    statusLog.appendChild(el);
+    statusLog.scrollTop = statusLog.scrollHeight;
+}
+
+function handleResult(data) {
+    loading.classList.remove("visible");
+    if (data.context_sufficient === false) {
+        renderMissingContext(data.missing_context || "Additional documents are needed.");
+    } else if (data.parts) {
+        renderResults(data);
+    } else if (data.raw_text) {
+        renderRawText(data.raw_text);
+    } else {
+        renderRawText(JSON.stringify(data, null, 2));
+    }
+}
 
 function showError(msg) {
     errorMsg.textContent = msg;

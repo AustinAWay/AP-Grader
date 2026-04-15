@@ -162,6 +162,37 @@ header .subtitle {
     to { transform: rotate(360deg); }
 }
 
+.status-log {
+    margin-top: 16px;
+    text-align: left;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.status-entry {
+    font-size: 13px;
+    color: #6b7280;
+    padding: 4px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.status-entry::before {
+    content: "\2713  ";
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.status-entry.ref {
+    font-size: 12px;
+    color: #9ca3af;
+    padding-left: 20px;
+}
+
+.status-entry.ref::before {
+    content: "";
+}
+
 /* Results */
 .results {
     display: none;

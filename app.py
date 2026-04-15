@@ -22,7 +22,7 @@ import io
 
 import fitz
 import anthropic
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, Response, stream_with_context
 
 dotenv_path = Path(__file__).resolve().parent / ".env"
 if dotenv_path.exists():
@@ -488,6 +488,11 @@ def index():
     return render_template("index.html")
 
 
+def sse_event(event_type, data):
+    """Format a server-sent event."""
+    return f"event: {event_type}\ndata: {json.dumps(data)}\n\n"
+
+
 @app.route("/grade", methods=["POST"])
 def grade():
     files = request.files.getlist("files")
@@ -501,108 +506,135 @@ def grade():
                 continue
             blocks = process_uploaded_file(f)
             all_content_blocks.extend(blocks)
-
-        if not all_content_blocks:
-            return jsonify({"error": "No processable content found in uploaded files"}), 400
-
-        system_prompt = load_system_prompt()
-        sample_index = load_sample_index()
-
-        text_only_blocks = [b for b in all_content_blocks if b.get("type") == "text"]
-        selector_result = run_selector(text_only_blocks if text_only_blocks else all_content_blocks)
-
-        refs = select_references(selector_result, sample_index)
-        ref_texts = []
-        for entry in refs:
-            content = load_sample_file(entry["filename"])
-            ref_texts.append(f"--- Reference: {entry['filename']} ---\n{content}")
-        reference_text = "\n\n".join(ref_texts)
-
-        system_blocks = [
-            {"type": "text", "text": system_prompt},
-            {"type": "text", "text": f"<scored_sample_references>\n{reference_text}\n</scored_sample_references>"},
-        ]
-
-        pipeline_log = []
-        ref_filenames = [entry["filename"] for entry in refs]
-
-        # --- Pass 1: Initial grading with thinking ---
-        pipeline_log.append({
-            "pass": 1,
-            "label": "Initial Grading",
-            "description": "Grading with adaptive thinking (uncapped)",
-            "references_used": ref_filenames,
-        })
-
-        t0 = time.time()
-        thinking_1, text_1, grading_1 = run_grader_pass(
-            all_content_blocks, system_blocks
-        )
-        elapsed_1 = round(time.time() - t0, 1)
-
-        pipeline_log[-1]["thinking"] = thinking_1
-        pipeline_log[-1]["elapsed_seconds"] = elapsed_1
-
-        if not grading_1:
-            result = grading_1 or {"raw_text": text_1 or "No response from grader"}
-            result["_pipeline"] = pipeline_log
-            return jsonify(result)
-
-        # --- Pass 2: Verification review with thinking ---
-        pipeline_log.append({
-            "pass": 2,
-            "label": "Verification Review",
-            "description": "Reviewing with adaptive thinking (uncapped), full references",
-        })
-
-        grading_json_str = json.dumps(grading_1, indent=2)
-        t0 = time.time()
-        thinking_2, review_text, review_result = run_reviewer_pass(
-            grading_json_str, all_content_blocks, system_blocks
-        )
-        elapsed_2 = round(time.time() - t0, 1)
-
-        pipeline_log[-1]["thinking"] = thinking_2
-        pipeline_log[-1]["review_output"] = review_text
-        pipeline_log[-1]["elapsed_seconds"] = elapsed_2
-
-        errors_found = review_result and review_result.get("errors_found", False)
-
-        if not errors_found:
-            pipeline_log[-1]["verdict"] = "No errors found — using initial grading"
-            grading_1["_pipeline"] = pipeline_log
-            return jsonify(grading_1)
-
-        # --- Pass 3: Re-grade with correction guidance + thinking ---
-        correction_guidance = build_correction_guidance(review_result)
-        pipeline_log.append({
-            "pass": 3,
-            "label": "Corrected Re-grade",
-            "description": "Re-grading with adaptive thinking (uncapped) and reviewer corrections",
-            "correction_guidance": correction_guidance,
-        })
-
-        t0 = time.time()
-        thinking_3, text_3, grading_3 = run_grader_pass(
-            all_content_blocks, system_blocks,
-            correction_guidance=correction_guidance,
-        )
-        elapsed_3 = round(time.time() - t0, 1)
-
-        pipeline_log[-1]["thinking"] = thinking_3
-        pipeline_log[-1]["elapsed_seconds"] = elapsed_3
-
-        final = grading_3 or {"raw_text": text_3 or "No response from re-grade"}
-        final["_pipeline"] = pipeline_log
-        return jsonify(final)
-
-    except anthropic.APIError as e:
-        return jsonify({"error": f"API error: {str(e)}"}), 502
-    except json.JSONDecodeError:
-        return jsonify({"error": "Failed to parse grading response as JSON"}), 500
     except Exception as e:
-        traceback.print_exc()
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error": f"File processing error: {str(e)}"}), 400
+
+    if not all_content_blocks:
+        return jsonify({"error": "No processable content found in uploaded files"}), 400
+
+    def generate():
+        try:
+            yield sse_event("status", {"step": "setup", "message": "Processing uploaded documents..."})
+
+            system_prompt = load_system_prompt()
+            sample_index = load_sample_index()
+
+            yield sse_event("status", {"step": "selector", "message": "Identifying question topic and selecting references..."})
+
+            text_only_blocks = [b for b in all_content_blocks if b.get("type") == "text"]
+            selector_result = run_selector(text_only_blocks if text_only_blocks else all_content_blocks)
+
+            refs = select_references(selector_result, sample_index)
+            ref_filenames = [entry["filename"] for entry in refs]
+            ref_texts = []
+            for entry in refs:
+                content = load_sample_file(entry["filename"])
+                ref_texts.append(f"--- Reference: {entry['filename']} ---\n{content}")
+            reference_text = "\n\n".join(ref_texts)
+
+            system_blocks = [
+                {"type": "text", "text": system_prompt},
+                {"type": "text", "text": f"<scored_sample_references>\n{reference_text}\n</scored_sample_references>"},
+            ]
+
+            yield sse_event("status", {
+                "step": "references",
+                "message": f"Selected {len(refs)} scored sample references",
+                "references": ref_filenames,
+            })
+
+            pipeline_log = []
+
+            # --- Pass 1 ---
+            yield sse_event("status", {"step": "pass1_start", "message": "Pass 1/2: Grading with extended thinking... (this takes 1-3 minutes)"})
+
+            pipeline_log.append({
+                "pass": 1, "label": "Initial Grading",
+                "description": "Grading with extended thinking (32K budget)",
+                "references_used": ref_filenames,
+            })
+
+            t0 = time.time()
+            thinking_1, text_1, grading_1 = run_grader_pass(all_content_blocks, system_blocks)
+            elapsed_1 = round(time.time() - t0, 1)
+
+            pipeline_log[-1]["thinking"] = thinking_1
+            pipeline_log[-1]["elapsed_seconds"] = elapsed_1
+
+            yield sse_event("status", {"step": "pass1_done", "message": f"Pass 1 complete ({elapsed_1}s)"})
+
+            if not grading_1:
+                result = {"raw_text": text_1 or "No response from grader"}
+                result["_pipeline"] = pipeline_log
+                yield sse_event("result", result)
+                return
+
+            # --- Pass 2 ---
+            yield sse_event("status", {"step": "pass2_start", "message": "Pass 2/2: Reviewing for errors with extended thinking... (1-3 minutes)"})
+
+            pipeline_log.append({
+                "pass": 2, "label": "Verification Review",
+                "description": "Reviewing with extended thinking (32K budget), full references",
+            })
+
+            grading_json_str = json.dumps(grading_1, indent=2)
+            t0 = time.time()
+            thinking_2, review_text, review_result = run_reviewer_pass(
+                grading_json_str, all_content_blocks, system_blocks
+            )
+            elapsed_2 = round(time.time() - t0, 1)
+
+            pipeline_log[-1]["thinking"] = thinking_2
+            pipeline_log[-1]["review_output"] = review_text
+            pipeline_log[-1]["elapsed_seconds"] = elapsed_2
+
+            errors_found = review_result and review_result.get("errors_found", False)
+
+            if not errors_found:
+                yield sse_event("status", {"step": "pass2_done", "message": f"Pass 2 complete ({elapsed_2}s) — no errors found"})
+                pipeline_log[-1]["verdict"] = "No errors found — using initial grading"
+                grading_1["_pipeline"] = pipeline_log
+                yield sse_event("result", grading_1)
+                return
+
+            # --- Pass 3 ---
+            yield sse_event("status", {"step": "pass3_start", "message": f"Pass 2 found errors ({elapsed_2}s). Running Pass 3: corrected re-grade... (1-3 minutes)"})
+
+            correction_guidance = build_correction_guidance(review_result)
+            pipeline_log.append({
+                "pass": 3, "label": "Corrected Re-grade",
+                "description": "Re-grading with extended thinking and reviewer corrections",
+                "correction_guidance": correction_guidance,
+            })
+
+            t0 = time.time()
+            thinking_3, text_3, grading_3 = run_grader_pass(
+                all_content_blocks, system_blocks, correction_guidance=correction_guidance,
+            )
+            elapsed_3 = round(time.time() - t0, 1)
+
+            pipeline_log[-1]["thinking"] = thinking_3
+            pipeline_log[-1]["elapsed_seconds"] = elapsed_3
+
+            yield sse_event("status", {"step": "pass3_done", "message": f"Pass 3 complete ({elapsed_3}s)"})
+
+            final = grading_3 or {"raw_text": text_3 or "No response from re-grade"}
+            final["_pipeline"] = pipeline_log
+            yield sse_event("result", final)
+
+        except anthropic.APIError as e:
+            yield sse_event("error", {"message": f"Claude API error: {str(e)}"})
+        except json.JSONDecodeError as e:
+            yield sse_event("error", {"message": f"Failed to parse grading response: {str(e)}"})
+        except Exception as e:
+            traceback.print_exc()
+            yield sse_event("error", {"message": f"Server error: {str(e)}"})
+
+    return Response(
+        stream_with_context(generate()),
+        mimetype="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 if __name__ == "__main__":
