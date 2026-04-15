@@ -387,8 +387,8 @@ def collect_stream(stream_fn, max_retries=2):
                 raise
 
 
-def run_grader_pass(content_blocks, system_blocks, correction_guidance=None):
-    """Grader pass with adaptive thinking (no budget cap). Uses streaming to avoid HTTP timeouts."""
+def run_grader_pass(content_blocks, system_blocks, use_thinking=True, correction_guidance=None):
+    """Grader pass. Thinking can be toggled on/off. Uses streaming to avoid HTTP timeouts."""
     user_content = list(content_blocks)
 
     instruction = "Grade the student response(s) against the rubric provided. Return your assessment as JSON matching the schema specified in your instructions."
@@ -403,19 +403,24 @@ def run_grader_pass(content_blocks, system_blocks, correction_guidance=None):
     user_content.append({"type": "text", "text": instruction})
 
     def make_stream():
-        return client.messages.stream(
-            model=MODEL,
-            max_tokens=32000,
-            thinking={"type": "enabled", "budget_tokens": 16000},
-            system=system_blocks,
-            messages=[{"role": "user", "content": user_content}],
-        )
+        kwargs = {
+            "model": MODEL,
+            "system": system_blocks,
+            "messages": [{"role": "user", "content": user_content}],
+        }
+        if use_thinking:
+            kwargs["max_tokens"] = 32000
+            kwargs["thinking"] = {"type": "enabled", "budget_tokens": 16000}
+        else:
+            kwargs["max_tokens"] = 16000
+            kwargs["temperature"] = 0
+        return client.messages.stream(**kwargs)
 
     return collect_stream(make_stream)
 
 
-def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
-    """Reviewer pass with extended thinking (32K budget). Uses streaming to avoid HTTP timeouts."""
+def run_reviewer_pass(grading_json_str, content_blocks, system_blocks, use_thinking=True):
+    """Reviewer pass. Thinking can be toggled on/off. Uses streaming to avoid HTTP timeouts."""
     review_instruction = (
         "You are a senior AP Human Geography scoring reviewer. Your job is to audit a grading assessment "
         "for accuracy. You have the original rubric, student response, scored sample references, and the "
@@ -455,13 +460,18 @@ def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
     })
 
     def make_stream():
-        return client.messages.stream(
-            model=MODEL,
-            max_tokens=32000,
-            thinking={"type": "enabled", "budget_tokens": 16000},
-            system=reviewer_system,
-            messages=[{"role": "user", "content": user_content}],
-        )
+        kwargs = {
+            "model": MODEL,
+            "system": reviewer_system,
+            "messages": [{"role": "user", "content": user_content}],
+        }
+        if use_thinking:
+            kwargs["max_tokens"] = 32000
+            kwargs["thinking"] = {"type": "enabled", "budget_tokens": 16000}
+        else:
+            kwargs["max_tokens"] = 8000
+            kwargs["temperature"] = 0
+        return client.messages.stream(**kwargs)
 
     return collect_stream(make_stream)
 
@@ -509,6 +519,8 @@ def grade():
     if not files or all(f.filename == "" for f in files):
         return jsonify({"error": "No files uploaded"}), 400
 
+    use_thinking = request.form.get("thinking", "on") == "on"
+
     try:
         all_content_blocks = []
         for f in files:
@@ -554,18 +566,22 @@ def grade():
             })
 
             pipeline_log = []
+            mode_label = "extended thinking" if use_thinking else "temperature=0 (no thinking)"
+            time_hint = "(1-3 minutes)" if use_thinking else "(30-60 seconds)"
 
             # --- Pass 1 ---
-            yield sse_event("status", {"step": "pass1_start", "message": "Pass 1/2: Grading with extended thinking... (this takes 1-3 minutes)"})
+            yield sse_event("status", {"step": "pass1_start", "message": f"Pass 1/2: Grading with {mode_label}... {time_hint}"})
 
             pipeline_log.append({
                 "pass": 1, "label": "Initial Grading",
-                "description": "Grading with extended thinking (32K budget)",
+                "description": f"Grading with {mode_label}",
                 "references_used": ref_filenames,
             })
 
             t0 = time.time()
-            thinking_1, text_1, grading_1 = run_grader_pass(all_content_blocks, system_blocks)
+            thinking_1, text_1, grading_1 = run_grader_pass(
+                all_content_blocks, system_blocks, use_thinking=use_thinking
+            )
             elapsed_1 = round(time.time() - t0, 1)
 
             pipeline_log[-1]["thinking"] = thinking_1
@@ -580,17 +596,17 @@ def grade():
                 return
 
             # --- Pass 2 ---
-            yield sse_event("status", {"step": "pass2_start", "message": "Pass 2/2: Reviewing for errors with extended thinking... (1-3 minutes)"})
+            yield sse_event("status", {"step": "pass2_start", "message": f"Pass 2/2: Reviewing with {mode_label}... {time_hint}"})
 
             pipeline_log.append({
                 "pass": 2, "label": "Verification Review",
-                "description": "Reviewing with extended thinking (32K budget), full references",
+                "description": f"Reviewing with {mode_label}, full references",
             })
 
             grading_json_str = json.dumps(grading_1, indent=2)
             t0 = time.time()
             thinking_2, review_text, review_result = run_reviewer_pass(
-                grading_json_str, all_content_blocks, system_blocks
+                grading_json_str, all_content_blocks, system_blocks, use_thinking=use_thinking
             )
             elapsed_2 = round(time.time() - t0, 1)
 
@@ -608,18 +624,19 @@ def grade():
                 return
 
             # --- Pass 3 ---
-            yield sse_event("status", {"step": "pass3_start", "message": f"Pass 2 found errors ({elapsed_2}s). Running Pass 3: corrected re-grade... (1-3 minutes)"})
+            yield sse_event("status", {"step": "pass3_start", "message": f"Pass 2 found errors ({elapsed_2}s). Running Pass 3: corrected re-grade with {mode_label}... {time_hint}"})
 
             correction_guidance = build_correction_guidance(review_result)
             pipeline_log.append({
                 "pass": 3, "label": "Corrected Re-grade",
-                "description": "Re-grading with extended thinking and reviewer corrections",
+                "description": f"Re-grading with {mode_label} and reviewer corrections",
                 "correction_guidance": correction_guidance,
             })
 
             t0 = time.time()
             thinking_3, text_3, grading_3 = run_grader_pass(
-                all_content_blocks, system_blocks, correction_guidance=correction_guidance,
+                all_content_blocks, system_blocks,
+                use_thinking=use_thinking, correction_guidance=correction_guidance,
             )
             elapsed_3 = round(time.time() - t0, 1)
 

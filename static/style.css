@@ -134,6 +134,34 @@ header .subtitle {
     cursor: not-allowed;
 }
 
+.thinking-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 16px;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+    vertical-align: middle;
+}
+
+.thinking-toggle input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+.toggle-label {
+    font-weight: 500;
+    color: #374151;
+}
+
+.toggle-hint {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
 /* Loading */
 .loading {
     display: none;
