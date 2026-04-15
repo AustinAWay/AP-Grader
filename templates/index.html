@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Human Geography — FRQ Response Grader</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>AP Human Geography</h1>
+        <div class="subtitle">FRQ Response Grader</div>
+    </header>
+
+    <div class="upload-zone" id="uploadZone">
+        <p>Drop files here or click to upload</p>
+        <div class="hint">PDF, images, or text files</div>
+        <input type="file" id="fileInput" multiple accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.md">
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="actions">
+        <button class="btn-grade" id="gradeBtn" disabled>Grade</button>
+    </div>
+
+    <div class="loading" id="loading">
+        <span class="spinner"></span> Grading&hellip; this may take a minute.
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <div class="results" id="results"></div>
+</div>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+const uploadZone = document.getElementById("uploadZone");
+const fileList = document.getElementById("fileList");
+const gradeBtn = document.getElementById("gradeBtn");
+const loading = document.getElementById("loading");
+const errorMsg = document.getElementById("errorMsg");
+const resultsDiv = document.getElementById("results");
+
+let selectedFiles = [];
+
+uploadZone.addEventListener("dragover", e => {
+    e.preventDefault();
+    uploadZone.classList.add("dragover");
+});
+uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("dragover"));
+uploadZone.addEventListener("drop", e => {
+    e.preventDefault();
+    uploadZone.classList.remove("dragover");
+    addFiles(e.dataTransfer.files);
+});
+
+fileInput.addEventListener("change", () => {
+    addFiles(fileInput.files);
+    fileInput.value = "";
+});
+
+function addFiles(fileListObj) {
+    for (const f of fileListObj) {
+        if (!selectedFiles.some(s => s.name === f.name && s.size === f.size)) {
+            selectedFiles.push(f);
+        }
+    }
+    renderFileList();
+}
+
+function removeFile(idx) {
+    selectedFiles.splice(idx, 1);
+    renderFileList();
+}
+
+function formatSize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+
+function renderFileList() {
+    fileList.innerHTML = "";
+    selectedFiles.forEach((f, i) => {
+        const pill = document.createElement("div");
+        pill.className = "file-pill";
+        pill.innerHTML = `
+            <span>${f.name}</span>
+            <span class="size">${formatSize(f.size)}</span>
+            <button class="remove" onclick="removeFile(${i})">&times;</button>
+        `;
+        fileList.appendChild(pill);
+    });
+    gradeBtn.disabled = selectedFiles.length === 0;
+}
+
+gradeBtn.addEventListener("click", async () => {
+    if (selectedFiles.length === 0) return;
+
+    gradeBtn.disabled = true;
+    loading.classList.add("visible");
+    errorMsg.classList.remove("visible");
+    resultsDiv.classList.remove("visible");
+    resultsDiv.innerHTML = "";
+
+    const formData = new FormData();
+    selectedFiles.forEach(f => formData.append("files", f));
+
+    try {
+        const resp = await fetch("/grade", { method: "POST", body: formData });
+        const data = await resp.json();
+
+        if (!resp.ok || data.error) {
+            showError(data.error || "Unknown error");
+            return;
+        }
+
+        if (data.context_sufficient === false) {
+            renderMissingContext(data.missing_context || "Additional documents are needed.");
+        } else if (data.parts) {
+            renderResults(data);
+        } else if (data.raw_text) {
+            renderRawText(data.raw_text);
+        } else {
+            renderRawText(JSON.stringify(data, null, 2));
+        }
+    } catch (e) {
+        showError("Network error: " + e.message);
+    } finally {
+        loading.classList.remove("visible");
+        gradeBtn.disabled = selectedFiles.length === 0;
+    }
+});
+
+function showError(msg) {
+    errorMsg.textContent = msg;
+    errorMsg.classList.add("visible");
+}
+
+function esc(str) {
+    const d = document.createElement("div");
+    d.textContent = str || "";
+    return d.innerHTML;
+}
+
+function renderMissingContext(msg) {
+    resultsDiv.innerHTML = `<div class="missing-context">${esc(msg)}</div>`;
+    resultsDiv.classList.add("visible");
+}
+
+function renderRawText(text) {
+    resultsDiv.innerHTML = `<div class="missing-context" style="text-align:left;white-space:pre-wrap;">${esc(text)}</div>`;
+    resultsDiv.classList.add("visible");
+}
+
+function renderResults(data) {
+    const total = data.total_score ?? 0;
+    const max = data.max_score ?? 7;
+    const pct = max > 0 ? (total / max * 100) : 0;
+
+    let html = "";
+
+    // Score banner
+    html += `
+        <div class="score-banner">
+            <div class="score-value">${total} / ${max}</div>
+            <div class="score-bar-wrap">
+                <div class="score-bar-fill" style="width:${pct}%"></div>
+            </div>
+        </div>
+    `;
+
+    // Performance tag
+    const perf = data.overall_analysis?.performance_level;
+    if (perf) {
+        html += `<div class="performance-tag">${esc(perf)}</div>`;
+    }
+
+    // Topic summary
+    const topic = data.question_metadata?.topic_summary;
+    if (topic) {
+        html += `<div class="topic-summary">${esc(topic)}</div>`;
+    }
+
+    // Part cards
+    if (data.parts && data.parts.length) {
+        data.parts.forEach(part => {
+            const earned = part.earned;
+            const cls = earned ? "earned" : "not-earned";
+            const badge = earned
+                ? `<span class="score-badge earned">1</span>`
+                : `<span class="score-badge not-earned">0</span>`;
+
+            let bodyHtml = "";
+
+            if (part.student_quote) {
+                bodyHtml += `<div class="student-quote">${esc(part.student_quote)}</div>`;
+            }
+
+            if (part.rubric_code_matched) {
+                bodyHtml += `<div class="rubric-match">Rubric code: <strong>${esc(part.rubric_code_matched)}</strong></div>`;
+            } else if (!earned) {
+                bodyHtml += `<div class="rubric-match">No rubric code matched</div>`;
+            }
+
+            if (part.reasoning) {
+                bodyHtml += `<div class="reasoning">${esc(part.reasoning)}</div>`;
+            }
+
+            if (part.precedent) {
+                bodyHtml += `
+                    <div class="callout precedent">
+                        <div class="callout-label">Precedent</div>
+                        ${esc(part.precedent)}
+                    </div>
+                `;
+            }
+
+            if (part.remediation) {
+                bodyHtml += `
+                    <div class="callout remediation">
+                        <div class="callout-label">Remediation</div>
+                        ${esc(part.remediation)}
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="part-card ${cls}">
+                    <div class="part-header" onclick="this.parentElement.querySelector('.part-body').classList.toggle('collapsed')">
+                        <span class="part-label">Part ${esc(part.part)}</span>
+                        ${badge}
+                    </div>
+                    <div class="part-body">${bodyHtml}</div>
+                </div>
+            `;
+        });
+    }
+
+    // Overall analysis
+    const oa = data.overall_analysis;
+    if (oa) {
+        html += `<div class="overall-analysis"><h3>Overall Analysis</h3>`;
+        if (oa.strengths) {
+            html += `<div class="analysis-section"><h4>Strengths</h4><p>${esc(oa.strengths)}</p></div>`;
+        }
+        if (oa.critical_gaps) {
+            html += `<div class="analysis-section"><h4>Critical Gaps</h4><p>${esc(oa.critical_gaps)}</p></div>`;
+        }
+        if (oa.performance_level) {
+            html += `<div class="analysis-section"><h4>Performance Context</h4><p>${esc(oa.performance_level)}</p></div>`;
+        }
+        if (oa.skill_recommendations) {
+            html += `<div class="analysis-section"><h4>Recommendations</h4><p>${esc(oa.skill_recommendations)}</p></div>`;
+        }
+        html += `</div>`;
+    }
+
+    resultsDiv.innerHTML = html;
+    resultsDiv.classList.add("visible");
+}
+</script>
+</body>
+</html>
