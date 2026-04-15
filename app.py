@@ -506,12 +506,14 @@ def grade():
         ]
 
         pipeline_log = []
+        ref_filenames = [entry["filename"] for entry in refs]
 
         # --- Pass 1: Initial grading with thinking ---
         pipeline_log.append({
             "pass": 1,
             "label": "Initial Grading",
             "description": "Grading with extended thinking enabled",
+            "references_used": ref_filenames,
         })
 
         t0 = time.time()

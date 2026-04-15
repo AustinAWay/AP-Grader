@@ -182,6 +182,20 @@ function renderPipeline(pipeline) {
             </div>
             <div class="pass-body">`;
 
+        if (pass_info.references_used && pass_info.references_used.length) {
+            html += `<div class="references-section">
+                <div class="thinking-label">Scored Sample References Used</div>
+                <ul class="ref-list">`;
+            pass_info.references_used.forEach(ref => {
+                const parts = ref.replace('.md','').split('_');
+                const year = parts[0];
+                const set = parts[1] ? parts[1].replace('set','Set ') : '';
+                const q = parts[2] ? parts[2].toUpperCase().replace('Q','Question ') : '';
+                html += `<li>${year} ${set} ${q}</li>`;
+            });
+            html += `</ul></div>`;
+        }
+
         if (pass_info.thinking && pass_info.thinking.length) {
             html += `<div class="thinking-section">
                 <div class="thinking-label">Thinking</div>`;
@@ -250,16 +264,26 @@ function renderResults(data) {
                 ? `<span class="score-badge earned">1</span>`
                 : `<span class="score-badge not-earned">0</span>`;
 
+            const verb = part.task_verb ? ` — ${esc(part.task_verb)}` : "";
+
             let bodyHtml = "";
+
+            if (part.rubric_requirement) {
+                bodyHtml += `<div class="rubric-req"><span class="rubric-req-label">Rubric requires:</span> ${esc(part.rubric_requirement)}</div>`;
+            }
 
             if (part.student_quote) {
                 bodyHtml += `<div class="student-quote">${esc(part.student_quote)}</div>`;
             }
 
             if (part.rubric_code_matched) {
-                bodyHtml += `<div class="rubric-match">Rubric code: <strong>${esc(part.rubric_code_matched)}</strong></div>`;
+                bodyHtml += `<div class="rubric-match">Matched: <strong>${esc(part.rubric_code_matched)}</strong></div>`;
             } else if (!earned) {
                 bodyHtml += `<div class="rubric-match">No rubric code matched</div>`;
+            }
+
+            if (part.rubric_codes_considered) {
+                bodyHtml += `<div class="codes-considered">${esc(part.rubric_codes_considered)}</div>`;
             }
 
             if (part.reasoning) {
@@ -287,7 +311,7 @@ function renderResults(data) {
             html += `
                 <div class="part-card ${cls}">
                     <div class="part-header" onclick="this.parentElement.querySelector('.part-body').classList.toggle('collapsed')">
-                        <span class="part-label">Part ${esc(part.part)}</span>
+                        <span class="part-label">Part ${esc(part.part)}${verb}</span>
                         ${badge}
                     </div>
                     <div class="part-body">${bodyHtml}</div>

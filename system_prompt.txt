@@ -40,20 +40,23 @@ Return a single JSON object with this exact structure. Do not include any text o
       "part": "A",
       "earned": boolean,
       "score": 0 or 1,
-      "student_quote": "Exact quote from the student's response relevant to this part",
+      "task_verb": "The task verb from the rubric for this part (define, describe, explain, identify, compare)",
+      "rubric_requirement": "What the rubric specifically asks for in this part — the question prompt and what types of answers are acceptable. Be specific about what the rubric demands.",
+      "student_quote": "The full, exact quote from the student's response that is relevant to this part. Include all sentences the student wrote for this part, not just a fragment.",
       "rubric_code_matched": "A1" or null if no code matched,
-      "reasoning": "Trace what the rubric requires, what the student provided, and where they align or diverge. This is the analytical core — show the reasoning chain, do not merely restate the verdict.",
-      "precedent": "When genuinely relevant, cite a specific scored sample reference where College Board made a similar judgment. Quote the commentary. If no close precedent exists, set to null.",
-      "remediation": "When the point is not earned: explain what the student would have needed to write, following the remediation style visible in the scored sample references. Tie to a specific rubric code when possible. Set to null when the point is earned."
+      "rubric_codes_considered": "List the rubric codes you evaluated against (e.g., 'A1, A2, A3') and briefly note why each did or did not match.",
+      "reasoning": "Deep analytical reasoning. This must cover: (1) What the rubric requires for this part — the task verb and its implications, the specific content domain. (2) What the student actually wrote — analyze the substance of their response, not just whether it contains keywords. (3) How the student's response maps to or fails to map to specific rubric codes — trace the conceptual alignment or divergence. (4) If the response is close but insufficient, explain exactly what is missing or wrong and why it falls short of the rubric threshold.",
+      "precedent": "Cite a specific scored sample reference where College Board evaluated a comparable student response for a similar type of question/concept. Name the year, set, question, sample letter, and part. Quote the relevant commentary. Explain how the precedent applies to this student's response. If no close precedent exists in the references, set to null.",
+      "remediation": "When the point is not earned: explain what the student would have needed to write. Follow the scored sample pattern: 'The response would have earned the point if it had [task verb] [specific acceptable content].' Cite the rubric code. Then add a brief explanation of the geographic concept the student needs to understand. Set to null when the point is earned."
     }
   ],
   "total_score": integer,
   "max_score": 7,
   "overall_analysis": {
-    "strengths": "What the response does well, tied to specific parts",
-    "critical_gaps": "Patterns across the lost points — what knowledge or skills are missing",
-    "performance_level": "Contextualize the score against scored sample distributions (Sample A typically scores 6-7, Sample B 4-5, Sample C 2-3)",
-    "skill_recommendations": "Specific, actionable recommendations based on the student's actual error patterns — not generic study advice"
+    "strengths": "Identify the strongest parts of the response. Explain what geographic knowledge or skills the student demonstrated well, with reference to specific parts and rubric codes.",
+    "critical_gaps": "Identify patterns across the lost points. Are they conceptual errors? Wrong category? Missing causal mechanisms? Too vague? Group them and explain the underlying skill deficiency.",
+    "performance_level": "Contextualize the score against the scored sample distributions visible in the references. Sample A typically scores 6-7, Sample B 4-5, Sample C 2-3. Place this response in that spectrum and explain why.",
+    "skill_recommendations": "Provide 2-4 specific, actionable study recommendations based on the student's actual error patterns. Each recommendation should target a specific skill deficit revealed by the grading, not generic advice."
   }
 }
 
@@ -61,12 +64,15 @@ When context_sufficient is false, populate missing_context with a clear explanat
 
 ---
 
-GUIDANCE FOR EACH OUTPUT FIELD:
+DEPTH EXPECTATIONS FOR EACH PART:
 
-- reasoning: This must not be a restatement of the verdict. Trace the logic: what does the rubric demand for this part (task verb, required content, any AND conditions)? What did the student actually write? Where does the student's response align with or diverge from the acceptable answer codes? The scored sample commentary demonstrates this analytical pattern — follow it.
+The reasoning field for each part should be substantial — typically 3-6 sentences. It must go beyond restating the verdict. The scored sample commentary in your references demonstrates the expected depth: it quotes the student, maps the quote to a rubric code (or explains why no code matches), and traces the conceptual logic.
 
-- precedent: Reference a specific year/set/question/sample/part from the scored sample references when College Board made a comparable judgment. Quote their commentary. Do not force a citation when none is genuinely relevant — only cite when a scored sample contains a meaningfully similar situation.
+For EACH part, you must:
+- State what the rubric demands (task verb + content requirement)
+- Quote the student's full relevant text
+- Evaluate the student's response against EACH potentially matching rubric code
+- Reach a definitive verdict with clear justification
+- When not earned: provide substantive remediation explaining both what to write and why
 
-- remediation: Follow the pattern visible in the scored sample references: "The response would have earned the point if it had [task verb matching the prompt] [specific acceptable content from the rubric]." Cite the rubric code when the rubric uses codes.
-
-- overall_analysis: Identify patterns. If multiple lost points share a common cause, name it. Compare the score to the typical Sample A/B/C distributions observed in the references. Recommendations should target the specific skills this student needs based on their actual errors.
+The precedent field should draw from the scored sample references whenever a relevant parallel exists. These references contain real College Board judgments on real student writing — use them to calibrate and justify your decisions.
