@@ -103,16 +103,34 @@ def extract_pdf_content(pdf_bytes, filename):
 
 
 def extract_docx_content(raw, filename):
-    """Extract text from a .docx file."""
+    """Extract all text from a .docx file — paragraphs, tables, headers, footers."""
     from docx import Document as DocxDocument
     doc = DocxDocument(io.BytesIO(raw))
-    paragraphs = [p.text for p in doc.paragraphs if p.text.strip()]
-    text = "\n".join(paragraphs)
-    if not text.strip():
-        for table in doc.tables:
-            for row in table.rows:
-                cells = [c.text.strip() for c in row.cells]
-                text += "\t".join(cells) + "\n"
+    parts = []
+
+    for para in doc.paragraphs:
+        t = para.text.strip()
+        if t:
+            parts.append(t)
+
+    for i, table in enumerate(doc.tables):
+        rows = []
+        for row in table.rows:
+            cells = [c.text.strip() for c in row.cells]
+            rows.append(" | ".join(cells))
+        if rows:
+            parts.append(f"[Table {i + 1}]")
+            parts.extend(rows)
+
+    for section in doc.sections:
+        for header_part in (section.header, section.footer):
+            if header_part and header_part.paragraphs:
+                for para in header_part.paragraphs:
+                    t = para.text.strip()
+                    if t and t not in parts:
+                        parts.append(t)
+
+    text = "\n".join(parts)
     return [{"type": "text", "text": f"<document filename=\"{filename}\">\n{text}\n</document>"}]
 
 
