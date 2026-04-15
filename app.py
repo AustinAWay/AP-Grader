@@ -396,8 +396,8 @@ def run_grader_pass(content_blocks, system_blocks, correction_guidance=None):
 
     stream = client.messages.stream(
         model=MODEL,
-        max_tokens=128000,
-        thinking={"type": "adaptive"},
+        max_tokens=48000,
+        thinking={"type": "enabled", "budget_tokens": 32000},
         system=system_blocks,
         messages=[{"role": "user", "content": user_content}],
     )
@@ -406,7 +406,7 @@ def run_grader_pass(content_blocks, system_blocks, correction_guidance=None):
 
 
 def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
-    """Reviewer pass with adaptive thinking (no budget cap). Uses streaming to avoid HTTP timeouts."""
+    """Reviewer pass with extended thinking (32K budget). Uses streaming to avoid HTTP timeouts."""
     review_instruction = (
         "You are a senior AP Human Geography scoring reviewer. Your job is to audit a grading assessment "
         "for accuracy. You have the original rubric, student response, scored sample references, and the "
@@ -447,8 +447,8 @@ def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
 
     stream = client.messages.stream(
         model=MODEL,
-        max_tokens=128000,
-        thinking={"type": "adaptive"},
+        max_tokens=48000,
+        thinking={"type": "enabled", "budget_tokens": 32000},
         system=reviewer_system,
         messages=[{"role": "user", "content": user_content}],
     )
