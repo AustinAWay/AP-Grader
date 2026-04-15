@@ -3,15 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AP Human Geography — FRQ Response Grader</title>
+    <title>AP FRQ Grader</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <div class="container">
     <header>
-        <h1>AP Human Geography</h1>
-        <div class="subtitle">FRQ Response Grader</div>
+        <h1 id="headerTitle">AP FRQ Grader</h1>
+        <div class="subtitle" id="headerSubtitle">FRQ Response Grader</div>
     </header>
+
+    <div class="subject-selector">
+        <label for="subjectSelect">Subject</label>
+        <select id="subjectSelect">
+            <option value="">Loading subjects...</option>
+        </select>
+    </div>
 
     <div class="upload-zone" id="uploadZone">
         <p>Drop files here or click to upload</p>
@@ -45,8 +52,44 @@ const loading = document.getElementById("loading");
 const loadingText = document.getElementById("loadingText");
 const errorMsg = document.getElementById("errorMsg");
 const resultsDiv = document.getElementById("results");
+const subjectSelect = document.getElementById("subjectSelect");
+const headerTitle = document.getElementById("headerTitle");
+const headerSubtitle = document.getElementById("headerSubtitle");
 
 let selectedFiles = [];
+let subjectsLoaded = false;
+
+// Load subjects from API
+fetch("/subjects")
+    .then(r => r.json())
+    .then(subjects => {
+        subjectSelect.innerHTML = "";
+        subjects.forEach(s => {
+            const opt = document.createElement("option");
+            opt.value = s.slug;
+            opt.textContent = s.name;
+            subjectSelect.appendChild(opt);
+        });
+        subjectsLoaded = true;
+        updateHeader();
+        updateGradeBtn();
+    })
+    .catch(() => {
+        subjectSelect.innerHTML = '<option value="aphg">AP Human Geography</option>';
+        subjectsLoaded = true;
+        updateHeader();
+    });
+
+subjectSelect.addEventListener("change", updateHeader);
+
+function updateHeader() {
+    const sel = subjectSelect.options[subjectSelect.selectedIndex];
+    if (sel) {
+        headerTitle.textContent = sel.textContent;
+        headerSubtitle.textContent = "FRQ Response Grader";
+        document.title = sel.textContent + " — FRQ Grader";
+    }
+}
 
 uploadZone.addEventListener("dragover", e => {
     e.preventDefault();
@@ -96,7 +139,11 @@ function renderFileList() {
         `;
         fileList.appendChild(pill);
     });
-    gradeBtn.disabled = selectedFiles.length === 0;
+    updateGradeBtn();
+}
+
+function updateGradeBtn() {
+    gradeBtn.disabled = selectedFiles.length === 0 || !subjectsLoaded;
 }
 
 const statusLog = document.getElementById("statusLog");
@@ -113,6 +160,7 @@ gradeBtn.addEventListener("click", async () => {
     resultsDiv.innerHTML = "";
 
     const formData = new FormData();
+    formData.append("subject", subjectSelect.value);
     selectedFiles.forEach(f => formData.append("files", f));
 
     try {
@@ -156,7 +204,7 @@ gradeBtn.addEventListener("click", async () => {
         showError("Connection error: " + e.message);
     } finally {
         loading.classList.remove("visible");
-        gradeBtn.disabled = selectedFiles.length === 0;
+        updateGradeBtn();
     }
 });
 
@@ -168,7 +216,7 @@ function handleSSE(eventType, data) {
         if (data.references) {
             const refNames = data.references.map(r => {
                 const p = r.replace('.md','').split('_');
-                return `${p[0]} ${(p[1]||'').replace('set','Set ')} ${(p[2]||'').toUpperCase().replace('Q','Q')}`;
+                return p.map(s => s.replace('set','Set ').replace('q','Q').replace('saq','SAQ').replace('dbq','DBQ').replace('leq','LEQ')).join(' ');
             });
             addStatusEntry("References: " + refNames.join(", "), "ref");
         }
@@ -192,7 +240,9 @@ function handleResult(data) {
     loading.classList.remove("visible");
     if (data.context_sufficient === false) {
         renderMissingContext(data.missing_context || "Additional documents are needed.");
-    } else if (data.parts) {
+    } else if (data.essays && data.essays.length) {
+        renderMultiEssay(data);
+    } else if (data.parts || data.rows) {
         renderResults(data);
     } else if (data.raw_text) {
         renderRawText(data.raw_text);
@@ -252,10 +302,8 @@ function renderPipeline(pipeline) {
                 <ul class="ref-list">`;
             pass_info.references_used.forEach(ref => {
                 const parts = ref.replace('.md','').split('_');
-                const year = parts[0];
-                const set = parts[1] ? parts[1].replace('set','Set ') : '';
-                const q = parts[2] ? parts[2].toUpperCase().replace('Q','Question ') : '';
-                html += `<li>${year} ${set} ${q}</li>`;
+                const display = parts.map(s => s.replace('set','Set ').replace('q','Q')).join(' ');
+                html += `<li>${display}</li>`;
             });
             html += `</ul></div>`;
         }
@@ -294,6 +342,144 @@ function renderPipeline(pipeline) {
     return html;
 }
 
+function scoreBadgeClass(score, maxScore) {
+    if (maxScore <= 1) return score > 0 ? "earned" : "not-earned";
+    const pct = score / maxScore;
+    if (pct >= 0.75) return "earned";
+    if (pct >= 0.5) return "partial-high";
+    if (pct > 0) return "partial-low";
+    return "not-earned";
+}
+
+function renderPartCard(item, isRow) {
+    const label = isRow ? (item.label || item.row_id || "Row") : `Part ${item.part}`;
+    const score = item.score ?? 0;
+    const maxScore = item.max_score ?? 1;
+    const earned = isRow ? score > 0 : item.earned;
+    const cls = scoreBadgeClass(score, maxScore);
+    const badgeText = maxScore <= 1 ? (score > 0 ? "1" : "0") : `${score}/${maxScore}`;
+
+    const badge = `<span class="score-badge ${cls}">${badgeText}</span>`;
+    const verb = item.task_verb ? ` — ${esc(item.task_verb)}` : "";
+
+    let bodyHtml = "";
+
+    if (item.rubric_requirement || item.rubric_anchor) {
+        bodyHtml += `<div class="rubric-req"><span class="rubric-req-label">Rubric requires:</span> ${esc(item.rubric_requirement || item.rubric_anchor)}</div>`;
+    }
+
+    if (item.student_quote) {
+        const quoteText = Array.isArray(item.student_quote) ? item.student_quote.join("\n") : item.student_quote;
+        bodyHtml += `<div class="student-quote">${esc(quoteText)}</div>`;
+    }
+
+    if (item.rubric_code_matched) {
+        bodyHtml += `<div class="rubric-match">Matched: <strong>${esc(item.rubric_code_matched)}</strong></div>`;
+    } else if (!earned && !isRow) {
+        bodyHtml += `<div class="rubric-match">No rubric code matched</div>`;
+    }
+
+    if (item.rubric_codes_considered) {
+        bodyHtml += `<div class="codes-considered">${esc(item.rubric_codes_considered)}</div>`;
+    }
+
+    if (item.reasoning) {
+        bodyHtml += `<div class="reasoning">${esc(item.reasoning)}</div>`;
+    }
+
+    if (item.precedent) {
+        bodyHtml += `
+            <div class="callout precedent">
+                <div class="callout-label">Precedent</div>
+                ${esc(item.precedent)}
+            </div>
+        `;
+    }
+
+    if (item.remediation) {
+        bodyHtml += `
+            <div class="callout remediation">
+                <div class="callout-label">Remediation</div>
+                ${esc(item.remediation)}
+            </div>
+        `;
+    }
+
+    const cardCls = cls === "earned" ? "earned" : (cls === "not-earned" ? "not-earned" : "partial");
+
+    return `
+        <div class="part-card ${cardCls}">
+            <div class="part-header" onclick="this.parentElement.querySelector('.part-body').classList.toggle('collapsed')">
+                <span class="part-label">${esc(label)}${verb}</span>
+                ${badge}
+            </div>
+            <div class="part-body">${bodyHtml}</div>
+        </div>
+    `;
+}
+
+function renderMultiEssay(data) {
+    let html = "";
+
+    const total = data.total_score ?? 0;
+    const max = data.max_score ?? (data.essays.length * 6);
+    const pct = max > 0 ? (total / max * 100) : 0;
+
+    html += `
+        <div class="score-banner">
+            <div class="score-value">${total} / ${max}</div>
+            <div class="score-bar-wrap">
+                <div class="score-bar-fill" style="width:${pct}%"></div>
+            </div>
+        </div>
+        <div class="topic-summary">${data.essays.length} essays graded individually</div>
+    `;
+
+    data.essays.forEach((essay, idx) => {
+        const eTotal = essay.total_score ?? 0;
+        const eMax = essay.max_score ?? 6;
+        const ePct = eMax > 0 ? (eTotal / eMax * 100) : 0;
+        const label = essay.essay_label || `Essay ${idx + 1}`;
+
+        html += `<div class="essay-section">`;
+        html += `<div class="essay-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+            <span class="essay-label">${esc(label)}</span>
+            <span class="essay-score">${eTotal} / ${eMax}</span>
+        </div>`;
+        html += `<div class="essay-body">`;
+
+        const topic = essay.question_metadata?.topic_summary;
+        if (topic) {
+            html += `<div class="topic-summary">${esc(topic)}</div>`;
+        }
+
+        if (essay.rows && essay.rows.length) {
+            essay.rows.forEach(row => {
+                html += renderPartCard(row, true);
+            });
+        }
+
+        const oa = essay.overall_analysis;
+        if (oa) {
+            html += `<div class="overall-analysis"><h3>Overall Analysis</h3>`;
+            if (oa.strengths) html += `<div class="analysis-section"><h4>Strengths</h4><p>${esc(oa.strengths)}</p></div>`;
+            if (oa.critical_gaps) html += `<div class="analysis-section"><h4>Critical Gaps</h4><p>${esc(oa.critical_gaps)}</p></div>`;
+            if (oa.performance_level) html += `<div class="analysis-section"><h4>Performance Context</h4><p>${esc(oa.performance_level)}</p></div>`;
+            if (oa.skill_recommendations) html += `<div class="analysis-section"><h4>Recommendations</h4><p>${esc(oa.skill_recommendations)}</p></div>`;
+            html += `</div>`;
+        }
+
+        html += `</div></div>`;
+    });
+
+    if (data._pipeline) {
+        html += renderPipeline(data._pipeline);
+    }
+
+    resultsDiv.innerHTML = html;
+    resultsDiv.classList.add("visible");
+}
+
 function renderResults(data) {
     const total = data.total_score ?? 0;
     const max = data.max_score ?? 7;
@@ -320,67 +506,17 @@ function renderResults(data) {
         html += `<div class="topic-summary">${esc(topic)}</div>`;
     }
 
+    // Render parts (checklist-based: APHG, Gov Q1-Q3, History SAQ, Art History Q3-Q6)
     if (data.parts && data.parts.length) {
         data.parts.forEach(part => {
-            const earned = part.earned;
-            const cls = earned ? "earned" : "not-earned";
-            const badge = earned
-                ? `<span class="score-badge earned">1</span>`
-                : `<span class="score-badge not-earned">0</span>`;
+            html += renderPartCard(part, false);
+        });
+    }
 
-            const verb = part.task_verb ? ` — ${esc(part.task_verb)}` : "";
-
-            let bodyHtml = "";
-
-            if (part.rubric_requirement) {
-                bodyHtml += `<div class="rubric-req"><span class="rubric-req-label">Rubric requires:</span> ${esc(part.rubric_requirement)}</div>`;
-            }
-
-            if (part.student_quote) {
-                bodyHtml += `<div class="student-quote">${esc(part.student_quote)}</div>`;
-            }
-
-            if (part.rubric_code_matched) {
-                bodyHtml += `<div class="rubric-match">Matched: <strong>${esc(part.rubric_code_matched)}</strong></div>`;
-            } else if (!earned) {
-                bodyHtml += `<div class="rubric-match">No rubric code matched</div>`;
-            }
-
-            if (part.rubric_codes_considered) {
-                bodyHtml += `<div class="codes-considered">${esc(part.rubric_codes_considered)}</div>`;
-            }
-
-            if (part.reasoning) {
-                bodyHtml += `<div class="reasoning">${esc(part.reasoning)}</div>`;
-            }
-
-            if (part.precedent) {
-                bodyHtml += `
-                    <div class="callout precedent">
-                        <div class="callout-label">Precedent</div>
-                        ${esc(part.precedent)}
-                    </div>
-                `;
-            }
-
-            if (part.remediation) {
-                bodyHtml += `
-                    <div class="callout remediation">
-                        <div class="callout-label">Remediation</div>
-                        ${esc(part.remediation)}
-                    </div>
-                `;
-            }
-
-            html += `
-                <div class="part-card ${cls}">
-                    <div class="part-header" onclick="this.parentElement.querySelector('.part-body').classList.toggle('collapsed')">
-                        <span class="part-label">Part ${esc(part.part)}${verb}</span>
-                        ${badge}
-                    </div>
-                    <div class="part-body">${bodyHtml}</div>
-                </div>
-            `;
+    // Render rows (analytical rubric: English, Gov Q4, History DBQ/LEQ, Art History Q1-Q2)
+    if (data.rows && data.rows.length) {
+        data.rows.forEach(row => {
+            html += renderPartCard(row, true);
         });
     }
 
@@ -402,7 +538,6 @@ function renderResults(data) {
         html += `</div>`;
     }
 
-    // Pipeline disclosure
     if (data._pipeline) {
         html += renderPipeline(data._pipeline);
     }

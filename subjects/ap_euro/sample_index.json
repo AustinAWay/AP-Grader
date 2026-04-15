@@ -1,0 +1,838 @@
+[
+  {
+    "filename": "2021_dbq.md",
+    "year": 2021,
+    "question": "dbq",
+    "question_type": "dbq",
+    "units": [
+      5,
+      6
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2021_leq2.md",
+    "year": 2021,
+    "question": "leq2",
+    "question_type": "leq",
+    "units": [
+      1,
+      2
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2021_leq3.md",
+    "year": 2021,
+    "question": "leq3",
+    "question_type": "leq",
+    "units": [
+      4
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2021_leq4.md",
+    "year": 2021,
+    "question": "leq4",
+    "question_type": "leq",
+    "units": [
+      7
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2021_saq2.md",
+    "year": 2021,
+    "question": "saq2",
+    "question_type": "saq_stimulus",
+    "units": [
+      1,
+      3,
+      4
+    ],
+    "concepts": [
+      "king louis xiv’s likely purpose in commissioning the painting",
+      "a relationship exists",
+      "scientific and technological objects and/or ideas embedded within the image (e"
+    ]
+  },
+  {
+    "filename": "2021_saq3.md",
+    "year": 2021,
+    "question": "saq3",
+    "question_type": "saq_no_stimulus",
+    "units": [
+      2,
+      3,
+      4
+    ],
+    "concepts": [
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2021_saq4.md",
+    "year": 2021,
+    "question": "saq4",
+    "question_type": "saq_no_stimulus",
+    "units": [
+      9
+    ],
+    "concepts": [
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2022_dbq.md",
+    "year": 2022,
+    "question": "dbq",
+    "question_type": "dbq",
+    "units": [
+      2,
+      3
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2022_leq2.md",
+    "year": 2022,
+    "question": "leq2",
+    "question_type": "leq",
+    "units": [
+      4
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2022_leq3.md",
+    "year": 2022,
+    "question": "leq3",
+    "question_type": "leq",
+    "units": [
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2022_leq4.md",
+    "year": 2022,
+    "question": "leq4",
+    "question_type": "leq",
+    "units": [],
+    "concepts": []
+  },
+  {
+    "filename": "2022_saq1.md",
+    "year": 2022,
+    "question": "saq1",
+    "question_type": "saq_stimulus",
+    "units": [
+      2,
+      3,
+      4
+    ],
+    "concepts": [
+      "the main argument the author makes about the enlightenment in the passage",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2022_saq2.md",
+    "year": 2022,
+    "question": "saq2",
+    "question_type": "saq_stimulus",
+    "units": [
+      5
+    ],
+    "concepts": [
+      "the attitude toward poverty expressed in the painting",
+      "a broader context in which the painting was produced",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2022_saq3.md",
+    "year": 2022,
+    "question": "saq3",
+    "question_type": "saq_no_stimulus",
+    "units": [
+      1,
+      2
+    ],
+    "concepts": [
+      "one significant cultural or intellectual change during the renaissance",
+      "one cause of cultural or intellectual change during the renaissance",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2022_saq4.md",
+    "year": 2022,
+    "question": "saq4",
+    "question_type": "saq_no_stimulus",
+    "units": [
+      7,
+      8
+    ],
+    "concepts": [
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2023_set1_dbq.md",
+    "year": 2023,
+    "question": "dbq",
+    "set": 1,
+    "question_type": "dbq",
+    "units": [
+      4
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2023_set1_leq2.md",
+    "year": 2023,
+    "question": "leq2",
+    "set": 1,
+    "question_type": "leq",
+    "units": [
+      2
+    ],
+    "concepts": [
+      "a context relevant to the most significant political or social chan"
+    ]
+  },
+  {
+    "filename": "2023_set1_leq3.md",
+    "year": 2023,
+    "question": "leq3",
+    "set": 1,
+    "question_type": "leq",
+    "units": [
+      5,
+      6
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2023_set1_leq4.md",
+    "year": 2023,
+    "question": "leq4",
+    "set": 1,
+    "question_type": "leq",
+    "units": [
+      7
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2023_set1_saq1.md",
+    "year": 2023,
+    "question": "saq1",
+    "set": 1,
+    "question_type": "saq_stimulus",
+    "units": [
+      1,
+      3
+    ],
+    "concepts": [
+      "an argument made in the excerpt",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2023_set1_saq2.md",
+    "year": 2023,
+    "question": "saq2",
+    "set": 1,
+    "question_type": "saq_stimulus",
+    "units": [
+      2,
+      4
+    ],
+    "concepts": [
+      "a likely audience of the declaration",
+      "one effect after 1791 of ideas such as those expressed in baude’s declaration",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2023_set1_saq3.md",
+    "year": 2023,
+    "question": "saq3",
+    "set": 1,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      1,
+      3,
+      4
+    ],
+    "concepts": [
+      "one cause for the development of the concert of europe in the early 1800s",
+      "one reason why the concert of europe broke down in the mid-1800s",
+      "a relationship exists",
+      "the concert of europe broke down in the mid-1800s"
+    ]
+  },
+  {
+    "filename": "2023_set1_saq4.md",
+    "year": 2023,
+    "question": "saq4",
+    "set": 1,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      7,
+      8
+    ],
+    "concepts": [
+      "one cause for the development of the cold war in the mid-1900s",
+      "one way in which the cold war affected europe in the second half of the 1900s",
+      "one reason why the cold war ended in the late 1900s",
+      "a relationship exists",
+      "the cold war ended in the late 1900s"
+    ]
+  },
+  {
+    "filename": "2023_set2_dbq.md",
+    "year": 2023,
+    "question": "dbq",
+    "set": 2,
+    "question_type": "dbq",
+    "units": [
+      4
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2023_set2_leq2.md",
+    "year": 2023,
+    "question": "leq2",
+    "set": 2,
+    "question_type": "leq",
+    "units": [
+      2
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2023_set2_leq3.md",
+    "year": 2023,
+    "question": "leq3",
+    "set": 2,
+    "question_type": "leq",
+    "units": [
+      4,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2023_set2_leq4.md",
+    "year": 2023,
+    "question": "leq4",
+    "set": 2,
+    "question_type": "leq",
+    "units": [
+      7
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2023_set2_saq1.md",
+    "year": 2023,
+    "question": "saq1",
+    "set": 2,
+    "question_type": "saq_stimulus",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "one argument made in the passage",
+      "how a piece of evidence from the passage supports one of the author’s claims",
+      "how a piece of evidence from t",
+      "a relationship exists",
+      "a piece of evidence from the passage supports one of the author’s claims",
+      "a piece of evidence from t"
+    ]
+  },
+  {
+    "filename": "2023_set2_saq2.md",
+    "year": 2023,
+    "question": "saq2",
+    "set": 2,
+    "question_type": "saq_stimulus",
+    "units": [
+      2,
+      3,
+      4
+    ],
+    "concepts": [
+      "one argument made in the passage",
+      "one relevant context in which the sermon was delivered",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2023_set2_saq3.md",
+    "year": 2023,
+    "question": "saq3",
+    "set": 2,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      2,
+      4
+    ],
+    "concepts": [
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2023_set2_saq4.md",
+    "year": 2023,
+    "question": "saq4",
+    "set": 2,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      5,
+      6,
+      7
+    ],
+    "concepts": [
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2024_set1_dbq.md",
+    "year": 2024,
+    "question": "dbq",
+    "set": 1,
+    "question_type": "dbq",
+    "units": [
+      2
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set1_leq2.md",
+    "year": 2024,
+    "question": "leq2",
+    "set": 1,
+    "question_type": "leq",
+    "units": [
+      1
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set1_leq3.md",
+    "year": 2024,
+    "question": "leq3",
+    "set": 1,
+    "question_type": "leq",
+    "units": [
+      4,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set1_leq4.md",
+    "year": 2024,
+    "question": "leq4",
+    "set": 1,
+    "question_type": "leq",
+    "units": [],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set1_saq1.md",
+    "year": 2024,
+    "question": "saq1",
+    "set": 1,
+    "question_type": "saq_stimulus",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "an argument made in the excerpt",
+      "the motion of physical objects and displacing earlier models of mechanics",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2024_set1_saq2.md",
+    "year": 2024,
+    "question": "saq2",
+    "set": 1,
+    "question_type": "saq_stimulus",
+    "units": [
+      4,
+      6
+    ],
+    "concepts": [
+      "a goal that the artist likely intended to support in the painting",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2024_set1_saq3.md",
+    "year": 2024,
+    "question": "saq3",
+    "set": 1,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      2,
+      3,
+      9
+    ],
+    "concepts": [
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2024_set1_saq4.md",
+    "year": 2024,
+    "question": "saq4",
+    "set": 1,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      5,
+      7
+    ],
+    "concepts": [
+      "one reason why democracy spread in europe in the period 1975 to 2000",
+      "a relationship exists",
+      "democracy spread in europe in the period 1975 to 2000"
+    ]
+  },
+  {
+    "filename": "2024_set2_dbq.md",
+    "year": 2024,
+    "question": "dbq",
+    "set": 2,
+    "question_type": "dbq",
+    "units": [
+      2,
+      7
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set2_leq2.md",
+    "year": 2024,
+    "question": "leq2",
+    "set": 2,
+    "question_type": "leq",
+    "units": [],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set2_leq3.md",
+    "year": 2024,
+    "question": "leq3",
+    "set": 2,
+    "question_type": "leq",
+    "units": [
+      3,
+      4,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set2_leq4.md",
+    "year": 2024,
+    "question": "leq4",
+    "set": 2,
+    "question_type": "leq",
+    "units": [],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set2_saq1.md",
+    "year": 2024,
+    "question": "saq1",
+    "set": 2,
+    "question_type": "saq_stimulus",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "an argument the author makes in the passage about the french revolution",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2024_set2_saq2.md",
+    "year": 2024,
+    "question": "saq2",
+    "set": 2,
+    "question_type": "saq_stimulus",
+    "units": [
+      5,
+      6,
+      7
+    ],
+    "concepts": [
+      "how the card reflects a european view of africa",
+      "a relationship exists",
+      "the card reflects a european view of africa"
+    ]
+  },
+  {
+    "filename": "2024_set2_saq3.md",
+    "year": 2024,
+    "question": "saq3",
+    "set": 2,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      2,
+      4
+    ],
+    "concepts": [
+      "one major protestant belief in the period 1517 to 1650",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2024_set2_saq4.md",
+    "year": 2024,
+    "question": "saq4",
+    "set": 2,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      5,
+      7
+    ],
+    "concepts": [
+      "one major characteristic of the first world war",
+      "one major cause of the first world war",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2025_set1_dbq.md",
+    "year": 2025,
+    "question": "dbq",
+    "set": 1,
+    "question_type": "dbq",
+    "units": [
+      4,
+      7
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2025_set1_leq2.md",
+    "year": 2025,
+    "question": "leq2",
+    "set": 1,
+    "question_type": "leq",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "a context relevant to the reformation in england and france"
+    ]
+  },
+  {
+    "filename": "2025_set1_leq3.md",
+    "year": 2025,
+    "question": "leq3",
+    "set": 1,
+    "question_type": "leq",
+    "units": [],
+    "concepts": []
+  },
+  {
+    "filename": "2025_set1_leq4.md",
+    "year": 2025,
+    "question": "leq4",
+    "set": 1,
+    "question_type": "leq",
+    "units": [
+      4
+    ],
+    "concepts": [
+      "they ran their countries"
+    ]
+  },
+  {
+    "filename": "2025_set1_saq1.md",
+    "year": 2025,
+    "question": "saq1",
+    "set": 1,
+    "question_type": "saq_stimulus",
+    "units": [
+      7
+    ],
+    "concepts": [
+      "the main argument made by the author in the excerpt",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2025_set1_saq2.md",
+    "year": 2025,
+    "question": "saq2",
+    "set": 1,
+    "question_type": "saq_stimulus",
+    "units": [
+      4,
+      5
+    ],
+    "concepts": [
+      "a likely intended purpose of the engraving",
+      "a broader historical context for the events depicted in the engraving",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2025_set1_saq3.md",
+    "year": 2025,
+    "question": "saq3",
+    "set": 1,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      2,
+      5
+    ],
+    "concepts": [
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2025_set1_saq4.md",
+    "year": 2025,
+    "question": "saq4",
+    "set": 1,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      5,
+      9
+    ],
+    "concepts": [
+      "one significant change in industrialization in the period 1800 to 1900",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2025_set2_dbq.md",
+    "year": 2025,
+    "question": "dbq",
+    "set": 2,
+    "question_type": "dbq",
+    "units": [
+      5,
+      6,
+      7
+    ],
+    "concepts": [
+      "a context relevant to the causes of the first world war"
+    ]
+  },
+  {
+    "filename": "2025_set2_leq2.md",
+    "year": 2025,
+    "question": "leq2",
+    "set": 2,
+    "question_type": "leq",
+    "units": [],
+    "concepts": []
+  },
+  {
+    "filename": "2025_set2_leq3.md",
+    "year": 2025,
+    "question": "leq3",
+    "set": 2,
+    "question_type": "leq",
+    "units": [
+      3,
+      4
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2025_set2_leq4.md",
+    "year": 2025,
+    "question": "leq4",
+    "set": 2,
+    "question_type": "leq",
+    "units": [
+      7
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2025_set2_saq1.md",
+    "year": 2025,
+    "question": "saq1",
+    "set": 2,
+    "question_type": "saq_stimulus",
+    "units": [
+      5
+    ],
+    "concepts": [
+      "the main argument made by the historian in the excerpt",
+      "a relevant historical context for the development discussed in the excerpt",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2025_set2_saq2.md",
+    "year": 2025,
+    "question": "saq2",
+    "set": 2,
+    "question_type": "saq_stimulus",
+    "units": [
+      2,
+      3
+    ],
+    "concepts": [
+      "a likely purpose of the cartoon",
+      "a relevant religious context for the cartoon",
+      "a relationship exists",
+      "religious intolerance and/or inequality in france"
+    ]
+  },
+  {
+    "filename": "2025_set2_saq3.md",
+    "year": 2025,
+    "question": "saq3",
+    "set": 2,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      1
+    ],
+    "concepts": [
+      "one significant cultural characteristic of the italian renaissance",
+      "one political or economic factor that facilitated the italian renaissance",
+      "one way the northern renaissance differed from the italian renaissance",
+      "a relationship exists"
+    ]
+  },
+  {
+    "filename": "2025_set2_saq4.md",
+    "year": 2025,
+    "question": "saq4",
+    "set": 2,
+    "question_type": "saq_no_stimulus",
+    "units": [
+      6,
+      7,
+      8
+    ],
+    "concepts": [
+      "a relationship exists"
+    ]
+  }
+]

@@ -1,0 +1,627 @@
+[
+  {
+    "filename": "2021_set1_q1.md",
+    "year": 2021,
+    "question": "q1",
+    "set": 1,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": [
+      "political legitimacy",
+      "a source of political legitimacy for a regime",
+      "how a specific factor can undermine the political legitimacy of a regime",
+      "why authoritarian regimes seek legitimacy",
+      "why authoritarian regimes lack legitimacy",
+      "a specific factor can undermine the political legitimacy of a regime"
+    ]
+  },
+  {
+    "filename": "2021_set1_q2.md",
+    "year": 2021,
+    "question": "q2",
+    "set": 1,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": [
+      "the country that is the second least corrupt",
+      "one component of the human development index",
+      "how the united kingdom’s regime type is related to the cpi score",
+      "how the united kingdom’s regime type is relat",
+      "perceived corruption relates to hdi",
+      "the united kingdom’s regime type is related to the cpi score"
+    ]
+  },
+  {
+    "filename": "2021_set1_q3.md",
+    "year": 2021,
+    "question": "q3",
+    "set": 1,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2021_set1_q4.md",
+    "year": 2021,
+    "question": "q4",
+    "set": 1,
+    "question_type": "argument_essay",
+    "units": [
+      1,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2021_set2_q1.md",
+    "year": 2021,
+    "question": "q1",
+    "set": 2,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "the difference between rule of law and rule by law",
+      "how a state might strengthen rule of law",
+      "how the absence of rule of law affects citizen political participation",
+      "a state might strengthen rule of law",
+      "the absence of rule of law affects citizen political participation"
+    ]
+  },
+  {
+    "filename": "2021_set2_q2.md",
+    "year": 2021,
+    "question": "q2",
+    "set": 2,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "the country that was the most free in 2001",
+      "one example of how a country consolidates democracy",
+      "a country consolidates democracy"
+    ]
+  },
+  {
+    "filename": "2021_set2_q3.md",
+    "year": 2021,
+    "question": "q3",
+    "set": 2,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      3,
+      4
+    ],
+    "concepts": [
+      "social movements"
+    ]
+  },
+  {
+    "filename": "2021_set2_q4.md",
+    "year": 2021,
+    "question": "q4",
+    "set": 2,
+    "question_type": "argument_essay",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "democracy has not been consolidated in the country"
+    ]
+  },
+  {
+    "filename": "2022_set1_q1.md",
+    "year": 2022,
+    "question": "q1",
+    "set": 1,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": [
+      "a socialist policy used by governments to address income inequality",
+      "how political culture differs from political ideology",
+      "how socialist policies might affect economic development",
+      "a socialist policy that governments use to address economic inequality",
+      "political culture differs from political ideology",
+      "socialist policies might affect economic development"
+    ]
+  },
+  {
+    "filename": "2022_set1_q2.md",
+    "year": 2022,
+    "question": "q2",
+    "set": 1,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      5
+    ],
+    "concepts": [
+      "how urbanization influences demographic change",
+      "a data point on a line graph and describe a trend",
+      "how governments responded to the trend in urbanization illustrated in the data",
+      "urbanization influences demographic change",
+      "governments responded to the trend in urbanization illustrated in the data",
+      "urbanization inf"
+    ]
+  },
+  {
+    "filename": "2022_set1_q3.md",
+    "year": 2022,
+    "question": "q3",
+    "set": 1,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "a political party system"
+    ]
+  },
+  {
+    "filename": "2022_set1_q4.md",
+    "year": 2022,
+    "question": "q4",
+    "set": 1,
+    "question_type": "argument_essay",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2022_set2_q1.md",
+    "year": 2022,
+    "question": "q1",
+    "set": 2,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1,
+      2,
+      5
+    ],
+    "concepts": [
+      "how a presidential system could lead to an inefficient legislative process",
+      "how legislative efficiency affects political efficacy in democratic systems",
+      "a presidential system could lead to an inefficient legislative process",
+      "legislative efficiency affects political efficacy in democratic systems",
+      "the legislative process in a presidential system can be less efficient"
+    ]
+  },
+  {
+    "filename": "2022_set2_q2.md",
+    "year": 2022,
+    "question": "q2",
+    "set": 2,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      5
+    ],
+    "concepts": [
+      "how gender equity influences population distributions",
+      "a future political implication of the population distributions shown",
+      "gender equity influences population distributions"
+    ]
+  },
+  {
+    "filename": "2022_set2_q3.md",
+    "year": 2022,
+    "question": "q3",
+    "set": 2,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": [
+      "the concept of a social cleavage"
+    ]
+  },
+  {
+    "filename": "2022_set2_q4.md",
+    "year": 2022,
+    "question": "q4",
+    "set": 2,
+    "question_type": "argument_essay",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2023_set1_q1.md",
+    "year": 2023,
+    "question": "q1",
+    "set": 1,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": [
+      "one difference between authoritarian regimes and democratic regimes",
+      "how authoritarian regimes maintain legitimacy",
+      "why citizens in an authoritarian regime would turn out to vote",
+      "authoritarian regimes maintain legitimacy",
+      "citizens in an authoritarian regime would turn out to vote",
+      "authoritarian regimes maintain legitimacy among their citizens"
+    ]
+  },
+  {
+    "filename": "2023_set1_q2.md",
+    "year": 2023,
+    "question": "q2",
+    "set": 1,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      5
+    ],
+    "concepts": [
+      "political legitimacy",
+      "a data point on a line graph and to describe a pattern in the data"
+    ]
+  },
+  {
+    "filename": "2023_set1_q3.md",
+    "year": 2023,
+    "question": "q3",
+    "set": 1,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "the role of the head of government"
+    ]
+  },
+  {
+    "filename": "2023_set1_q4.md",
+    "year": 2023,
+    "question": "q4",
+    "set": 1,
+    "question_type": "argument_essay",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2023_set2_q1.md",
+    "year": 2023,
+    "question": "q1",
+    "set": 2,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1
+    ],
+    "concepts": [
+      "the concept of the state",
+      "one difference between a state and a nation",
+      "one reason why a state might fail",
+      "why multinational states might face challenges in establishing legitimacy",
+      "a state might fail",
+      "multinational states might face challenges in establishing legitimacy"
+    ]
+  },
+  {
+    "filename": "2023_set2_q2.md",
+    "year": 2023,
+    "question": "q2",
+    "set": 2,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": [
+      "political stability",
+      "what the data in the graph imply about corruption in russia"
+    ]
+  },
+  {
+    "filename": "2023_set2_q3.md",
+    "year": 2023,
+    "question": "q3",
+    "set": 2,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "the main function of the legislative branch of government in most countries"
+    ]
+  },
+  {
+    "filename": "2023_set2_q4.md",
+    "year": 2023,
+    "question": "q4",
+    "set": 2,
+    "question_type": "argument_essay",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set1_q1.md",
+    "year": 2024,
+    "question": "q1",
+    "set": 1,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "an election rule that enhances political competition",
+      "how electoral regulatory organizations contribute to democratization",
+      "electoral regulatory organizations contribute to democratization"
+    ]
+  },
+  {
+    "filename": "2024_set1_q2.md",
+    "year": 2024,
+    "question": "q2",
+    "set": 1,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      3
+    ],
+    "concepts": [
+      "a trend in civil liberties in nigeria from 2006 to 2021",
+      "how china’s civil liberties score relates to governmental transparency",
+      "a trend in nigeria’s civil liberties score",
+      "china’s civil liberties score relates to governmental transparency"
+    ]
+  },
+  {
+    "filename": "2024_set1_q3.md",
+    "year": 2024,
+    "question": "q3",
+    "set": 1,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      5
+    ],
+    "concepts": [
+      "economic liberalization"
+    ]
+  },
+  {
+    "filename": "2024_set1_q4.md",
+    "year": 2024,
+    "question": "q4",
+    "set": 1,
+    "question_type": "argument_essay",
+    "units": [
+      1,
+      2,
+      4
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2024_set2_q1.md",
+    "year": 2024,
+    "question": "q1",
+    "set": 2,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1,
+      3,
+      4
+    ],
+    "concepts": [
+      "a social movement",
+      "a difference between social movements and political parties",
+      "how social movements affect political change",
+      "why a democratic regime might impose restrictions on a social movement",
+      "why democratic regime might impose restrictions on a social movement",
+      "social movements affect political change"
+    ]
+  },
+  {
+    "filename": "2024_set2_q2.md",
+    "year": 2024,
+    "question": "q2",
+    "set": 2,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": [
+      "a trend in press freedoms in nigeria",
+      "how iran’s press freedom index score relates to its regime type",
+      "iran’s press freedom index score relates to its regime type"
+    ]
+  },
+  {
+    "filename": "2024_set2_q3.md",
+    "year": 2024,
+    "question": "q3",
+    "set": 2,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      5
+    ],
+    "concepts": [
+      "a unitary system",
+      "much power to give to subnational or regional governments"
+    ]
+  },
+  {
+    "filename": "2024_set2_q4.md",
+    "year": 2024,
+    "question": "q4",
+    "set": 2,
+    "question_type": "argument_essay",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2025_set1_q1.md",
+    "year": 2025,
+    "question": "q1",
+    "set": 1,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1,
+      5
+    ],
+    "concepts": [
+      "a way governments promote economic liberalization",
+      "how economic liberalization policies can present challenges to sovereignty",
+      "economic liberalization policies can present challenges to sovereignty"
+    ]
+  },
+  {
+    "filename": "2025_set1_q2.md",
+    "year": 2025,
+    "question": "q2",
+    "set": 1,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      3,
+      4
+    ],
+    "concepts": [
+      "political legitimacy"
+    ]
+  },
+  {
+    "filename": "2025_set1_q3.md",
+    "year": 2025,
+    "question": "q3",
+    "set": 1,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      2
+    ],
+    "concepts": [
+      "a function of a judicial system"
+    ]
+  },
+  {
+    "filename": "2025_set1_q4.md",
+    "year": 2025,
+    "question": "q4",
+    "set": 1,
+    "question_type": "argument_essay",
+    "units": [
+      1
+    ],
+    "concepts": [
+      "much new power its citizens have"
+    ]
+  },
+  {
+    "filename": "2025_set2_q1.md",
+    "year": 2025,
+    "question": "q1",
+    "set": 2,
+    "question_type": "conceptual_analysis",
+    "units": [
+      1,
+      5
+    ],
+    "concepts": [
+      "economic globalization",
+      "a way that governments support economic globalization"
+    ]
+  },
+  {
+    "filename": "2025_set2_q2.md",
+    "year": 2025,
+    "question": "q2",
+    "set": 2,
+    "question_type": "quantitative_analysis",
+    "units": [
+      1,
+      2,
+      3
+    ],
+    "concepts": [
+      "dominant party systems"
+    ]
+  },
+  {
+    "filename": "2025_set2_q3.md",
+    "year": 2025,
+    "question": "q3",
+    "set": 2,
+    "question_type": "comparative_analysis",
+    "units": [
+      1,
+      3,
+      5
+    ],
+    "concepts": []
+  },
+  {
+    "filename": "2025_set2_q4.md",
+    "year": 2025,
+    "question": "q4",
+    "set": 2,
+    "question_type": "argument_essay",
+    "units": [
+      1,
+      2
+    ],
+    "concepts": []
+  }
+]

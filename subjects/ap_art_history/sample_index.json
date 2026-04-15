@@ -1,0 +1,251 @@
+[
+  {
+    "filename": "2021_q1.md",
+    "year": 2021,
+    "question": "q1",
+    "question_type": "comparison",
+    "concepts": []
+  },
+  {
+    "filename": "2021_q2.md",
+    "year": 2021,
+    "question": "q2",
+    "question_type": "visual_contextual_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2021_q3.md",
+    "year": 2021,
+    "question": "q3",
+    "question_type": "visual_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2021_q4.md",
+    "year": 2021,
+    "question": "q4",
+    "question_type": "contextual_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2021_q5.md",
+    "year": 2021,
+    "question": "q5",
+    "question_type": "attribution",
+    "concepts": []
+  },
+  {
+    "filename": "2021_q6.md",
+    "year": 2021,
+    "question": "q6",
+    "question_type": "continuity_change",
+    "concepts": []
+  },
+  {
+    "filename": "2022_q1.md",
+    "year": 2022,
+    "question": "q1",
+    "question_type": "comparison",
+    "concepts": []
+  },
+  {
+    "filename": "2022_q2.md",
+    "year": 2022,
+    "question": "q2",
+    "question_type": "visual_contextual_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2022_q3.md",
+    "year": 2022,
+    "question": "q3",
+    "question_type": "visual_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2022_q4.md",
+    "year": 2022,
+    "question": "q4",
+    "question_type": "contextual_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2022_q5.md",
+    "year": 2022,
+    "question": "q5",
+    "question_type": "attribution",
+    "concepts": []
+  },
+  {
+    "filename": "2022_q6.md",
+    "year": 2022,
+    "question": "q6",
+    "question_type": "continuity_change",
+    "concepts": []
+  },
+  {
+    "filename": "2023_q1.md",
+    "year": 2023,
+    "question": "q1",
+    "question_type": "comparison",
+    "concepts": [
+      "the subject matter of both the reliquary of sainte-foy and your selected work"
+    ]
+  },
+  {
+    "filename": "2023_q2.md",
+    "year": 2023,
+    "question": "q2",
+    "question_type": "visual_contextual_analysis",
+    "concepts": [
+      "how the evidence supports the claim",
+      "the evidence supports the claim"
+    ]
+  },
+  {
+    "filename": "2023_q3.md",
+    "year": 2023,
+    "question": "q3",
+    "question_type": "visual_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2023_q4.md",
+    "year": 2023,
+    "question": "q4",
+    "question_type": "contextual_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2023_q5.md",
+    "year": 2023,
+    "question": "q5",
+    "question_type": "attribution",
+    "concepts": [
+      "the artist references architectural space in their work"
+    ]
+  },
+  {
+    "filename": "2023_q6.md",
+    "year": 2023,
+    "question": "q6",
+    "question_type": "continuity_change",
+    "concepts": [
+      "one visual and/or contextual element of the work shown",
+      "another visual and/or contextual element of the work shown"
+    ]
+  },
+  {
+    "filename": "2024_q1.md",
+    "year": 2024,
+    "question": "q1",
+    "question_type": "comparison",
+    "concepts": [
+      "another work of art that demonstrates exchange between different cultures",
+      "the interaction between cultures is demonstrated in each work"
+    ]
+  },
+  {
+    "filename": "2024_q2.md",
+    "year": 2024,
+    "question": "q2",
+    "question_type": "visual_contextual_analysis",
+    "concepts": [
+      "how the evidence supports the claim",
+      "the evidence supports the claim"
+    ]
+  },
+  {
+    "filename": "2024_q3.md",
+    "year": 2024,
+    "question": "q3",
+    "question_type": "visual_analysis",
+    "concepts": [
+      "how the artist creates spatial depth",
+      "visual characteristics of the selected artwork, tar beach by faith ringgold",
+      "how the artist creates spatial dept h",
+      "how the work tells or communicates a story",
+      "one specific visual characteristic of tar beach",
+      "the artist creates spatial depth"
+    ]
+  },
+  {
+    "filename": "2024_q4.md",
+    "year": 2024,
+    "question": "q4",
+    "question_type": "contextual_analysis",
+    "concepts": [
+      "at least one visual characteristic of the funeral banner of lady dai",
+      "the original location of work",
+      "how the subject matter of the work demonstrates han dynasty beliefs abou",
+      "the subject matter of the work demonstrates han dynasty beliefs abou"
+    ]
+  },
+  {
+    "filename": "2024_q5.md",
+    "year": 2024,
+    "question": "q5",
+    "question_type": "attribution",
+    "concepts": []
+  },
+  {
+    "filename": "2024_q6.md",
+    "year": 2024,
+    "question": "q6",
+    "question_type": "continuity_change",
+    "concepts": [
+      "the work shown demonstrates continuity with earlier pueblo artistic traditions"
+    ]
+  },
+  {
+    "filename": "2025_q1.md",
+    "year": 2025,
+    "question": "q1",
+    "question_type": "comparison",
+    "concepts": [
+      "another painting that depicts human activity within a natural landscape"
+    ]
+  },
+  {
+    "filename": "2025_q2.md",
+    "year": 2025,
+    "question": "q2",
+    "question_type": "visual_contextual_analysis",
+    "concepts": [
+      "how the installation communicates political, cultural, or personal meaning",
+      "how the evidence supports the claim",
+      "the installation communicates political, cultural, or personal meaning",
+      "the evidence supports the claim"
+    ]
+  },
+  {
+    "filename": "2025_q3.md",
+    "year": 2025,
+    "question": "q3",
+    "question_type": "visual_analysis",
+    "concepts": [
+      "the landscape as a specific place in mexico"
+    ]
+  },
+  {
+    "filename": "2025_q4.md",
+    "year": 2025,
+    "question": "q4",
+    "question_type": "contextual_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2025_q5.md",
+    "year": 2025,
+    "question": "q5",
+    "question_type": "attribution",
+    "concepts": []
+  },
+  {
+    "filename": "2025_q6.md",
+    "year": 2025,
+    "question": "q6",
+    "question_type": "continuity_change",
+    "concepts": []
+  }
+]

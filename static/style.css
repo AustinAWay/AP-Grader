@@ -36,6 +36,45 @@ header .subtitle {
     margin-top: 2px;
 }
 
+/* Subject selector */
+.subject-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.subject-selector label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.subject-selector select {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    color: #1a1a1a;
+    cursor: pointer;
+    min-width: 280px;
+    transition: border-color 0.15s;
+}
+
+.subject-selector select:hover {
+    border-color: #2563eb;
+}
+
+.subject-selector select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
 /* Upload zone */
 .upload-zone {
     border: 2px dashed #d1d5db;
@@ -307,6 +346,26 @@ header .subtitle {
     background: #dc2626;
 }
 
+.score-badge.partial-high {
+    background: #ca8a04;
+    min-width: 36px;
+    width: auto;
+    padding: 0 6px;
+    font-size: 12px;
+}
+
+.score-badge.partial-low {
+    background: #ea580c;
+    min-width: 36px;
+    width: auto;
+    padding: 0 6px;
+    font-size: 12px;
+}
+
+.part-card.partial {
+    border-left-color: #ca8a04;
+}
+
 .part-body {
     padding: 0 20px 20px;
 }
@@ -428,6 +487,49 @@ header .subtitle {
 
 .callout.remediation .callout-label {
     color: #92400e;
+}
+
+/* Multi-essay sections */
+.essay-section {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.essay-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+    user-select: none;
+}
+
+.essay-header:hover {
+    background: #f3f4f6;
+}
+
+.essay-label {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.essay-score {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.essay-body {
+    padding: 20px;
+}
+
+.essay-body.collapsed {
+    display: none;
 }
 
 /* Overall analysis */

@@ -1,0 +1,246 @@
+[
+  {
+    "filename": "2021_q1.md",
+    "year": 2021,
+    "question": "q1",
+    "question_type": "synthesis",
+    "concepts": []
+  },
+  {
+    "filename": "2021_q2.md",
+    "year": 2021,
+    "question": "q2",
+    "question_type": "rhetorical_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2021_q3.md",
+    "year": 2021,
+    "question": "q3",
+    "question_type": "argument",
+    "concepts": []
+  },
+  {
+    "filename": "2022_q1.md",
+    "year": 2022,
+    "question": "q1",
+    "question_type": "synthesis",
+    "concepts": []
+  },
+  {
+    "filename": "2022_q2.md",
+    "year": 2022,
+    "question": "q2",
+    "question_type": "rhetorical_analysis",
+    "concepts": []
+  },
+  {
+    "filename": "2022_q3.md",
+    "year": 2022,
+    "question": "q3",
+    "question_type": "argument",
+    "concepts": []
+  },
+  {
+    "filename": "2023_set1_q1.md",
+    "year": 2023,
+    "question": "q1",
+    "set": 1,
+    "question_type": "synthesis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2023_set1_q2.md",
+    "year": 2023,
+    "question": "q2",
+    "set": 1,
+    "question_type": "rhetorical_analysis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2023_set1_q3.md",
+    "year": 2023,
+    "question": "q3",
+    "set": 1,
+    "question_type": "argument",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2023_set2_q1.md",
+    "year": 2023,
+    "question": "q1",
+    "set": 2,
+    "question_type": "synthesis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2023_set2_q2.md",
+    "year": 2023,
+    "question": "q2",
+    "set": 2,
+    "question_type": "rhetorical_analysis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2023_set2_q3.md",
+    "year": 2023,
+    "question": "q3",
+    "set": 2,
+    "question_type": "argument",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2024_set1_q1.md",
+    "year": 2024,
+    "question": "q1",
+    "set": 1,
+    "question_type": "synthesis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "and to what extent the structures can be altered, renovated, or replaced",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2024_set1_q2.md",
+    "year": 2024,
+    "question": "q2",
+    "set": 1,
+    "question_type": "rhetorical_analysis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2024_set1_q3.md",
+    "year": 2024,
+    "question": "q3",
+    "set": 1,
+    "question_type": "argument",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2024_set2_q1.md",
+    "year": 2024,
+    "question": "q1",
+    "set": 2,
+    "question_type": "synthesis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2024_set2_q2.md",
+    "year": 2024,
+    "question": "q2",
+    "set": 2,
+    "question_type": "rhetorical_analysis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2024_set2_q3.md",
+    "year": 2024,
+    "question": "q3",
+    "set": 2,
+    "question_type": "argument",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2025_set1_q1.md",
+    "year": 2025,
+    "question": "q1",
+    "set": 1,
+    "question_type": "synthesis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning",
+      "to remove space debris"
+    ]
+  },
+  {
+    "filename": "2025_set1_q2.md",
+    "year": 2025,
+    "question": "q2",
+    "set": 1,
+    "question_type": "rhetorical_analysis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning",
+      "that they have made significant contributions"
+    ]
+  },
+  {
+    "filename": "2025_set1_q3.md",
+    "year": 2025,
+    "question": "q3",
+    "set": 1,
+    "question_type": "argument",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning",
+      "much they have grown"
+    ]
+  },
+  {
+    "filename": "2025_set2_q1.md",
+    "year": 2025,
+    "question": "q1",
+    "set": 2,
+    "question_type": "synthesis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2025_set2_q2.md",
+    "year": 2025,
+    "question": "q2",
+    "set": 2,
+    "question_type": "rhetorical_analysis",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  },
+  {
+    "filename": "2025_set2_q3.md",
+    "year": 2025,
+    "question": "q3",
+    "set": 2,
+    "question_type": "argument",
+    "concepts": [
+      "how the evidence supports your line of reasoning",
+      "the evidence supports your line of reasoning"
+    ]
+  }
+]
