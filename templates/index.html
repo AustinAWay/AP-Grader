@@ -23,11 +23,6 @@
 
     <div class="actions">
         <button class="btn-grade" id="gradeBtn" disabled>Grade</button>
-        <label class="thinking-toggle">
-            <input type="checkbox" id="thinkingToggle" checked>
-            <span class="toggle-label">Extended thinking</span>
-            <span class="toggle-hint" id="toggleHint">Deeper reasoning, slower (2-6 min)</span>
-        </label>
     </div>
 
     <div class="loading" id="loading">
@@ -105,14 +100,6 @@ function renderFileList() {
 }
 
 const statusLog = document.getElementById("statusLog");
-const thinkingToggle = document.getElementById("thinkingToggle");
-const toggleHint = document.getElementById("toggleHint");
-
-thinkingToggle.addEventListener("change", () => {
-    toggleHint.textContent = thinkingToggle.checked
-        ? "Deeper reasoning, slower (2-6 min)"
-        : "Faster, less reasoning (1-2 min)";
-});
 
 gradeBtn.addEventListener("click", async () => {
     if (selectedFiles.length === 0) return;
@@ -127,7 +114,6 @@ gradeBtn.addEventListener("click", async () => {
 
     const formData = new FormData();
     selectedFiles.forEach(f => formData.append("files", f));
-    formData.append("thinking", thinkingToggle.checked ? "on" : "off");
 
     try {
         const resp = await fetch("/grade", { method: "POST", body: formData });
