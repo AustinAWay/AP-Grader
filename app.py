@@ -360,11 +360,10 @@ def extract_response(resp):
     return thinking_blocks, text_content, parsed_json
 
 
-def run_grader_pass(content_blocks, system_blocks, use_thinking=False, budget_tokens=10000, correction_guidance=None):
+def run_grader_pass(content_blocks, system_blocks, budget_tokens=16000, correction_guidance=None):
     """
-    Grader pass. Phase 1 runs at temperature=0 (no thinking). Phase 3 re-grade
-    uses thinking for deeper reasoning with correction guidance.
-    Temperature and thinking cannot coexist (API constraint).
+    Grader pass with extended thinking at maximum budget.
+    All passes use thinking for deepest reasoning.
     """
     user_content = list(content_blocks)
 
@@ -379,32 +378,28 @@ def run_grader_pass(content_blocks, system_blocks, use_thinking=False, budget_to
 
     user_content.append({"type": "text", "text": instruction})
 
-    kwargs = {
-        "model": MODEL,
-        "max_tokens": 16000,
-        "system": system_blocks,
-        "messages": [{"role": "user", "content": user_content}],
-    }
+    resp = client.messages.create(
+        model=MODEL,
+        max_tokens=16000,
+        thinking={"type": "enabled", "budget_tokens": budget_tokens},
+        system=system_blocks,
+        messages=[{"role": "user", "content": user_content}],
+    )
 
-    if use_thinking:
-        kwargs["thinking"] = {"type": "enabled", "budget_tokens": budget_tokens}
-    else:
-        kwargs["temperature"] = 0
-
-    resp = client.messages.create(**kwargs)
     return extract_response(resp)
 
 
 def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
     """
-    Reviewer pass: temperature=0, no thinking.
-    Reviews the grader's output for errors against the rubric and student response.
+    Reviewer pass with extended thinking at maximum budget.
+    Gets the full system prompt + scored sample references + uploaded documents.
     """
-    review_system = (
+    review_instruction = (
         "You are a senior AP Human Geography scoring reviewer. Your job is to audit a grading assessment "
         "for accuracy. You have the original rubric, student response, scored sample references, and the "
         "grader's output.\n\n"
-        "Check every part (A-G) for:\n"
+        "Think deeply about each part (A-G). For each one, re-read the rubric requirement, re-read the "
+        "student's response, and independently determine whether the grader's verdict is correct. Check for:\n"
         "- Misapplied rubric codes (grader matched a code the student's response doesn't actually satisfy)\n"
         "- Missed correct answers (student response matches a rubric code but grader said not earned)\n"
         "- Wrong reasoning (the analytical chain contradicts the verdict)\n"
@@ -425,23 +420,28 @@ def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
         "}"
     )
 
+    reviewer_system = list(system_blocks) + [
+        {"type": "text", "text": review_instruction},
+    ]
+
     user_content = list(content_blocks)
     user_content.append({
         "type": "text",
         "text": f"<grading_to_review>\n{grading_json_str}\n</grading_to_review>\n\n"
-                "Review the above grading assessment for errors. Compare each verdict against the rubric and student response. Return JSON."
+                "Review the above grading assessment for errors. Compare each verdict against the rubric, "
+                "the student response, and the scored sample references. Return JSON."
     })
 
     resp = client.messages.create(
         model=MODEL,
-        max_tokens=4000,
-        temperature=0,
-        system=[{"type": "text", "text": review_system}] + system_blocks[1:],
+        max_tokens=8000,
+        thinking={"type": "enabled", "budget_tokens": 16000},
+        system=reviewer_system,
         messages=[{"role": "user", "content": user_content}],
     )
 
-    _, text_content, parsed = extract_response(resp)
-    return text_content, parsed
+    thinking_blocks, text_content, parsed = extract_response(resp)
+    return thinking_blocks, text_content, parsed
 
 
 def build_correction_guidance(review_result):
@@ -514,17 +514,17 @@ def grade():
         pipeline_log = []
         ref_filenames = [entry["filename"] for entry in refs]
 
-        # --- Pass 1: Initial grading at temperature=0 ---
+        # --- Pass 1: Initial grading with thinking ---
         pipeline_log.append({
             "pass": 1,
             "label": "Initial Grading",
-            "description": "Grading at temperature=0 for deterministic output",
+            "description": "Grading with extended thinking (budget: 16K tokens)",
             "references_used": ref_filenames,
         })
 
         t0 = time.time()
         thinking_1, text_1, grading_1 = run_grader_pass(
-            all_content_blocks, system_blocks, use_thinking=False
+            all_content_blocks, system_blocks, budget_tokens=16000
         )
         elapsed_1 = round(time.time() - t0, 1)
 
@@ -536,20 +536,21 @@ def grade():
             result["_pipeline"] = pipeline_log
             return jsonify(result)
 
-        # --- Pass 2: Review at temperature=0 ---
+        # --- Pass 2: Verification review with thinking ---
         pipeline_log.append({
             "pass": 2,
             "label": "Verification Review",
-            "description": "Reviewing grading output at temperature=0 for errors",
+            "description": "Reviewing with extended thinking (budget: 16K tokens), full references",
         })
 
         grading_json_str = json.dumps(grading_1, indent=2)
         t0 = time.time()
-        review_text, review_result = run_reviewer_pass(
+        thinking_2, review_text, review_result = run_reviewer_pass(
             grading_json_str, all_content_blocks, system_blocks
         )
         elapsed_2 = round(time.time() - t0, 1)
 
+        pipeline_log[-1]["thinking"] = thinking_2
         pipeline_log[-1]["review_output"] = review_text
         pipeline_log[-1]["elapsed_seconds"] = elapsed_2
 
@@ -565,15 +566,14 @@ def grade():
         pipeline_log.append({
             "pass": 3,
             "label": "Corrected Re-grade",
-            "description": "Re-grading with reviewer corrections as guidance and extended thinking",
+            "description": "Re-grading with extended thinking (budget: 16K tokens) and reviewer corrections",
             "correction_guidance": correction_guidance,
         })
 
         t0 = time.time()
         thinking_3, text_3, grading_3 = run_grader_pass(
             all_content_blocks, system_blocks,
-            use_thinking=True,
-            budget_tokens=12000,
+            budget_tokens=16000,
             correction_guidance=correction_guidance,
         )
         elapsed_3 = round(time.time() - t0, 1)
