@@ -26,7 +26,8 @@
     </div>
 
     <div class="loading" id="loading">
-        <span class="spinner"></span> Grading&hellip; this may take a minute.
+        <span class="spinner"></span>
+        <span id="loadingText">Grading&hellip; this may take a few minutes.</span>
     </div>
 
     <div class="error-msg" id="errorMsg"></div>
@@ -40,6 +41,7 @@ const uploadZone = document.getElementById("uploadZone");
 const fileList = document.getElementById("fileList");
 const gradeBtn = document.getElementById("gradeBtn");
 const loading = document.getElementById("loading");
+const loadingText = document.getElementById("loadingText");
 const errorMsg = document.getElementById("errorMsg");
 const resultsDiv = document.getElementById("results");
 
@@ -101,6 +103,7 @@ gradeBtn.addEventListener("click", async () => {
 
     gradeBtn.disabled = true;
     loading.classList.add("visible");
+    loadingText.textContent = "Running grading pipeline\u2026 this involves multiple passes and may take a few minutes.";
     errorMsg.classList.remove("visible");
     resultsDiv.classList.remove("visible");
     resultsDiv.innerHTML = "";
@@ -155,6 +158,64 @@ function renderRawText(text) {
     resultsDiv.classList.add("visible");
 }
 
+function renderPipeline(pipeline) {
+    if (!pipeline || !pipeline.length) return "";
+
+    let html = `<div class="pipeline-section">
+        <h3>Grading Pipeline</h3>
+        <p class="pipeline-intro">This assessment was produced through a multi-pass pipeline. All reasoning is disclosed below.</p>`;
+
+    pipeline.forEach(pass_info => {
+        const passNum = pass_info.pass;
+        const label = pass_info.label || `Pass ${passNum}`;
+        const desc = pass_info.description || "";
+        const elapsed = pass_info.elapsed_seconds ? ` (${pass_info.elapsed_seconds}s)` : "";
+
+        let statusClass = "";
+        if (pass_info.verdict) statusClass = "pass-ok";
+        else if (pass_info.correction_guidance) statusClass = "pass-correction";
+
+        html += `<div class="pipeline-pass ${statusClass}">
+            <div class="pass-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+                <span class="pass-label">Pass ${passNum}: ${esc(label)}</span>
+                <span class="pass-meta">${esc(desc)}${elapsed}</span>
+            </div>
+            <div class="pass-body">`;
+
+        if (pass_info.thinking && pass_info.thinking.length) {
+            html += `<div class="thinking-section">
+                <div class="thinking-label">Thinking</div>`;
+            pass_info.thinking.forEach((t, i) => {
+                html += `<div class="thinking-block">${esc(t)}</div>`;
+            });
+            html += `</div>`;
+        }
+
+        if (pass_info.review_output) {
+            html += `<div class="review-section">
+                <div class="thinking-label">Review Output</div>
+                <div class="thinking-block">${esc(pass_info.review_output)}</div>
+            </div>`;
+        }
+
+        if (pass_info.verdict) {
+            html += `<div class="pass-verdict">${esc(pass_info.verdict)}</div>`;
+        }
+
+        if (pass_info.correction_guidance) {
+            html += `<div class="correction-section">
+                <div class="thinking-label">Correction Guidance Sent to Re-grader</div>
+                <div class="thinking-block">${esc(pass_info.correction_guidance)}</div>
+            </div>`;
+        }
+
+        html += `</div></div>`;
+    });
+
+    html += `</div>`;
+    return html;
+}
+
 function renderResults(data) {
     const total = data.total_score ?? 0;
     const max = data.max_score ?? 7;
@@ -162,7 +223,6 @@ function renderResults(data) {
 
     let html = "";
 
-    // Score banner
     html += `
         <div class="score-banner">
             <div class="score-value">${total} / ${max}</div>
@@ -172,19 +232,16 @@ function renderResults(data) {
         </div>
     `;
 
-    // Performance tag
     const perf = data.overall_analysis?.performance_level;
     if (perf) {
         html += `<div class="performance-tag">${esc(perf)}</div>`;
     }
 
-    // Topic summary
     const topic = data.question_metadata?.topic_summary;
     if (topic) {
         html += `<div class="topic-summary">${esc(topic)}</div>`;
     }
 
-    // Part cards
     if (data.parts && data.parts.length) {
         data.parts.forEach(part => {
             const earned = part.earned;
@@ -239,7 +296,6 @@ function renderResults(data) {
         });
     }
 
-    // Overall analysis
     const oa = data.overall_analysis;
     if (oa) {
         html += `<div class="overall-analysis"><h3>Overall Analysis</h3>`;
@@ -256,6 +312,11 @@ function renderResults(data) {
             html += `<div class="analysis-section"><h4>Recommendations</h4><p>${esc(oa.skill_recommendations)}</p></div>`;
         }
         html += `</div>`;
+    }
+
+    // Pipeline disclosure
+    if (data._pipeline) {
+        html += renderPipeline(data._pipeline);
     }
 
     resultsDiv.innerHTML = html;

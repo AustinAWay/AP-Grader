@@ -1,8 +1,12 @@
 """
 AP Human Geography FRQ Grader — Flask Application
 
-Grades student FRQ responses against College Board rubrics using Claude Opus 4.6
-with adaptive thinking, calibrated by real scored sample references (2021-2025).
+Three-pass grading pipeline:
+  1. Grader pass with extended thinking (budget_tokens)
+  2. Reviewer pass at temperature=0 (no thinking) to catch errors
+  3. If errors found, re-grade with reviewer corrections as guidance
+
+All thinking is disclosed to the user.
 """
 
 import os
@@ -10,6 +14,7 @@ import json
 import base64
 import re
 import traceback
+import time
 from pathlib import Path
 
 import fitz
@@ -135,12 +140,8 @@ def select_references(selector_result, sample_index):
         entry_concepts = set(c.lower() for c in entry.get("concepts", []))
         entry_qtype = entry.get("question_type", "").lower()
 
-        unit_overlap = len(units & entry_units)
-        score += unit_overlap * 3
-
-        concept_overlap = len(concepts & entry_concepts)
-        score += concept_overlap * 2
-
+        score += len(units & entry_units) * 3
+        score += len(concepts & entry_concepts) * 2
         if qtype and qtype == entry_qtype:
             score += 2
 
@@ -149,12 +150,10 @@ def select_references(selector_result, sample_index):
     scored.sort(key=lambda x: -x[0])
 
     selected = []
-    selected_units = set()
     for score_val, entry in scored:
         if len(selected) >= 5:
             break
         selected.append(entry)
-        selected_units.update(entry.get("units", []))
 
     if len(selected) < 4:
         for entry in sample_index:
@@ -163,16 +162,12 @@ def select_references(selector_result, sample_index):
             if len(selected) >= 4:
                 break
 
-    anchor_needed = True
-    for entry in selected:
-        entry_units = set(entry.get("units", []))
-        if not entry_units & units:
-            anchor_needed = False
-            break
+    anchor_needed = all(
+        set(e.get("units", [])) & units for e in selected
+    )
     if anchor_needed and len(selected) < 6:
         for entry in sample_index:
-            entry_units = set(entry.get("units", []))
-            if not entry_units & units and entry not in selected:
+            if not set(entry.get("units", [])) & units and entry not in selected:
                 selected.append(entry)
                 break
 
@@ -202,33 +197,132 @@ def run_selector(content_blocks):
     return {"units": [], "concepts": [], "question_type": ""}
 
 
-def run_grader(content_blocks, system_prompt, reference_text):
-    """Call 2: deep grading with adaptive thinking."""
-    system = [
-        {"type": "text", "text": system_prompt},
-        {"type": "text", "text": f"<scored_sample_references>\n{reference_text}\n</scored_sample_references>"},
-    ]
+# ---------------------------------------------------------------------------
+# Three-pass grading pipeline
+# ---------------------------------------------------------------------------
 
-    user_content = content_blocks + [
-        {"type": "text", "text": "Grade the student response(s) against the rubric provided. Return your assessment as JSON matching the schema specified in your instructions."},
-    ]
+def extract_response(resp):
+    """Extract thinking blocks and text/JSON from an API response."""
+    thinking_blocks = []
+    text_content = None
+
+    for block in resp.content:
+        if block.type == "thinking":
+            thinking_blocks.append(block.thinking)
+        elif block.type == "text":
+            text_content = block.text.strip()
+
+    parsed_json = None
+    if text_content:
+        match = re.search(r"\{.*\}", text_content, re.DOTALL)
+        if match:
+            try:
+                parsed_json = json.loads(match.group())
+            except json.JSONDecodeError:
+                pass
+
+    return thinking_blocks, text_content, parsed_json
+
+
+def run_grader_pass(content_blocks, system_blocks, budget_tokens=10000, correction_guidance=None):
+    """
+    Grader pass with extended thinking.
+    Thinking is incompatible with temperature, so temperature stays at default.
+    """
+    user_content = list(content_blocks)
+
+    instruction = "Grade the student response(s) against the rubric provided. Return your assessment as JSON matching the schema specified in your instructions."
+
+    if correction_guidance:
+        instruction += (
+            "\n\nIMPORTANT — A prior review identified potential errors in a previous grading attempt. "
+            "Consider the following corrections carefully and re-evaluate each part from scratch:\n\n"
+            f"{correction_guidance}"
+        )
+
+    user_content.append({"type": "text", "text": instruction})
 
     resp = client.messages.create(
         model=MODEL,
         max_tokens=16000,
-        thinking={"type": "adaptive"},
-        system=system,
+        thinking={"type": "enabled", "budget_tokens": budget_tokens},
+        system=system_blocks,
         messages=[{"role": "user", "content": user_content}],
     )
 
-    for block in resp.content:
-        if block.type == "text":
-            text = block.text.strip()
-            match = re.search(r"\{.*\}", text, re.DOTALL)
-            if match:
-                return json.loads(match.group())
-            return {"raw_text": text}
-    return {"error": "No text in response"}
+    return extract_response(resp)
+
+
+def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
+    """
+    Reviewer pass: temperature=0, no thinking.
+    Reviews the grader's output for errors against the rubric and student response.
+    """
+    review_system = (
+        "You are a senior AP Human Geography scoring reviewer. Your job is to audit a grading assessment "
+        "for accuracy. You have the original rubric, student response, scored sample references, and the "
+        "grader's output.\n\n"
+        "Check every part (A-G) for:\n"
+        "- Misapplied rubric codes (grader matched a code the student's response doesn't actually satisfy)\n"
+        "- Missed correct answers (student response matches a rubric code but grader said not earned)\n"
+        "- Wrong reasoning (the analytical chain contradicts the verdict)\n"
+        "- Incorrect remediation (remediation cites a rubric code that doesn't exist or doesn't apply)\n"
+        "- Factual errors in the reasoning\n\n"
+        "Return ONLY valid JSON with this schema:\n"
+        "{\n"
+        '  "errors_found": boolean,\n'
+        '  "review_summary": "Brief overall assessment of the grading quality",\n'
+        '  "part_reviews": [\n'
+        "    {\n"
+        '      "part": "A",\n'
+        '      "correct": boolean,\n'
+        '      "issue": "Description of the error, or null if correct",\n'
+        '      "recommended_verdict": "earned" or "not_earned" or null if no change needed\n'
+        "    }\n"
+        "  ]\n"
+        "}"
+    )
+
+    user_content = list(content_blocks)
+    user_content.append({
+        "type": "text",
+        "text": f"<grading_to_review>\n{grading_json_str}\n</grading_to_review>\n\n"
+                "Review the above grading assessment for errors. Compare each verdict against the rubric and student response. Return JSON."
+    })
+
+    resp = client.messages.create(
+        model=MODEL,
+        max_tokens=4000,
+        temperature=0,
+        system=[{"type": "text", "text": review_system}] + system_blocks[1:],
+        messages=[{"role": "user", "content": user_content}],
+    )
+
+    _, text_content, parsed = extract_response(resp)
+    return text_content, parsed
+
+
+def build_correction_guidance(review_result):
+    """Convert reviewer output into correction guidance for the re-grade."""
+    if not review_result or not review_result.get("errors_found"):
+        return None
+
+    lines = []
+    if review_result.get("review_summary"):
+        lines.append(f"Reviewer summary: {review_result['review_summary']}")
+        lines.append("")
+
+    for pr in review_result.get("part_reviews", []):
+        if not pr.get("correct") and pr.get("issue"):
+            part = pr.get("part", "?")
+            issue = pr["issue"]
+            rec = pr.get("recommended_verdict", "")
+            lines.append(f"Part {part}: {issue}")
+            if rec:
+                lines.append(f"  Recommended verdict: {rec}")
+            lines.append("")
+
+    return "\n".join(lines) if lines else None
 
 
 # ---------------------------------------------------------------------------
@@ -269,13 +363,85 @@ def grade():
         refs = select_references(selector_result, sample_index)
         ref_texts = []
         for entry in refs:
-            fname = entry["filename"]
-            content = load_sample_file(fname)
-            ref_texts.append(f"--- Reference: {fname} ---\n{content}")
+            content = load_sample_file(entry["filename"])
+            ref_texts.append(f"--- Reference: {entry['filename']} ---\n{content}")
         reference_text = "\n\n".join(ref_texts)
 
-        result = run_grader(all_content_blocks, system_prompt, reference_text)
-        return jsonify(result)
+        system_blocks = [
+            {"type": "text", "text": system_prompt},
+            {"type": "text", "text": f"<scored_sample_references>\n{reference_text}\n</scored_sample_references>"},
+        ]
+
+        pipeline_log = []
+
+        # --- Pass 1: Initial grading with thinking ---
+        pipeline_log.append({
+            "pass": 1,
+            "label": "Initial Grading",
+            "description": "Grading with extended thinking enabled",
+        })
+
+        t0 = time.time()
+        thinking_1, text_1, grading_1 = run_grader_pass(
+            all_content_blocks, system_blocks, budget_tokens=10000
+        )
+        elapsed_1 = round(time.time() - t0, 1)
+
+        pipeline_log[-1]["thinking"] = thinking_1
+        pipeline_log[-1]["elapsed_seconds"] = elapsed_1
+
+        if not grading_1:
+            result = grading_1 or {"raw_text": text_1 or "No response from grader"}
+            result["_pipeline"] = pipeline_log
+            return jsonify(result)
+
+        # --- Pass 2: Review at temperature=0 ---
+        pipeline_log.append({
+            "pass": 2,
+            "label": "Verification Review",
+            "description": "Reviewing grading output at temperature=0 for errors",
+        })
+
+        grading_json_str = json.dumps(grading_1, indent=2)
+        t0 = time.time()
+        review_text, review_result = run_reviewer_pass(
+            grading_json_str, all_content_blocks, system_blocks
+        )
+        elapsed_2 = round(time.time() - t0, 1)
+
+        pipeline_log[-1]["review_output"] = review_text
+        pipeline_log[-1]["elapsed_seconds"] = elapsed_2
+
+        errors_found = review_result and review_result.get("errors_found", False)
+
+        if not errors_found:
+            pipeline_log[-1]["verdict"] = "No errors found — using initial grading"
+            grading_1["_pipeline"] = pipeline_log
+            return jsonify(grading_1)
+
+        # --- Pass 3: Re-grade with correction guidance + thinking ---
+        correction_guidance = build_correction_guidance(review_result)
+        pipeline_log.append({
+            "pass": 3,
+            "label": "Corrected Re-grade",
+            "description": "Re-grading with reviewer corrections as guidance and extended thinking",
+            "correction_guidance": correction_guidance,
+        })
+
+        t0 = time.time()
+        thinking_3, text_3, grading_3 = run_grader_pass(
+            all_content_blocks, system_blocks,
+            budget_tokens=12000,
+            correction_guidance=correction_guidance,
+        )
+        elapsed_3 = round(time.time() - t0, 1)
+
+        pipeline_log[-1]["thinking"] = thinking_3
+        pipeline_log[-1]["elapsed_seconds"] = elapsed_3
+
+        final = grading_3 or {"raw_text": text_3 or "No response from re-grade"}
+        final["_pipeline"] = pipeline_log
+        return jsonify(final)
 
     except anthropic.APIError as e:
         return jsonify({"error": f"API error: {str(e)}"}), 502
