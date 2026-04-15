@@ -405,8 +405,8 @@ def run_grader_pass(content_blocks, system_blocks, correction_guidance=None):
     def make_stream():
         return client.messages.stream(
             model=MODEL,
-            max_tokens=48000,
-            thinking={"type": "enabled", "budget_tokens": 32000},
+            max_tokens=32000,
+            thinking={"type": "enabled", "budget_tokens": 16000},
             system=system_blocks,
             messages=[{"role": "user", "content": user_content}],
         )
@@ -457,8 +457,8 @@ def run_reviewer_pass(grading_json_str, content_blocks, system_blocks):
     def make_stream():
         return client.messages.stream(
             model=MODEL,
-            max_tokens=48000,
-            thinking={"type": "enabled", "budget_tokens": 32000},
+            max_tokens=32000,
+            thinking={"type": "enabled", "budget_tokens": 16000},
             system=reviewer_system,
             messages=[{"role": "user", "content": user_content}],
         )
