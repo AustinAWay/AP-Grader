@@ -1,0 +1,92 @@
+/Users/austinway/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[apwh·R2] submitting grade_batch...
+[apush·R2] submitting grade_batch...
+[aphg·R2] submitting grade_batch...
+[apwh·R2] batch_id=20260416-213721-b383e4
+[apwh·R2] status: Loading AP World History: Modern rubric and reference samples...
+[apush·R2] batch_id=20260416-213722-03d19b
+[apwh·R2] status: Selecting reference samples for batch (one selector pass)...
+[apush·R2] status: Loading AP United States History rubric and reference samples...
+[apush·R2] status: Selecting reference samples for batch (one selector pass)...
+[aphg·R2] batch_id=20260416-213722-8adafa
+[aphg·R2] status: Loading AP Human Geography rubric and reference samples...
+[aphg·R2] status: Selecting reference samples for batch (one selector pass)...
+[aphg·R2] status: Selected 5 reference samples.
+[aphg·R2] status: Extracting canonical rubric structure (one-time pass)...
+[apush·R2] status: Selected 5 reference samples.
+[apush·R2] status: Extracting canonical rubric structure (one-time pass)...
+[apwh·R2] status: Selected 6 reference samples.
+[apwh·R2] status: Extracting canonical rubric structure (one-time pass)...
+[aphg·R2] status: Rubric structure locked: 3 question(s), total max = 21 points.
+[aphg·R2] status: Spawning 5 parallel graders for 18 students.
+[apush·R2] status: Rubric structure locked: 8 question(s), total max = 22 points.
+[apush·R2] status: Spawning 5 parallel graders for 9 students.
+[apwh·R2] status: Rubric structure locked: 8 question(s), total max = 22 points.
+[apwh·R2] status: Spawning 5 parallel graders for 9 students.
+[aphg·R2] Klein Evan: 19/21
+[aphg·R2] Castillo Gus: 12/21
+[aphg·R2] Barba Sydney: 15/21
+[aphg·R2] Kuchinsky Jacob: 17/21
+[aphg·R2] Dudarev Boris: 13/21
+[apwh·R2] Grams Stella: 19/22
+[apush·R2] Grams Maddy: 20/22
+[apush·R2] Kakarlapudi Ananya: 22/22
+[apwh·R2] Dietz Ella: 19/22
+[apwh·R2] Cai Michael: 15/22
+[apush·R2] Margain Paty: 19/22
+[apwh·R2] Cotner Emma: 17/22
+[apwh·R2] Cole Stella: 17/22
+[apush·R2] Gremont Ella: 20/22
+[apush·R2] Parelly Geetesh: 18/22
+[aphg·R2] exception: Response ended prematurely
+[apwh·R2] exception: Response ended prematurely
+[apush·R2] exception: Response ended prematurely
+
+=== Round 2 batch ids ===
+  aphg: None
+  apwh: None
+  apush: None
+/Users/austinway/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[apwh·R2] submitting grade_batch...
+[apwh·R2] batch_id=20260416-214418-62a4a3
+[apwh·R2] status: Loading AP World History: Modern rubric and reference samples...
+[apwh·R2] status: Selecting reference samples for batch (one selector pass)...
+[apwh·R2] status: Selected 6 reference samples.
+[apwh·R2] status: Extracting canonical rubric structure (one-time pass)...
+[apwh·R2] status: Rubric structure locked: 8 question(s), total max = 22 points.
+[apwh·R2] status: Spawning 5 parallel graders for 9 students.
+[apwh·R2] Cai Michael: 15/22
+[apwh·R2] Grams Stella: 19/22
+[apwh·R2] Cole Stella: 16/22
+[apwh·R2] Cotner Emma: 16/22
+[apwh·R2] Dietz Ella: 18/22
+[apwh·R2] Lingham Kavin: 12/22
+[apwh·R2] Lenhardt Liamek: 20/22
+[apwh·R2] Price Jackson: 15/22
+[apwh·R2] Tarawneh Saeed: 15/22
+[apwh·R2] batch_done id=20260416-214418-62a4a3 in 461s
+[apush·R2] submitting grade_batch...
+[apush·R2] batch_id=20260416-215200-644cb0
+[apush·R2] status: Loading AP United States History rubric and reference samples...
+[apush·R2] status: Selecting reference samples for batch (one selector pass)...
+[apush·R2] status: Selected 5 reference samples.
+[apush·R2] status: Extracting canonical rubric structure (one-time pass)...
+[apush·R2] status: Rubric structure locked: 8 question(s), total max = 22 points.
+[apush·R2] status: Spawning 5 parallel graders for 9 students.
+[apush·R2] Grams Maddy: 20/22
+[apush·R2] Margain Paty: 19/22
+[apush·R2] Kakarlapudi Ananya: 22/22
+[apush·R2] Gremont Ella: 20/22
+[apush·R2] Parelly Geetesh: 19/22
+[apush·R2] Vudumu Sloka: 18/22
+[apush·R2] Way Austin: 18/22
+[apush·R2] Way Sara Beth: 15/22
+[apush·R2] Walker Caleb: 19/22
+[apush·R2] batch_done id=20260416-215200-644cb0 in 459s
+
+=== Round 2 batch ids ===
+  aphg: None
+  apwh: 20260416-214418-62a4a3
+  apush: 20260416-215200-644cb0

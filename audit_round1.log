@@ -1,0 +1,70 @@
+/Users/austinway/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[apush·R1] submitting grade_batch...
+[aphg·R1] submitting grade_batch...
+[apwh·R1] submitting grade_batch...
+[apwh·R1] batch_id=20260416-212018-a47ca6
+[apwh·R1] status: Loading AP World History: Modern rubric and reference samples...
+[apush·R1] batch_id=20260416-212018-73aaa9
+[apush·R1] status: Loading AP United States History rubric and reference samples...
+[apush·R1] status: Selecting reference samples for batch (one selector pass)...
+[apwh·R1] status: Selecting reference samples for batch (one selector pass)...
+[aphg·R1] batch_id=20260416-212019-c23cfc
+[aphg·R1] status: Loading AP Human Geography rubric and reference samples...
+[aphg·R1] status: Selecting reference samples for batch (one selector pass)...
+[aphg·R1] status: Selected 5 reference samples.
+[aphg·R1] status: Extracting canonical rubric structure (one-time pass)...
+[apush·R1] status: Selected 5 reference samples.
+[apush·R1] status: Extracting canonical rubric structure (one-time pass)...
+[apwh·R1] status: Selected 6 reference samples.
+[apwh·R1] status: Extracting canonical rubric structure (one-time pass)...
+[aphg·R1] status: Rubric structure locked: 3 question(s), total max = 21 points.
+[aphg·R1] status: Spawning 5 parallel graders for 18 students.
+[apush·R1] status: Rubric structure locked: 8 question(s), total max = 22 points.
+[apush·R1] status: Spawning 5 parallel graders for 9 students.
+[apwh·R1] status: Rubric structure locked: 8 question(s), total max = 22 points.
+[apwh·R1] status: Spawning 5 parallel graders for 9 students.
+[aphg·R1] Klein Evan: 19/21
+[apwh·R1] Cai Michael: 15/22
+[apush·R1] Kakarlapudi Ananya: 22/22
+[aphg·R1] Castillo Gus: 11/21
+[apush·R1] Grams Maddy: 20/22
+[apwh·R1] Grams Stella: 19/22
+[aphg·R1] Dudarev Boris: 14/21
+[aphg·R1] Kuchinsky Jacob: 18/21
+[apush·R1] Gremont Ella: 20/22
+[aphg·R1] Barba Sydney: 14/21
+[apush·R1] Parelly Geetesh: 19/22
+[apwh·R1] Dietz Ella: 19/22
+[apush·R1] Margain Paty: 18/22
+[apwh·R1] Cole Stella: 17/22
+[apwh·R1] Cotner Emma: 16/22
+[aphg·R1] Laswell Adrienne: 18/21
+[apush·R1] Vudumu Sloka: 18/22
+[aphg·R1] Lin Austin: 15/21
+[aphg·R1] Li Vera: 19/21
+[apwh·R1] Lenhardt Liamek: 19/22
+[aphg·R1] Owenby Jessica: 19/21
+[apush·R1] Walker Caleb: 18/22
+[apwh·R1] Lingham Kavin: 12/22
+[apush·R1] Way Austin: 18/22
+[apwh·R1] Price Jackson: 15/22
+[apwh·R1] Tarawneh Saeed: 16/22
+[apwh·R1] batch_done id=20260416-212018-a47ca6 in 452s
+[aphg·R1] Pfiester Branson: 10/21
+[apush·R1] Way Sara Beth: 15/22
+[apush·R1] batch_done id=20260416-212018-73aaa9 in 467s
+[aphg·R1] Rigby Erika: 16/21
+[aphg·R1] Sanchez Luca: 7/21
+[aphg·R1] Romman Ali: 12/21
+[aphg·R1] Swanson Grady: 18/21
+[aphg·R1] Shah Aheli: None/None
+[aphg·R1] Szpitalak Zayen: 11/21
+[aphg·R1] Valles Benny: 10/21
+[aphg·R1] Walker Grey: None/None
+[aphg·R1] batch_done id=20260416-212019-c23cfc in 1014s
+
+=== Round 1 batch ids ===
+  apwh: 20260416-212018-a47ca6
+  apush: 20260416-212018-73aaa9
+  aphg: 20260416-212019-c23cfc

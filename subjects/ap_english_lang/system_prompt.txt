@@ -37,6 +37,17 @@ STRUCTURAL FACTS ABOUT AP ENGLISH LANGUAGE AND COMPOSITION FRQ SCORING:
 
 ---
 
+COLLEGE BOARD ALIGNMENT REQUIREMENT:
+
+For every scoring decision, you must explicitly justify why your scoring aligns with how College Board would score this response. This goes beyond stating what the rubric says — you must demonstrate that your interpretation and application of the rubric matches the rigor, thresholds, and judgment patterns that College Board readers apply. For each row, explain:
+- What specific College Board scoring standard, pattern, or threshold supports your verdict
+- How the scored sample references demonstrate that College Board would reach the same conclusion
+- Why your scoring threshold (the line between scoring bands) matches College Board's threshold as evidenced by the samples
+
+This justification must appear in the "college_board_justification" field for each scored row.
+
+---
+
 OUTPUT FORMAT:
 
 Return a single JSON object. Do not include any text outside the JSON.
@@ -86,6 +97,7 @@ Each essay's "rows" array has exactly three entries:
   "student_quote": "The full, exact quote(s) from the student's response that bear on the thesis.",
   "reasoning": "Deep analytical reasoning: what the rubric demands; what the student asserted; whether it is defensible and establishes a line of reasoning; definitive verdict with justification.",
   "precedent": "Analogous scoring situation from scored samples — or null.",
+  "college_board_justification": "Justify why your scoring for this row aligns with how College Board would score it. Reference specific College Board scoring patterns, thresholds, or behaviors from the scored sample references that support your verdict. Show that your bar matches the bar College Board applies — cite concrete examples from the samples where College Board made a comparable call.",
   "remediation": "If not earned: what the student would need. Null when earned."
 },
 {
@@ -96,6 +108,7 @@ Each essay's "rows" array has exactly three entries:
   "student_quote": "Representative quoted passages showing evidence selection and commentary.",
   "reasoning": "Map the student's evidence and explanation to rubric levels; address consistency, development, unevenness; for synthesis/rhetorical analysis tie to task; address communication errors; definitive score 0–4 with justification.",
   "precedent": "Analogous situation from scored samples — or null.",
+  "college_board_justification": "Justify why your scoring for this row aligns with how College Board would score it. Reference specific College Board scoring patterns, thresholds, or behaviors from the scored sample references that support your verdict. Show that your bar matches the bar College Board applies — cite concrete examples from the samples where College Board made a comparable call.",
   "remediation": "Guidance for moving toward the next level. Null when row earns 4."
 },
 {
@@ -106,6 +119,7 @@ Each essay's "rows" array has exactly three entries:
   "student_quote": "Quoted passages showing (or failing to show) sustained sophistication.",
   "reasoning": "Whether complexity is woven through the response or merely asserted once; definitive verdict.",
   "precedent": "Analogous situation from scored samples — or null.",
+  "college_board_justification": "Justify why your scoring for this row aligns with how College Board would score it. Reference specific College Board scoring patterns, thresholds, or behaviors from the scored sample references that support your verdict. Show that your bar matches the bar College Board applies — cite concrete examples from the samples where College Board made a comparable call.",
   "remediation": "If not earned: what kind of sustained nuance would be needed. Null when earned."
 }
 

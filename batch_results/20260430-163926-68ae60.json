@@ -1,0 +1,732 @@
+{
+  "batch_id": "20260430-163926-68ae60",
+  "subject": "apush",
+  "subject_name": "AP United States History",
+  "model": "claude-opus-4-6",
+  "created_at": "2026-04-30T16:43:07",
+  "references_used": [
+    "2021_leq2.md",
+    "2021_leq4.md",
+    "2021_saq1.md",
+    "2021_saq2.md",
+    "2021_saq4.md"
+  ],
+  "selector_result": {
+    "units": [],
+    "concepts": [],
+    "question_type": ""
+  },
+  "rubric_structure": {
+    "questions": [
+      {
+        "id": "1",
+        "type": "saq",
+        "required": true,
+        "choice_group": null,
+        "items": [
+          {
+            "id": "A",
+            "label": "Describe difference between Bonomi's and Winterer's interpretations",
+            "max_score": 1
+          },
+          {
+            "id": "B",
+            "label": "Explain event/development supporting Bonomi's argument",
+            "max_score": 1
+          },
+          {
+            "id": "C",
+            "label": "Explain event/development supporting Winterer's argument",
+            "max_score": 1
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "type": "saq",
+        "required": true,
+        "choice_group": null,
+        "items": [
+          {
+            "id": "A",
+            "label": "Describe Jefferson's purpose in the excerpt",
+            "max_score": 1
+          },
+          {
+            "id": "B",
+            "label": "Explain historical development from 1789-1801 contributing to ideas",
+            "max_score": 1
+          },
+          {
+            "id": "C",
+            "label": "Explain historical event/development from 1801-1840 as effect",
+            "max_score": 1
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "type": "saq",
+        "required": false,
+        "choice_group": "saq_choice",
+        "items": [
+          {
+            "id": "A",
+            "label": "Describe one sectional conflict 1800-1860",
+            "max_score": 1
+          },
+          {
+            "id": "B",
+            "label": "Describe federal government response to sectional conflict",
+            "max_score": 1
+          },
+          {
+            "id": "C",
+            "label": "Explain how one group responded to federal actions",
+            "max_score": 1
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "type": "saq",
+        "required": false,
+        "choice_group": "saq_choice",
+        "items": [
+          {
+            "id": "A",
+            "label": "Describe one societal issue 1945-1980",
+            "max_score": 1
+          },
+          {
+            "id": "B",
+            "label": "Describe federal government response to societal issue",
+            "max_score": 1
+          },
+          {
+            "id": "C",
+            "label": "Explain how one group responded to federal actions",
+            "max_score": 1
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "type": "dbq",
+        "required": true,
+        "choice_group": null,
+        "items": [
+          {
+            "id": "thesis_claim",
+            "label": "Thesis/Claim",
+            "max_score": 1
+          },
+          {
+            "id": "contextualization",
+            "label": "Contextualization",
+            "max_score": 1
+          },
+          {
+            "id": "evidence_from_documents",
+            "label": "Evidence from Documents",
+            "max_score": 2
+          },
+          {
+            "id": "evidence_beyond_documents",
+            "label": "Evidence Beyond the Documents",
+            "max_score": 1
+          },
+          {
+            "id": "sourcing",
+            "label": "Sourcing",
+            "max_score": 1
+          },
+          {
+            "id": "complexity",
+            "label": "Complex Understanding",
+            "max_score": 1
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "type": "leq",
+        "required": false,
+        "choice_group": "leq_choice",
+        "items": [
+          {
+            "id": "thesis_claim",
+            "label": "Thesis/Claim",
+            "max_score": 1
+          },
+          {
+            "id": "contextualization",
+            "label": "Contextualization",
+            "max_score": 1
+          },
+          {
+            "id": "evidence",
+            "label": "Evidence",
+            "max_score": 2
+          },
+          {
+            "id": "analysis_and_reasoning",
+            "label": "Analysis and Reasoning",
+            "max_score": 2
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "type": "leq",
+        "required": false,
+        "choice_group": "leq_choice",
+        "items": [
+          {
+            "id": "thesis_claim",
+            "label": "Thesis/Claim",
+            "max_score": 1
+          },
+          {
+            "id": "contextualization",
+            "label": "Contextualization",
+            "max_score": 1
+          },
+          {
+            "id": "evidence",
+            "label": "Evidence",
+            "max_score": 2
+          },
+          {
+            "id": "analysis_and_reasoning",
+            "label": "Analysis and Reasoning",
+            "max_score": 2
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "type": "leq",
+        "required": false,
+        "choice_group": "leq_choice",
+        "items": [
+          {
+            "id": "thesis_claim",
+            "label": "Thesis/Claim",
+            "max_score": 1
+          },
+          {
+            "id": "contextualization",
+            "label": "Contextualization",
+            "max_score": 1
+          },
+          {
+            "id": "evidence",
+            "label": "Evidence",
+            "max_score": 2
+          },
+          {
+            "id": "analysis_and_reasoning",
+            "label": "Analysis and Reasoning",
+            "max_score": 2
+          }
+        ]
+      }
+    ],
+    "choice_groups": [
+      {
+        "id": "saq_choice",
+        "description": "Answer either Question 3 or Question 4",
+        "pick_count": 1,
+        "question_ids": [
+          "3",
+          "4"
+        ]
+      },
+      {
+        "id": "leq_choice",
+        "description": "Answer one of Question 6, Question 7, or Question 8",
+        "pick_count": 1,
+        "question_ids": [
+          "6",
+          "7",
+          "8"
+        ]
+      }
+    ],
+    "total_max": 22,
+    "flat_items": [
+      {
+        "part": "1A",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "saq"
+      },
+      {
+        "part": "1B",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "saq"
+      },
+      {
+        "part": "1C",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "saq"
+      },
+      {
+        "part": "2A",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "saq"
+      },
+      {
+        "part": "2B",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "saq"
+      },
+      {
+        "part": "2C",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "saq"
+      },
+      {
+        "part": "3A",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "saq"
+      },
+      {
+        "part": "3B",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "saq"
+      },
+      {
+        "part": "3C",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "saq"
+      },
+      {
+        "part": "4A",
+        "max_score": 1,
+        "question_id": "4",
+        "question_type": "saq"
+      },
+      {
+        "part": "4B",
+        "max_score": 1,
+        "question_id": "4",
+        "question_type": "saq"
+      },
+      {
+        "part": "4C",
+        "max_score": 1,
+        "question_id": "4",
+        "question_type": "saq"
+      },
+      {
+        "part": "5_thesis_claim",
+        "max_score": 1,
+        "question_id": "5",
+        "question_type": "dbq"
+      },
+      {
+        "part": "5_contextualization",
+        "max_score": 1,
+        "question_id": "5",
+        "question_type": "dbq"
+      },
+      {
+        "part": "5_evidence_from_documents",
+        "max_score": 2,
+        "question_id": "5",
+        "question_type": "dbq"
+      },
+      {
+        "part": "5_evidence_beyond_documents",
+        "max_score": 1,
+        "question_id": "5",
+        "question_type": "dbq"
+      },
+      {
+        "part": "5_sourcing",
+        "max_score": 1,
+        "question_id": "5",
+        "question_type": "dbq"
+      },
+      {
+        "part": "5_complexity",
+        "max_score": 1,
+        "question_id": "5",
+        "question_type": "dbq"
+      },
+      {
+        "part": "6_thesis_claim",
+        "max_score": 1,
+        "question_id": "6",
+        "question_type": "leq"
+      },
+      {
+        "part": "6_contextualization",
+        "max_score": 1,
+        "question_id": "6",
+        "question_type": "leq"
+      },
+      {
+        "part": "6_evidence",
+        "max_score": 2,
+        "question_id": "6",
+        "question_type": "leq"
+      },
+      {
+        "part": "6_analysis_and_reasoning",
+        "max_score": 2,
+        "question_id": "6",
+        "question_type": "leq"
+      },
+      {
+        "part": "7_thesis_claim",
+        "max_score": 1,
+        "question_id": "7",
+        "question_type": "leq"
+      },
+      {
+        "part": "7_contextualization",
+        "max_score": 1,
+        "question_id": "7",
+        "question_type": "leq"
+      },
+      {
+        "part": "7_evidence",
+        "max_score": 2,
+        "question_id": "7",
+        "question_type": "leq"
+      },
+      {
+        "part": "7_analysis_and_reasoning",
+        "max_score": 2,
+        "question_id": "7",
+        "question_type": "leq"
+      },
+      {
+        "part": "8_thesis_claim",
+        "max_score": 1,
+        "question_id": "8",
+        "question_type": "leq"
+      },
+      {
+        "part": "8_contextualization",
+        "max_score": 1,
+        "question_id": "8",
+        "question_type": "leq"
+      },
+      {
+        "part": "8_evidence",
+        "max_score": 2,
+        "question_id": "8",
+        "question_type": "leq"
+      },
+      {
+        "part": "8_analysis_and_reasoning",
+        "max_score": 2,
+        "question_id": "8",
+        "question_type": "leq"
+      }
+    ],
+    "question_totals": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 7,
+      "6": 6,
+      "7": 6,
+      "8": 6
+    }
+  },
+  "students": [
+    {
+      "name": "Way Sara Beth",
+      "absent_or_skipped_names": [
+        "Way Austin"
+      ],
+      "response_preview": "Question 1 null\nA) One major difference between Bonomi's and Winterer's historical interpretations of the causes of the American Revolution is that Bonami \nbelieved that the American Revolution was based on religious doctorine while Winterer belived that it was based on the enlightenment. More \nspecifically, Bonomi's belief that it was based on religious doctorine demonstrates his belief that the ",
+      "response_full": "Question 1 null\nA) One major difference between Bonomi's and Winterer's historical interpretations of the causes of the American Revolution is that Bonami \nbelieved that the American Revolution was based on religious doctorine while Winterer belived that it was based on the enlightenment. More \nspecifically, Bonomi's belief that it was based on religious doctorine demonstrates his belief that the causes were based on pre-existing \nmaterial. On the contrary, Winterer believed that it was based off some thing new, the enlightement, which emerged as a result of new \nhistorical developments. \nB) One development in the 1700s that supports Bonami's argument about the causes of the American Revolution is the increasing religious \nseparation of Britains colonies from Britain. Many British citizens began seaking freedom from religious prosecution in Britain. Colonies in \nNew England demostraded the differences that British colonies had in religion. Those colonies differed in their interpretations of the Bible \nwhich was used for the justification of the need from a separation from Europe which directly led to the American Revolution. \nC) One event in the 1700s that could be used to support Winterer's argument about the causes of the American Revolution is Boston Tea \nParty. Winterer claims that the enlightened age was what contributed to the American Revolution. The enlightened age brought ideas that \nmen were born with rights from birth that could not be taken away. When the British began implementing acts such as the Stamp Act, it \ndirectly voilated colonists new beliefs of certain rights. No taxation without representation was a direct result of enlightenment ideas which \nled to the Boston Tea Party. Acts like the Boston Tea Party angered the British and directly contributed to the start of the American \nRevolution. \nQuestion 2 null\nA) Jefferson's purpose in the excerpt was to unite American citizens regardless of their political party. During, and leading up to, Jeffersons \npresidency, there began an increasing and heated debate over political parties. In his inaugural address he is attempting to unite Americans \nnot as individual parties, but as American citizens. He is also attempting to convince Federalists that a republican government is not a bad \nthing. \nB) One historical development from 1789 to 1801 that contributed to the ides expressed in the exerpt was the rise in the federalist party. \nFederalists such as Alexander Hamilton and John Jay believed that a stronger federal government was needed for the United States to \nsucceed. This was in contrast to many rebublicans beliefs. Jeffersons election was marked by increasing debates between these to parties \nand is therefore why Jefferson expresses ideas of unity of the American people. \nC) One historical development from 1801 to 1840 that was an effect of the ideas expressing in the expert was an increase in sectional \ntensions between the north and the south. Despite Jeffersons address, sectional political parties began forming. While federalists began to \nlose popularity, the democratic republicans began to split between the north and the south. This further increased tensions and eventually led \nto the Civil War. \nQuestion 3 null\nA) One sectional conflict in the United States from 1800 to 1860 was the split between Republicans who typically lived in free states and \nDemocrats who typically lived in slave states. During this time, sectional conflicts were increasing because new states were being added. \nThis sparked the debate over whether or not those states should be admited as free states or as slave states. Neither party wanted to \noffbalance the amout of slave to free states as that would tip the power to elect officials and implement new reforms in favor of one party. \nB) One way that federal government responded to a sectional conflict from 1800 to 1860 was through the Compramise of 1850, the 30-60 \ncompramise. This compramise attempted to reconsile the debate over if new states should be admited as slave states or as free states. The \ncompramise made it so that states above the 30-60 line could only be free states. The federal government believed that this compramise \nwould help to mitigate the long standing sectional tensions beween the north and the south. \nC) One way one group responded to the federal governments actions regarding sectional conflict from the 1800 to 1860 was by suceeding \nfrom the united states and forming their own union. Many southern states believed that by staying in the union they would be risking their \neconomies because they relied heavily on slave labor and the south belived that the federal government would eventually no longer allow for \nslave labor. As a result slave states began suceeding which angered the north and only further increase sectional tensions. \nQuestion 4 null\nQuestion 5 null\nThe extent to which scientific advancements influenced United States history from 1920 to 1980 was great because it changed the role of \nwomen in society, unified the nation, and changed the way wars are faught. \nBefore the 1920s, there began an increase in scientific advancements. There was an increasing awareness of how our rapid industrialization \nwas affecting the environment, and new technologies such as radios and telegraphs were being manufactured as a result of scientific \nadvancements. There was also an increase in scientific thought with ideas such as social darwanism. These advancements shaped the \n1920s and contibuted to the vast amount of andvancements that were able to be made in the scientific feild. \n\n\nFirst, scientific advancements changed the role of women. This is demostrated in Document 3 which shows how during WW2, women began \nworking on programming. The scientific advancement of the computer allowed for women to demostrate that they were capable of \ncompleting typically male dominated roles. This is further supported by Document 5 which shows how new techonogies such as the \ndishwasher allowed women more time. In the past, women were needed to complete more domestic roles which took up significant time, but \nwith the rise of scientific advancements they were able to spend less time on household duties and could demonstrate that they were \ncapable of competing in male dominated roles. During the time that both documents took place, women were expected to complete \ndomestic duties and scientific advancements significantly altered women's role, effectivly influencing United States society. \nFurthermore, scientific advancements unified the nation. Duriing the 1920s to 1980s, there was a significant amount of tensions as a result of \nboth world wars and the cold war. This tension led to protests which often turned violent such as the shooting at Kent State. However \nscientific advancements in space travel were able to create a cause that unified Americans. After the soviets were able to send a man to \nspace, the United states joined the compitention to send a man to the moon. The great space race was very televised which allowed it to \nreach a broad amount of Americans. When Americans eventually succeded in landing a man on the moon it boosted the low moral of the \ncitizens. The space race greatly change society as it opened up new scientific opportunites, boosted moral, and marked a new age of \nexploration. \nFinally, scientific advancements changed the way wars are faught. Scientific advancements allowed for technology to rapidly spread. Many \nAmerican families had home televisions as demonstrated in Document 6. This allowed for a rapid spread of information. However, as \nDocument 1 demostrates the rapid spread of information can also create ill will and dissension. Especially during wartime, these scientific \nadvancements can facilitate the spread of propaganda which can have a negative impact on United States society. Also, new scientific \nadvancements were being made in wartime technology. As document 4 mentions, nuclear fallout began to be an increasing concern for \nmany Americans. Documents 1, 4 and 6 show how scientific advancements had a negative impact on United States society. While Document \n4 does mention how Americans are hard to scare, these scientific advancements still had a large impact on American society as it increased \nthe fear of war. However, there were also some positive scientific advancements for war. As document 2 mentions, penicillion and other \nscientific advancements in the feild of medicine had a positive impact on many Americans standard of living. \nOverall, scientific advancements greatly influence United States society. These advancements brought change in gender roles, unified the \nnation, but also had negative impacts such as facilitating the spread of fear. Ffrom 1920 to 1980 it is undeniable that scientific \nadvancements significatly reshaped society, bringing both good and bad. \nQuestion 6 null\nThe extent to which labor conditions in North America changed from 1500 to 1750 was significant as it changed dramatically from Native \nAmericans to indentured servants to African slaves. The brutality and significants of labor conditions also fluctuated significantly from 1500 \nto 1750. \nAround 1500 to 1750, the Americas had just been discovered. Before contact, Native American populations were diverse and widespread. \nNative Americans adapted to their environment and formed complex societies through trade, irrigation, and farming. Some Native American \npopulations were also nomadic. Christopher Columbus, seaking a sea rout to Asia, discovered the Americas and, seeing that it was rich in \nminerals and gold, became a catalyst for many European powers who entended to gain wealth from the Americas. This period was shaped by \nthe exchange of reasorces and eventul colonization the the Americas. \nFirst, labor contidions in North America quickly shifted from Native American Slaves to Indentured Servants. As Europeans began migrating \nto the New World, they brought with them many diseases which wipped out large numbers of Native Americans. Unable to resist North \nAmerican settlers, many Native Americans were enslaved. However, due to their more advanced knowledge of geography, many Native \nAmericans were able to escape. Also, becuase diseases such as smallpox has wipped out many Native Americans, it became increasingly \ndifficult to keep them as slaves. Soon, many British colonies that settled in Northwest and around the New England area began using \nendentured servants. These servants were contracted to work for a certain amount of time in exchange for land when their time was up. \nIndenture servants often did not work in a poor conditions as Native American slaves. This was one of the first major changes in labor \ncondition. \nFurthermore, the trans-atlantic slave trade also shifted labor conditions in North America by intorducing a new, abundant source of cheap \nlabor. Indentrued servants were not abundant and were not cheap. However African slaves were. Initially, colonists justified the enslavement \nof Africans through religious means. Through the slave trade, labor conditions were brutal. African slaves were often separated from their \nfamilies, forced to work long hours for no pay, and were violently punished if they did not obey. Slaves became profitable for North American \ncolonists because they were able to work in tobacco and cotton feilds. \nFinally, the extent and brutality of labor conditions significantly changed. For example, the introduction of the cotton gin allowed for cotton to \nbe more easily produced which decreased the workload of African slaves. Also, the trans atlantic slave trade ended which resulted few \narrivals of Africans. Ideas around slavery also began shifting from justifications from the Bible to the idea that is was a nessesary evil. These \nchanges led to slightly better working conditions for African slaves. While labor conditions were still brutal, ideas brought up during the \nenlightenment were begening to change labor conditions. \nOverall, labor conditions shifted dramatically. There was a large shift in who was performing the labor, the brutality of the labor, and the ideals \nbehind the labor conditions. From Native Americans to African slaves, it is clear that labor conditions changed significantly in North America \nfrom 1500 to 1750.   \nQuestion 7 null\nQuestion 8 null",
+      "grading": {
+        "context_sufficient": true,
+        "missing_context": null,
+        "question_type": "saq",
+        "question_metadata": {
+          "topic_summary": "Multiple APUSH questions covering: causes of the American Revolution (SAQ1), Jefferson's First Inaugural Address (SAQ2), sectional conflict 1800-1860 (SAQ3), scientific advancements 1920-1980 (DBQ5), and labor conditions in North America 1500-1750 (LEQ6)",
+          "prompt_identifiers": "Supplemental Practice Exam FRQ"
+        },
+        "total_score": 18,
+        "max_score": 22,
+        "overall_analysis": {
+          "strengths": "The student demonstrates solid content knowledge across multiple periods of U.S. history. SAQ responses generally identify relevant historical content and attempt to connect evidence to arguments. The DBQ uses multiple documents and attempts sourcing. The LEQ has a clear organizational structure with a thesis and multiple body paragraphs.",
+          "critical_gaps": "Several factual errors undermine responses (e.g., confusing the Missouri Compromise line with '30-60', placing the cotton gin within 1500-1750, claiming the trans-Atlantic slave trade ended in this period). The DBQ thesis is adequate but the sourcing is weak\u2014HIPP analysis is not explicitly tied to arguments for two documents. The LEQ contains anachronistic evidence (cotton gin, end of slave trade) that falls outside the time period. Contextualization attempts are sometimes too vague or contain inaccuracies.",
+          "performance_level": "This response falls roughly between Sample B and Sample C levels across the scored sample references. The student earns points for thesis and some evidence consistently but struggles with complexity, sourcing, and precise historical accuracy\u2014similar to the 2021 LEQ Sample 2B (4/6) and SAQ Sample 1B (2/3) patterns.",
+          "skill_recommendations": "1) Practice HIPP sourcing by explicitly naming the HIPP element and connecting it to the argument. 2) Verify chronological accuracy of evidence before using it. 3) Develop complexity by qualifying or modifying arguments with counterevidence. 4) For SAQ 'explain' tasks, ensure causal reasoning is explicit rather than just describing events."
+        },
+        "parts": [
+          {
+            "part": "1A",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "describe",
+            "rubric_requirement": "Briefly describe one major difference between Bonomi's and Winterer's historical interpretations of the causes of the American Revolution.",
+            "student_quote": "Bonami believed that the American Revolution was based on religious doctorine while Winterer belived that it was based on the enlightenment.",
+            "reasoning": "The rubric requires describing a major difference between the two historians' interpretations. The student clearly identifies that Bonomi emphasizes religion as a cause while Winterer emphasizes Enlightenment ideas. This matches the rubric example: 'Bonomi argues that religion was a cause of the American Revolution, while Winterer argues that new ideas were the cause.' The student goes further by elaborating on the distinction between pre-existing material (religion) and something new (Enlightenment), which provides more than a passing reference.",
+            "precedent": "In 2021 SAQ1, Sample 1A earned the part (a) point for correctly identifying the arguments and elaborating on the difference between Stampp and Foner. Similarly, this student identifies and elaborates on the core difference.",
+            "college_board_justification": "College Board awards this point when students correctly identify the fundamental interpretive difference between the two historians with elaboration beyond mere quotation. The 2021 SAQ1 Sample 1A earned this point for elaborating 'Even though both Stampp and Foner saw Reconstruction as a failure, Stampp believed that it was ultimately beneficial.' This student similarly identifies and elaborates on the religion vs. Enlightenment distinction, meeting the same threshold.",
+            "remediation": null
+          },
+          {
+            "part": "1B",
+            "earned": false,
+            "score": 0,
+            "max_score": 1,
+            "task_verb": "explain",
+            "rubric_requirement": "Briefly explain how one event or development in the 1700s not directly mentioned in the excerpts could be used to support Bonomi's argument about the causes of the American Revolution.",
+            "student_quote": "Many British citizens began seaking freedom from religious prosecution in Britain. Colonies in New England demostraded the differences that British colonies had in religion. Those colonies differed in their interpretations of the Bible which was used for the justification of the need from a separation from Europe which directly led to the American Revolution.",
+            "reasoning": "The task requires explaining how a specific 1700s event or development supports Bonomi's argument. The student discusses religious separation and New England colonies' religious differences, but this content is vague and largely describes developments from the 1600s (Puritan migration, religious pluralism in early colonies) rather than a specific 1700s event or development. The student does not mention the Great Awakening or any specific 1700s religious development. The explanation of how differing Bible interpretations 'justified the need for separation' is too vague and historically imprecise to constitute a clear causal explanation supporting Bonomi's specific argument about clergy mobilizing resistance. The rubric examples focus on the Great Awakening, religious pluralism challenging hierarchies, or evangelical religion binding colonies together\u2014all more specific than what the student provides.",
+            "precedent": "In 2021 SAQ1, Sample 1B did not earn part (b) because 'the evidence of the Enlightenment is outside the time period and unrelated to the prompt.' Similarly, this student's evidence is largely outside the 1700s timeframe and lacks specificity.",
+            "college_board_justification": "College Board requires specific evidence within the correct time period and a clear explanatory connection to the historian's argument. The 2021 SAQ1 Sample 1C did not earn part (b) because 'the evidence of the First World War does not support Stampp's argument and is out of the time period.' While this student's evidence is not entirely out of period, it is too vague (no specific event or development named) and the causal connection to Bonomi's argument about clergy mobilizing resistance is not clearly established. College Board consistently denies points for overly general or unspecific responses.",
+            "remediation": "The student should identify a specific 1700s development such as the Great Awakening (1730s-1740s) and explain how evangelical revivals challenged existing religious hierarchies, which in turn encouraged colonists to challenge political authority\u2014directly supporting Bonomi's argument that religious doctrine drove revolutionary sentiment."
+          },
+          {
+            "part": "1C",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "explain",
+            "rubric_requirement": "Briefly explain how one event or development in the 1700s not directly mentioned in the excerpts could be used to support Winterer's argument about the causes of the American Revolution.",
+            "student_quote": "The enlightened age brought ideas that men were born with rights from birth that could not be taken away. When the British began implementing acts such as the Stamp Act, it directly voilated colonists new beliefs of certain rights. No taxation without representation was a direct result of enlightenment ideas which led to the Boston Tea Party.",
+            "reasoning": "The student identifies the Boston Tea Party and the Stamp Act as specific 1700s events and explains how Enlightenment ideas about natural rights led colonists to resist British taxation, supporting Winterer's argument that enlightened thinking drove the Revolution. The causal chain is clear: Enlightenment \u2192 natural rights beliefs \u2192 resistance to taxation \u2192 Boston Tea Party \u2192 Revolution. This aligns with the rubric's examples about Enlightenment ideals inspiring Americans to challenge authority.",
+            "precedent": "In 2021 SAQ1, Sample 1A earned part (c) for correctly explaining how the KKK supported Foner's argument with a clear causal connection. This student similarly provides a specific event with clear causal reasoning.",
+            "college_board_justification": "College Board awards this point when students name a specific event/development and explain the causal connection to the historian's argument. The rubric examples include 'Founding documents, such as the Declaration of Independence, utilized ideas from the Enlightenment, such as the consent of the governed.' The student's response about natural rights and the Boston Tea Party follows the same logic pattern and meets the threshold for explanation.",
+            "remediation": null
+          },
+          {
+            "part": "2A",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "describe",
+            "rubric_requirement": "Briefly describe Jefferson's purpose in the excerpt.",
+            "student_quote": "Jefferson's purpose in the excerpt was to unite American citizens regardless of their political party. During, and leading up to, Jeffersons presidency, there began an increasing and heated debate over political parties. In his inaugural address he is attempting to unite Americans not as individual parties, but as American citizens.",
+            "reasoning": "The rubric lists as acceptable: 'Jefferson's purpose was to encourage Americans to put aside their political differences to work together.' The student clearly describes this purpose\u2014uniting Americans regardless of party\u2014and provides elaboration about the context of heated partisan debate. This is more than a passing reference and directly matches the rubric's acceptable responses.",
+            "precedent": null,
+            "college_board_justification": "College Board requires more than a passing phrase for 'describe' tasks. The student provides a clear statement of purpose (unity across party lines) with elaboration about the political context, which exceeds the minimum threshold. This matches the rubric example almost verbatim.",
+            "remediation": null
+          },
+          {
+            "part": "2B",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "explain",
+            "rubric_requirement": "Briefly explain how one historical development from 1789 to 1801 contributed to the ideas expressed in the excerpt.",
+            "student_quote": "One historical development from 1789 to 1801 that contributed to the ides expressed in the exerpt was the rise in the federalist party. Federalists such as Alexander Hamilton and John Jay believed that a stronger federal government was needed... This was in contrast to many rebublicans beliefs. Jeffersons election was marked by increasing debates between these to parties and is therefore why Jefferson expresses ideas of unity.",
+            "reasoning": "The rubric accepts 'The establishment of a two-party system contributed to the political divisions that Jefferson sought to address during his inauguration.' The student identifies the rise of the Federalist Party and the debates between Federalists and Republicans as the development, and explains how these partisan divisions caused Jefferson to express ideas of unity. The causal connection is clear: partisan conflict \u2192 Jefferson's call for unity.",
+            "precedent": null,
+            "college_board_justification": "College Board awards this point when the student identifies a specific development within the time period and explains the causal connection to the excerpt's ideas. The student's response about the rise of the Federalist Party and partisan debates directly parallels the rubric example about the two-party system contributing to divisions Jefferson sought to address.",
+            "remediation": null
+          },
+          {
+            "part": "2C",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "explain",
+            "rubric_requirement": "Briefly explain how one historical event or development from 1801 to 1840 was an effect of the ideas expressed in the excerpt.",
+            "student_quote": "Despite Jeffersons address, sectional political parties began forming. While federalists began to lose popularity, the democratic republicans began to split between the north and the south. This further increased tensions and eventually led to the Civil War.",
+            "reasoning": "The student describes the splitting of the Democratic-Republicans along sectional lines as an effect of (or despite) Jefferson's ideas of unity. While the student frames this as a failure of Jefferson's unity message rather than a direct positive effect, the rubric accepts responses about sectional tensions and the growth of new party systems. The rubric example includes 'Jefferson's encouragement of respecting the rights of political minorities can be seen in the growth of the Second Party System during the Jacksonian era.' The student's discussion of the Democratic-Republican split and formation of sectional parties relates to the Second Party System development. The causal reasoning\u2014that despite Jefferson's call for unity, parties still fractured along sectional lines\u2014demonstrates understanding of the relationship between the excerpt's ideas and subsequent developments.",
+            "precedent": null,
+            "college_board_justification": "College Board accepts responses that show effects of the ideas even when those effects represent a failure or complication of the original ideas. The rubric includes examples about the Second Party System and sectional tensions. The student's discussion of the Democratic-Republican split into sectional factions is within the time period and demonstrates a causal connection to Jefferson's ideas about unity, meeting the threshold for the explain task.",
+            "remediation": null
+          },
+          {
+            "part": "3A",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "describe",
+            "rubric_requirement": "Briefly describe one sectional conflict in the United States from 1800 to 1860.",
+            "student_quote": "One sectional conflict in the United States from 1800 to 1860 was the split between Republicans who typically lived in free states and Democrats who typically lived in slave states... This sparked the debate over whether or not those states should be admited as free states or as slave states.",
+            "reasoning": "The student describes the sectional conflict over the expansion of slavery into new states, including the political dimension of free vs. slave state balance. This matches the rubric example: 'People debated whether the federal government should regulate slavery's expansion.' While the student uses 'Republicans' somewhat anachronistically for the earlier part of the period, the overall description of the sectional conflict over slavery expansion is accurate and sufficiently detailed.",
+            "precedent": null,
+            "college_board_justification": "College Board requires more than a passing reference for 'describe' tasks. The student provides characteristics of the conflict\u2014the debate over admitting states as free or slave, the concern about power balance\u2014which constitutes adequate description. Minor anachronisms (using 'Republicans' for the full period) do not detract from the overall accuracy per College Board's general scoring notes about timed exam errors.",
+            "remediation": null
+          },
+          {
+            "part": "3B",
+            "earned": false,
+            "score": 0,
+            "max_score": 1,
+            "task_verb": "describe",
+            "rubric_requirement": "Briefly describe one way that the federal government responded to a sectional conflict from 1800 to 1860.",
+            "student_quote": "One way that federal government responded to a sectional conflict from 1800 to 1860 was through the Compramise of 1850, the 30-60 compramise. This compramise attempted to reconsile the debate over if new states should be admited as slave states or as free states. The compramise made it so that states above the 30-60 line could only be free states.",
+            "reasoning": "The student conflates the Compromise of 1850 with the Missouri Compromise of 1820, and incorrectly refers to the dividing line as '30-60' (the Missouri Compromise line was 36\u00b030'). The description of the Compromise of 1850 as establishing a geographic line above which states would be free is historically inaccurate\u2014that was the Missouri Compromise. The Compromise of 1850 involved admitting California as a free state, popular sovereignty in new territories, and the Fugitive Slave Act, among other provisions. This confusion creates a factually inaccurate response that does not correctly describe either compromise. While College Board allows minor errors in timed exams, this conflation fundamentally mischaracterizes the government response.",
+            "precedent": "In 2021 LEQ2, Sample 2C earned evidence points for Columbus and the slave trade despite some vagueness, but the content was not factually confused. Here, the student's conflation of two different compromises creates a fundamentally inaccurate description.",
+            "college_board_justification": "College Board's general scoring notes state that 'essays may contain errors that do not detract from their overall quality, as long as the historical content used to advance the argument is accurate.' The student's conflation of the Compromise of 1850 with the Missouri Compromise, combined with the incorrect '30-60' line reference, creates a response where the core historical content is inaccurate. The student does not accurately describe either compromise. College Board would not award this point because the description is fundamentally confused rather than containing a minor error.",
+            "remediation": "The student should clearly distinguish between the Missouri Compromise (1820), which established the 36\u00b030' line, and the Compromise of 1850, which included provisions like popular sovereignty, California's admission as a free state, and the Fugitive Slave Act. Either compromise, accurately described, would earn this point."
+          },
+          {
+            "part": "3C",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "explain",
+            "rubric_requirement": "Briefly explain how one group responded to federal government actions regarding sectional conflict from 1800 to 1860.",
+            "student_quote": "Many southern states believed that by staying in the union they would be risking their economies because they relied heavily on slave labor and the south belived that the federal government would eventually no longer allow for slave labor. As a result slave states began suceeding which angered the north and only further increase sectional tensions.",
+            "reasoning": "The student explains how Southern states responded to federal government actions by seceding, driven by fears that the federal government would eventually abolish slavery, which would devastate their slave-labor-dependent economies. This matches the rubric example: 'Southern states promoted secession following the election of Abraham Lincoln, who opposed the expansion of slavery.' The causal reasoning is clear: federal actions regarding slavery \u2192 Southern fear of economic ruin \u2192 secession. While secession technically began in late 1860, it falls within the acceptable time period.",
+            "precedent": null,
+            "college_board_justification": "College Board awards this point when students identify a group, name a federal action, and explain the causal connection. The student identifies Southern states as the group, references federal government actions regarding slavery, and explains the economic reasoning behind secession. This meets the 'explain' threshold by providing how/why reasoning.",
+            "remediation": null
+          },
+          {
+            "part": "5_thesis_claim",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "thesis/claim",
+            "rubric_requirement": "Respond to the prompt with a historically defensible thesis or claim that establishes a line of reasoning.",
+            "student_quote": "The extent to which scientific advancements influenced United States history from 1920 to 1980 was great because it changed the role of women in society, unified the nation, and changed the way wars are faught.",
+            "reasoning": "The thesis makes a historically defensible claim that scientific advancements greatly influenced U.S. society and establishes three analytic categories: women's roles, national unity, and warfare. This provides a clear line of reasoning with specific categories that the essay will develop. It is located in the introduction.",
+            "precedent": "In 2021 LEQ2, Sample 2A earned the thesis point for 'Trans-Atlantic voyages in the period from 1491 to 1607 greatly affected the Americas by introducing new diseases to Native Americans and animals, the destruction of the environment, and especially a change in the way of life for native Americans.' This student's thesis follows the same pattern of claiming significant impact with three analytic categories.",
+            "college_board_justification": "College Board awards the thesis point when the response makes a historically defensible claim with analytic categories or reasoning. The rubric example includes 'Scientific advancements raised the standard of living in the United States between 1920 and 1980' as a minimally acceptable thesis. This student's thesis exceeds that minimum by establishing three specific categories of influence.",
+            "remediation": null
+          },
+          {
+            "part": "5_contextualization",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "contextualization",
+            "rubric_requirement": "Describe a broader historical context relevant to the prompt.",
+            "student_quote": "Before the 1920s, there began an increase in scientific advancements. There was an increasing awareness of how our rapid industrialization was affecting the environment, and new technologies such as radios and telegraphs were being manufactured as a result of scientific advancements. There was also an increase in scientific thought with ideas such as social darwanism.",
+            "reasoning": "The student describes broader historical context about industrialization and technological development before the 1920s, including radios, telegraphs, and Social Darwinism. While the mention of Social Darwinism is somewhat tangential, the description of industrialization and pre-1920s technological development provides relevant context for the prompt about scientific advancements from 1920-1980. The rubric lists 'Industrial Revolution' and 'First World War' as acceptable context topics. The student's discussion of industrialization and its effects meets this threshold and is more than a passing phrase.",
+            "precedent": "In 2021 LEQ4, Sample 4A earned contextualization for relating 'broader historical context about industrialization, Progressive reform, and Manifest Destiny to increased interest in the international expansion.' This student similarly connects pre-period industrialization to the prompt's topic.",
+            "college_board_justification": "College Board awards contextualization when the response describes broader historical events relevant to the prompt with more than a phrase. The rubric lists 'Industrial Revolution' as acceptable context. The student's discussion of industrialization, technological development, and scientific thought before the 1920s provides sufficient elaboration to meet this threshold.",
+            "remediation": null
+          },
+          {
+            "part": "5_evidence_from_documents",
+            "earned": true,
+            "score": 2,
+            "max_score": 2,
+            "task_verb": "evidence from documents",
+            "rubric_requirement": "To earn 1 point: accurately describe content from at least 3 documents. To earn 2 points: accurately describe content from at least 4 documents and use them to support an argument.",
+            "student_quote": "Document 3 which shows how during WW2, women began working on programming... Document 5 which shows how new techonogies such as the dishwasher allowed women more time... Document 6... Many American families had home televisions... Document 1 demostrates the rapid spread of information can also create ill will and dissension... Document 4 mentions, nuclear fallout began to be an increasing concern... document 2 mentions, penicillion and other scientific advancements in the feild of medicine had a positive impact.",
+            "reasoning": "The student uses six documents (1, 2, 3, 4, 5, 6) and accurately describes their content. Documents are used to support the argument: Doc 3 supports the argument about women's changing roles; Doc 5 supports the argument about technology freeing women from domestic labor; Doc 6 supports the argument about television spreading information; Doc 1 supports the argument about information spread having negative potential; Doc 4 supports the argument about nuclear fear; Doc 2 supports the argument about medical advances. At least four documents are used to support the argument, meeting the 2-point threshold.",
+            "precedent": "In 2021 LEQ2, Sample 2A earned 2 points for evidence by using specific examples to support an argument. Similarly, this student uses multiple documents with clear connections to argument categories.",
+            "college_board_justification": "College Board awards 2 points when at least four documents are accurately described and used to support an argument. The student describes and uses six documents across three argument categories, clearly exceeding the four-document threshold. Each document is individually considered rather than addressed collectively.",
+            "remediation": null
+          },
+          {
+            "part": "5_evidence_beyond_documents",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "evidence beyond documents",
+            "rubric_requirement": "Use at least one additional piece of specific historical evidence beyond the documents relevant to an argument about the prompt.",
+            "student_quote": "After the soviets were able to send a man to space, the United states joined the compitention to send a man to the moon. The great space race was very televised which allowed it to reach a broad amount of Americans. When Americans eventually succeded in landing a man on the moon it boosted the low moral of the citizens.",
+            "reasoning": "The student provides specific evidence about the Space Race, including the Soviet achievement of sending a man to space, the U.S. response of the moon landing, and the televised nature of the competition. This is specific historical evidence not found in any of the documents and is relevant to the argument about scientific advancements unifying the nation. The rubric lists 'Space race' as an acceptable example of evidence beyond the documents.",
+            "precedent": null,
+            "college_board_justification": "College Board awards this point for specific historical evidence beyond the documents that is relevant to the argument. The Space Race is explicitly listed in the rubric as acceptable evidence. The student provides specific details (Soviet space achievement, moon landing, televised coverage) with more than a passing reference, and connects it to the argument about national unity.",
+            "remediation": null
+          },
+          {
+            "part": "5_sourcing",
+            "earned": false,
+            "score": 0,
+            "max_score": 1,
+            "task_verb": "sourcing",
+            "rubric_requirement": "For at least two documents, explain how or why the document's point of view, purpose, historical situation, and/or audience is relevant to an argument.",
+            "student_quote": "During the time that both documents took place, women were expected to complete domestic duties and scientific advancements significantly altered women's role... However, as Document 1 demostrates the rapid spread of information can also create ill will and dissension... While Document 4 does mention how Americans are hard to scare...",
+            "reasoning": "The student does not provide explicit HIPP analysis for any document. The closest attempt is the mention of the historical situation for Documents 3 and 5 (women expected to complete domestic duties), but this is a general statement about the time period rather than an explanation of how a specific document's point of view, purpose, historical situation, or audience is relevant to the argument. The student describes what documents say but does not analyze why the author's perspective, purpose, audience, or historical situation matters for the argument. For example, the student could have noted that Grace Hopper (Doc 3), as a female computer scientist, had a unique point of view that highlighted women's capabilities, supporting the argument about changing gender roles. Or that the civil defense pamphlet (Doc 4) had the purpose of reassuring Americans, reflecting Cold War anxieties produced by scientific advancements.",
+            "precedent": "In the rubric's sourcing examples, acceptable sourcing includes: 'As president, Coolidge emphasized radio's role in both public life and international cooperation, showing government interest in regulating powerful technologies, which shows how scientific advancements led debates about the role of government in society.' The student's responses do not reach this level of explicit HIPP analysis connected to argument.",
+            "college_board_justification": "College Board requires explicit explanation of how or why a document's POV, purpose, historical situation, or audience is relevant to the argument\u2014not merely identifying or summarizing content. The rubric states responses that 'Summarize the content or argument of the document without explaining the relevance of this summary to the point of view, purpose, historical situation, and/or audience' do not earn this point. The student's document references remain at the content-description level without the required HIPP analysis for even one document, let alone two.",
+            "remediation": "The student should explicitly name a HIPP element and explain its relevance. For example: 'Grace Hopper's point of view as a female Navy rear admiral and computer scientist gives her unique credibility in arguing that women were capable programmers, which strengthens the argument that scientific advancements opened new roles for women.' A second document needs similar treatment."
+          },
+          {
+            "part": "5_complexity",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "complexity",
+            "rubric_requirement": "Demonstrate a complex understanding of a historical development related to the prompt through sophisticated argumentation and/or effective use of evidence.",
+            "student_quote": "Documents 1, 4 and 6 show how scientific advancements had a negative impact on United States society... However, there were also some positive scientific advancements for war. As document 2 mentions, penicillion and other scientific advancements in the feild of medicine had a positive impact... These advancements brought change in gender roles, unified the nation, but also had negative impacts such as facilitating the spread of fear.",
+            "reasoning": "The student demonstrates complexity through multiple approaches: (1) exploring both positive and negative effects of scientific advancements throughout the essay, not just in a closing sentence; (2) examining multiple themes (gender roles, national unity, warfare); (3) within the warfare section, explicitly contrasting negative impacts (nuclear fear, propaganda) with positive impacts (medical advances like penicillin). The rubric's complexity example states: 'A response may argue that scientific advancements had a net positive influence on United States society... It complicates that discussion by also pointing out the downsides of scientific advancements, including the ways that new communication technologies could be used to divide people, as well as the anxiety generated by nuclear weapons.' The student's essay follows this exact pattern. The complexity is sustained across the essay rather than being a single closing sentence.",
+            "precedent": "In 2021 LEQ2, Sample 2A earned complexity for providing 'multiple claims of causes and effects supported with historical specifics, displaying nuance and complex understanding.' This student similarly provides multiple effects (positive and negative) across multiple themes with supporting evidence.",
+            "college_board_justification": "College Board awards complexity when the response demonstrates sustained nuance throughout the argument. The rubric's own complexity example for this prompt describes a response that discusses positive impacts while also pointing out downsides like communication technologies dividing people and nuclear anxiety\u2014which is precisely what this student does. The student examines multiple themes, explores both positive and negative effects, and sustains this nuanced analysis across multiple paragraphs rather than appending it as a closing thought.",
+            "remediation": null
+          },
+          {
+            "part": "6_thesis_claim",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "thesis/claim",
+            "rubric_requirement": "Respond to the prompt with a historically defensible thesis or claim that establishes a line of reasoning.",
+            "student_quote": "The extent to which labor conditions in North America changed from 1500 to 1750 was significant as it changed dramatically from Native Americans to indentured servants to African slaves. The brutality and significants of labor conditions also fluctuated significantly from 1500 to 1750.",
+            "reasoning": "The thesis makes a historically defensible claim that labor conditions changed significantly and establishes a line of reasoning based on the progression of labor systems (Native American labor \u2192 indentured servitude \u2192 African slavery) and changes in brutality. This provides analytic categories and a clear argument about the extent of change. The rubric example includes 'Between 1500 and 1700 labor conditions in North America remained dominated by various forms of forced labor, whether it was the encomienda, indentured servitude, or chattel slavery.' While the student argues for significant change rather than continuity, this is still historically defensible.",
+            "precedent": "In 2021 LEQ2, Sample 2A earned the thesis point for establishing analytic categories about how trans-Atlantic voyages affected the Americas. This student similarly establishes categories (types of labor, brutality) to structure the argument.",
+            "college_board_justification": "College Board awards the thesis point when the claim is historically defensible and establishes a line of reasoning. The student's claim about significant change through different labor systems provides both a defensible claim and analytic categories, meeting the threshold.",
+            "remediation": null
+          },
+          {
+            "part": "6_contextualization",
+            "earned": true,
+            "score": 1,
+            "max_score": 1,
+            "task_verb": "contextualization",
+            "rubric_requirement": "Describe a broader historical context relevant to the prompt.",
+            "student_quote": "Before contact, Native American populations were diverse and widespread. Native Americans adapted to their environment and formed complex societies through trade, irrigation, and farming. Some Native American populations were also nomadic. Christopher Columbus, seaking a sea rout to Asia, discovered the Americas and, seeing that it was rich in minerals and gold, became a catalyst for many European powers who entended to gain wealth from the Americas.",
+            "reasoning": "The student describes pre-contact Native American societies and Columbus's arrival as context for the labor conditions prompt. The rubric lists 'Labor conditions in North America pre-1492,' 'Columbian Exchange,' and 'Spanish colonization' as acceptable context topics. The student's description of diverse Native American societies and European motivations for colonization provides relevant context that is more than a passing phrase. This establishes the conditions that preceded the labor changes discussed in the essay.",
+            "precedent": "In 2021 LEQ2, Sample 2A earned contextualization for describing 'the context of American isolation largely free of European involvement prior to 1492 and populated by complex and developed societies of Native Americans.' This student provides very similar contextualization.",
+            "college_board_justification": "College Board awards contextualization when the response describes broader historical events relevant to the prompt with more than a phrase. The student's description of pre-contact Native American societies and European arrival parallels the 2021 LEQ2 Sample 2A contextualization that earned the point.",
+            "remediation": null
+          },
+          {
+            "part": "6_evidence",
+            "earned": true,
+            "score": 2,
+            "max_score": 2,
+            "task_verb": "evidence",
+            "rubric_requirement": "To earn 1 point: identify at least two specific historical examples relevant to the prompt. To earn 2 points: use at least two specific historical examples to support an argument.",
+            "student_quote": "As Europeans began migrating to the New World, they brought with them many diseases which wipped out large numbers of Native Americans... many Native Americans were enslaved... many British colonies that settled in Northwest and around the New England area began using endentured servants... the trans-atlantic slave trade also shifted labor conditions in North America by intorducing a new, abundant source of cheap labor.",
+            "reasoning": "The student provides multiple specific historical examples: (1) disease decimating Native Americans, (2) Native American enslavement, (3) indentured servitude in British colonies, (4) the trans-Atlantic slave trade and African slavery, (5) tobacco and cotton production. These examples are used to support the argument about changing labor conditions\u2014each example is connected to the thesis about the progression from Native American labor to indentured servitude to African slavery. At least two specific examples clearly support the argument, meeting the 2-point threshold. However, some evidence is problematic (the cotton gin is anachronistic for this period, and the claim that the trans-Atlantic slave trade ended during this period is inaccurate), but the core evidence about the three labor systems is accurate enough to support the argument.",
+            "precedent": "In 2021 LEQ2, Sample 2A earned 2 points for evidence by using disease, smallpox, and the encomienda system to support arguments about the effects of trans-Atlantic voyages. This student similarly uses multiple examples to support an argument about changing labor conditions.",
+            "college_board_justification": "College Board awards 2 points when at least two specific examples support an argument. Per the general scoring notes, 'essays may contain errors that do not detract from their overall quality, as long as the historical content used to advance the argument is accurate.' The core argument about the progression from Native American labor to indentured servitude to African slavery is supported by accurate evidence (disease, enslavement, indentured servitude, slave trade), even though some peripheral claims contain errors.",
+            "remediation": null
+          },
+          {
+            "part": "6_analysis_and_reasoning",
+            "earned": true,
+            "score": 1,
+            "max_score": 2,
+            "task_verb": "analysis and reasoning",
+            "rubric_requirement": "To earn 1 point: use historical reasoning to frame or structure an argument. To earn 2 points: demonstrate complex understanding through sophisticated argumentation and/or effective use of evidence.",
+            "student_quote": "First, labor contidions in North America quickly shifted from Native American Slaves to Indentured Servants... Furthermore, the trans-atlantic slave trade also shifted labor conditions... Finally, the extent and brutality of labor conditions significantly changed.",
+            "reasoning": "The student earns 1 point for using change over time as a historical reasoning process to structure the argument. The essay traces the progression of labor systems chronologically and explains causes of each transition (disease reducing Native American labor \u2192 need for indentured servants \u2192 economic advantages of African slavery). However, the student does not earn the complexity point. The essay attempts to discuss changes in brutality and ideology in the final body paragraph, but the evidence is problematic: the cotton gin was invented in 1793 (outside the period), and the claim that the trans-Atlantic slave trade ended during this period is inaccurate. The argument about shifting justifications for slavery from religious to 'necessary evil' and Enlightenment ideas changing conditions is underdeveloped and historically imprecise for this time period. The essay does not effectively qualify or modify its argument, nor does it explore multiple perspectives or make insightful cross-period connections with sufficient accuracy.",
+            "precedent": "In 2021 LEQ2, Sample 2B earned 1 point for analysis and reasoning for establishing a causation line of reasoning but did not earn complexity because it 'insufficiently develops the claims with the specifics and nuance necessary.' This student similarly structures a change-over-time argument but lacks the accuracy and development needed for complexity.",
+            "college_board_justification": "College Board awards 1 point for historical reasoning when the response uses causation, comparison, or CCOT to frame an argument, even if 'uneven, limited or imbalanced.' The student clearly uses change over time. For complexity, College Board requires accurate evidence supporting nuanced argumentation. The 2021 LEQ2 Sample 2B commentary notes that approaching complexity through corroboration requires sufficient development with 'specifics and nuance.' This student's final paragraph attempts complexity but relies on anachronistic evidence (cotton gin, end of slave trade), preventing it from meeting the complexity threshold.",
+            "remediation": "To earn the complexity point, the student should use accurate evidence to qualify the argument\u2014for example, noting that while the type of labor changed, the underlying pattern of coerced labor remained constant (continuity within change), or comparing labor conditions across different colonial regions (Spanish encomienda vs. British indentured servitude vs. chattel slavery) with accurate details."
+          }
+        ],
+        "rows": null
+      },
+      "raw_text": null,
+      "thinking": [],
+      "elapsed_seconds": 190.8,
+      "error": null
+    }
+  ]
+}

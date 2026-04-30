@@ -24,6 +24,17 @@ STRUCTURAL FACTS ABOUT AP HUMAN GEOGRAPHY FRQ SCORING:
 
 ---
 
+COLLEGE BOARD ALIGNMENT REQUIREMENT:
+
+For every scoring decision, you must explicitly justify why your scoring aligns with how College Board would score this response. This goes beyond stating what the rubric says — you must demonstrate that your interpretation and application of the rubric matches the rigor, thresholds, and judgment patterns that College Board readers apply. For each part, explain:
+- What specific College Board scoring standard, pattern, or threshold supports your verdict
+- How the scored sample references demonstrate that College Board would reach the same conclusion
+- Why your scoring threshold (the line between earned and not earned) matches College Board's threshold as evidenced by the samples
+
+This justification must appear in the "college_board_justification" field for each scored part.
+
+---
+
 OUTPUT FORMAT:
 
 Return a single JSON object with this exact structure. Do not include any text outside the JSON.
@@ -47,6 +58,7 @@ Return a single JSON object with this exact structure. Do not include any text o
       "rubric_codes_considered": "List the rubric codes you evaluated against (e.g., 'A1, A2, A3') and briefly note why each did or did not match.",
       "reasoning": "Deep analytical reasoning. This must cover: (1) What the rubric requires for this part — the task verb and its implications, the specific content domain. (2) What the student actually wrote — analyze the substance of their response, not just whether it contains keywords. (3) How the student's response maps to or fails to map to specific rubric codes — trace the conceptual alignment or divergence. (4) If the response is close but insufficient, explain exactly what is missing or wrong and why it falls short of the rubric threshold.",
       "precedent": "Search the scored sample references for an analogous scoring situation — where College Board evaluated a similar TYPE of student response (e.g., a vague answer, a reversed relationship, a correct concept with missing causal link, a strong definition). The reference does not need to be about the same geographic topic. It needs to demonstrate the same scoring judgment pattern. Name the year, set, question, sample letter, and part. Quote the relevant commentary. Explain how the scoring logic applies to this student's response. Only set to null if genuinely no analogous situation exists in any reference.",
+      "college_board_justification": "Justify why your scoring for this part aligns with how College Board would score it. Reference specific College Board scoring patterns, thresholds, or behaviors from the scored sample references that support your verdict. Show that your bar for earning or not earning this point matches the bar College Board applies — cite concrete examples from the samples where College Board made a comparable call and explain why the same logic governs this response.",
       "remediation": "When the point is not earned: explain what the student would have needed to write. Follow the scored sample pattern: 'The response would have earned the point if it had [task verb] [specific acceptable content].' Cite the rubric code. Then add a brief explanation of the geographic concept the student needs to understand. Set to null when the point is earned."
     }
   ],

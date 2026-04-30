@@ -1,0 +1,647 @@
+{
+  "batch_id": "20260430-162103-654ca1",
+  "subject": "aphg",
+  "subject_name": "AP Human Geography",
+  "model": "claude-opus-4-6",
+  "created_at": "2026-04-30T16:25:01",
+  "references_used": [
+    "2022_set1_q3.md",
+    "2022_set2_q3.md",
+    "2023_set2_q3.md",
+    "2025_set1_q3.md",
+    "2025_set2_q3.md"
+  ],
+  "selector_result": {
+    "units": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "concepts": [
+      "cultural relativism",
+      "ethnocentrism",
+      "cultural landscape",
+      "cultural diffusion",
+      "acculturation",
+      "assimilation",
+      "syncretism",
+      "devolution",
+      "state sovereignty",
+      "communication technology and cultural change",
+      "time-space convergence",
+      "life expectancy",
+      "aging population",
+      "demographic transition model",
+      "pronatalist policies",
+      "scale of analysis",
+      "intensive farming",
+      "bid-rent theory",
+      "urban design initiatives",
+      "food deserts",
+      "urban land use",
+      "spatial patterns",
+      "sustainability",
+      "environmental consequences of agriculture"
+    ],
+    "question_type": "two_stimuli"
+  },
+  "rubric_structure": {
+    "questions": [
+      {
+        "id": "1",
+        "type": "other",
+        "required": true,
+        "choice_group": null,
+        "items": [
+          {
+            "id": "A",
+            "label": "Define cultural relativism",
+            "max_score": 1
+          },
+          {
+            "id": "B",
+            "label": "Define ethnocentrism",
+            "max_score": 1
+          },
+          {
+            "id": "C",
+            "label": "Explain how landscape features reflect local cultural beliefs or identities",
+            "max_score": 1
+          },
+          {
+            "id": "D",
+            "label": "Describe one effect of diffusion of culture on society",
+            "max_score": 1
+          },
+          {
+            "id": "E",
+            "label": "Describe one factor that can lead to devolution of states",
+            "max_score": 1
+          },
+          {
+            "id": "F",
+            "label": "Explain how devolution may challenge state sovereignty",
+            "max_score": 1
+          },
+          {
+            "id": "G",
+            "label": "Explain degree to which communication technologies may affect cultural patterns",
+            "max_score": 1
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "type": "other",
+        "required": true,
+        "choice_group": null,
+        "items": [
+          {
+            "id": "A",
+            "label": "Identify country with highest life expectancy in 2019",
+            "max_score": 1
+          },
+          {
+            "id": "B",
+            "label": "Identify scale of analysis used in graph",
+            "max_score": 1
+          },
+          {
+            "id": "C",
+            "label": "Describe one cause of an aging population",
+            "max_score": 1
+          },
+          {
+            "id": "D",
+            "label": "Explain how aging population may affect society",
+            "max_score": 1
+          },
+          {
+            "id": "E",
+            "label": "Describe one purpose of the demographic transition model",
+            "max_score": 1
+          },
+          {
+            "id": "F",
+            "label": "Explain how pronatalist policies are intended to affect society",
+            "max_score": 1
+          },
+          {
+            "id": "G",
+            "label": "Explain why graph is limited in showing long-term population change trends",
+            "max_score": 1
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "type": "other",
+        "required": true,
+        "choice_group": null,
+        "items": [
+          {
+            "id": "A",
+            "label": "Identify one type of intensive farming practice",
+            "max_score": 1
+          },
+          {
+            "id": "B",
+            "label": "Describe spatial pattern of allotments in Metropolitan London",
+            "max_score": 1
+          },
+          {
+            "id": "C",
+            "label": "Describe one environmental consequence of agricultural practices",
+            "max_score": 1
+          },
+          {
+            "id": "D",
+            "label": "Explain how economic forces can affect agricultural production",
+            "max_score": 1
+          },
+          {
+            "id": "E",
+            "label": "Explain how urban design initiatives can affect urban areas",
+            "max_score": 1
+          },
+          {
+            "id": "F",
+            "label": "Describe one potential challenge of feeding an urban population",
+            "max_score": 1
+          },
+          {
+            "id": "G",
+            "label": "Explain how spatial patterns in Source 2 illustrate urban land use",
+            "max_score": 1
+          }
+        ]
+      }
+    ],
+    "choice_groups": [],
+    "total_max": 21,
+    "flat_items": [
+      {
+        "part": "1A",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "other"
+      },
+      {
+        "part": "1B",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "other"
+      },
+      {
+        "part": "1C",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "other"
+      },
+      {
+        "part": "1D",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "other"
+      },
+      {
+        "part": "1E",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "other"
+      },
+      {
+        "part": "1F",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "other"
+      },
+      {
+        "part": "1G",
+        "max_score": 1,
+        "question_id": "1",
+        "question_type": "other"
+      },
+      {
+        "part": "2A",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "other"
+      },
+      {
+        "part": "2B",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "other"
+      },
+      {
+        "part": "2C",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "other"
+      },
+      {
+        "part": "2D",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "other"
+      },
+      {
+        "part": "2E",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "other"
+      },
+      {
+        "part": "2F",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "other"
+      },
+      {
+        "part": "2G",
+        "max_score": 1,
+        "question_id": "2",
+        "question_type": "other"
+      },
+      {
+        "part": "3A",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "other"
+      },
+      {
+        "part": "3B",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "other"
+      },
+      {
+        "part": "3C",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "other"
+      },
+      {
+        "part": "3D",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "other"
+      },
+      {
+        "part": "3E",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "other"
+      },
+      {
+        "part": "3F",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "other"
+      },
+      {
+        "part": "3G",
+        "max_score": 1,
+        "question_id": "3",
+        "question_type": "other"
+      }
+    ],
+    "question_totals": {
+      "1": 7,
+      "2": 7,
+      "3": 7
+    }
+  },
+  "students": [
+    {
+      "name": "Pfiester Branson",
+      "absent_or_skipped_names": [],
+      "response_preview": "Question 1 null\nA. Cultural relativism is judging a culture based on their own standards.\nB. Ethnocentrism is judging a culture based on your own.\nC. Landscape features can reflect local cultural beliefs or identities. Different cultures may have different beliefs about the features of the \nlandscape that they live on. For example, a culture could have a belief that a tree on their landscape was a",
+      "response_full": "Question 1 null\nA. Cultural relativism is judging a culture based on their own standards.\nB. Ethnocentrism is judging a culture based on your own.\nC. Landscape features can reflect local cultural beliefs or identities. Different cultures may have different beliefs about the features of the \nlandscape that they live on. For example, a culture could have a belief that a tree on their landscape was an ancient church where gods \nworshipped. So, they could worship near that tree and have a belief that something good will happen to them if they worship near that tree. \nThis could contribute to a sense of place and identity among a culture.\nD. One effect of the diffusion of culture on a society is multiculturalism. When cultural diffusion happens, it can lead to a new culture \ndiffusing in with an existing culture. This can lead to multiple cultures existing within a society and having their own separate beliefs, \nlanguage, and history.\nE. One factor that can lead to the devolution of states is having a distinct culture. A distinct culture within a state can lead to that culture \nbeing more developed and distinct than other regions within a state. This can lead a distinct culture to push for independence to gain its own \nterritory.\nF. Devolution may challenge state sovereignty. A push for devolution within a state can lead to power being transferred from a central \ngovernment down to subnational units. For example, the Catalans have a distinct economy and culture from the rest of Spain and want some \nlevel of independence. So, they pushed for devolution and that led to a independence referendum to have control over their own territory. \nHowever, Spain invoked Article 155 to declare the independence referendum illegal and stop the devolution.\nG. There is a high degree to which advances in communication technologies may affect cultural patterns. Because of new advances in \ncommunication technologies such as smartphones, cultural traits are able to be spread across the world through things like social media. For \nexample, news about tariffs between the United States and China can spread to people all around the world instantly.\nQuestion 2 null\nA. From the information shown in the graph, the country with the highest life expectancy in 2019 is South Korea.\nB. The scale of analysis used in the graph is national.\nC. One cause of an aging population of is healthcare. As a country develops, their access to healthcare increases and as a result, the life \nexpectancy goes up. Having more access to healthcare can help treat diseases that occur in younger generations and help populations live \nlonger. This can contribute to aging populations.\nD. An aging population may affect society. An aging population can increase the amount of working-age people supporting the elderly \npopulation, and resulting in a increased dependency ratio. It can also result in higher taxes for working-age people, to help support the aging \npopulation. For example, Japan has a large aging population and needs more working-age people to help pay for and sustain the aging \npopulation.\nE. One purpose of the demographic transition model is to show the birth rates and death rates changing over time as a country develops.\nF. Pronatalist population policies are intended to affect society. The goal of pronatalist population policies in society is to increase the \npopulation growth within a country, through incentives. For example, France implemented a pronatalist population policy to increase their \npopulation growth through incentives like cash bonuses.\nG. The graph is limited in its ability to show long-term trends in population change. From the graph, we can only see the average life \nexpectancy at birth in 6 countries from 1960 to 2019. The issue of the graph is that long-term trends in population change can't be fully \nexplained by life expectancy. The graph doesn't show any other factors that are related to population change, such as the birth and death \nrates. It also only shows trends from the past, in 1960, leading up to 2019, and doesn't show any future long-term trends to population \nchange. \nQuestion 3 null\nA. One type of intensive farming practice is wet rice paddy farming.\nB. From Source 1, the spatial pattern of allotments in Metropolitan London are clustered along major roads, with some allotments locating \nalong rivers, and some more allotments clustered in parts of London boroughs.\nC. One environmental consequence of agricultural practices is the soil degradation due to heavy chemical use. When farms use chemical \nfertilizers and pesticides, it can deplete soil nutrients and cause chemical runoff, leading to the degradation of soil. \nD. Economic forces can affect agricultural production. Different agricultural land uses locate at different places from the central market, \ndepending on things like land cost and perishability. For example, dairy farmers will locate close to the market because they have products \nthat are highly perishable. So, they will outbid others for small, expensive plots of land where they will make dairy products, like milk and \ncheese. It can affect agricultural production by characterizing land close to the central market as dairy farming, which is a type of intensive \nagriculture, characterized by high inputs of labor or capital and small plots of land, to produce dairy products that they can sell at market for a \nprofit.\nE. Urban design initatives, such as the allotments shown in the sources, can affect urban land areas. A urban design initative, like New \nUrbanism, can make urban areas more walkable and neighborhood-friendly. In Source 2, we can see that the Rosendale and Knight's Hill \nallotments are very small and dense, with close proximity to the South London Railway Line, making these allotments very walkable and \npromoting New Urbanism. In Source 1, we can see that a majority of the allotments in Metropolitan London are within close proximity to \nmajor roads, making allotments easy to access and walkable distance. \nF. One potential challenge of feeding an urban population is the sustainability. Urban populations are very large, and feeding them requires \nlots of food that cannot be produced without increasing the natural resource use, which isn't sustainable for future generations.\nG. The spatial patterns shown in Source 2 illustrate urban land use. From Source 2, we can see that the Knight's Hill and Rosendale \nallotments are clustered near a transportation corridor, which is the South London Railway Line. This corresponds to urban land use because \nit shows how allotments are clustered near a transportation corridor and it shows how they are being used.",
+      "grading": {
+        "context_sufficient": true,
+        "missing_context": null,
+        "question_metadata": {
+          "question_type": "no_stimulus",
+          "topic_summary": "Three FRQs covering cultural/political geography (Q1), population/demographics (Q2), and agriculture/urban land use (Q3)"
+        },
+        "parts": [
+          {
+            "part": "1A",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Define",
+            "rubric_requirement": "Define the concept of cultural relativism. Acceptable: understanding beliefs/practices within the context of their own culture; discouraging judging by standards of another culture; recognizing all cultures have value.",
+            "student_quote": "Cultural relativism is judging a culture based on their own standards.",
+            "rubric_code_matched": "Acceptable response - understanding within context of own culture",
+            "rubric_codes_considered": "The rubric lists three acceptable definitions. The student's statement that cultural relativism is 'judging a culture based on their own standards' aligns with the first acceptable response: 'an individual's beliefs and/or practices should be understood within the context of their own culture.' The phrasing 'based on their own standards' conveys the same concept as 'within the context of their own culture.'",
+            "reasoning": "The task verb is 'define,' requiring the student to state the meaning of cultural relativism. The student writes 'judging a culture based on their own standards,' which captures the core idea that a culture should be evaluated by its own norms rather than external ones. This aligns with the rubric's first acceptable response about understanding beliefs within the context of their own culture. The response is concise but accurate.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part A, College Board awarded the point for a brief but accurate identification ('a specific language spoken in a culture'). Similarly, in 2025 Set 2 Q3, Sample 3B part B, a concise but correct definition of geometric boundaries earned the point. College Board consistently awards points for brief responses that capture the core concept.",
+            "college_board_justification": "College Board awards definition points when the student conveys the essential meaning of the concept, even in brief form. The student's response captures the key distinction of cultural relativism\u2014evaluating a culture by its own standards\u2014which matches the rubric's acceptable responses. This mirrors how College Board credited concise but accurate definitions in the scored samples.",
+            "remediation": null
+          },
+          {
+            "part": "1B",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Define",
+            "rubric_requirement": "Define the concept of ethnocentrism. Acceptable: viewing/evaluating other cultures using standards of one's own culture; belief that one's own culture is superior.",
+            "student_quote": "Ethnocentrism is judging a culture based on your own.",
+            "rubric_code_matched": "Acceptable response - evaluating other cultures using standards of one's own culture",
+            "rubric_codes_considered": "The rubric lists two acceptable definitions. The student's 'judging a culture based on your own' aligns with the first: 'views and/or evaluates other cultures using the standards and/or values of one's own culture.' The second acceptable response about superiority is not addressed, but only one is needed.",
+            "reasoning": "The task verb is 'define.' The student states 'judging a culture based on your own,' which conveys the concept of evaluating other cultures through the lens of one's own culture. While brief, this captures the essential meaning of ethnocentrism as described in the rubric's first acceptable response. The word 'judging' implies evaluation, and 'based on your own' implies using one's own cultural standards as the benchmark.",
+            "precedent": "In 2022 Set 1 Q3, Sample 3A part D, College Board awarded the point for describing ethnocentrism as Europeans ignoring 'cultural and ethnic boundaries and divisions in Africa,' which is a contextual application rather than a formal definition. The student here provides a more direct definition that captures the core concept. College Board consistently credits responses that convey the essential meaning.",
+            "college_board_justification": "College Board's standard for definitions requires that the student convey the essential meaning of the concept. The student's response, while terse, accurately captures ethnocentrism as evaluating other cultures by one's own standards. This meets the threshold demonstrated in scored samples where brief but conceptually accurate responses earn the point.",
+            "remediation": null
+          },
+          {
+            "part": "1C",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Explain",
+            "rubric_requirement": "Explain how landscape features reflect local cultural beliefs or identities. Acceptable responses include visible expressions of culture on the landscape (land-use patterns, religious/linguistic characteristics, architecture, ethnic neighborhoods, monuments, art), sequent occupance, agricultural/industrial practices, religious/linguistic traits, architectural styles.",
+            "student_quote": "Landscape features can reflect local cultural beliefs or identities. Different cultures may have different beliefs about the features of the landscape that they live on. For example, a culture could have a belief that a tree on their landscape was an ancient church where gods worshipped. So, they could worship near that tree and have a belief that something good will happen to them if they worship near that tree. This could contribute to a sense of place and identity among a culture.",
+            "rubric_code_matched": "Acceptable response - religious characteristics as visible expressions of culture on the landscape",
+            "rubric_codes_considered": "The rubric accepts landscape features reflecting beliefs through visible expressions of culture including religious characteristics. The student describes a sacred natural site (a tree believed to be where gods worshipped) that shapes worship practices and contributes to sense of place and identity. This aligns with 'Religious and/or linguistic traits may reflect local cultural beliefs or identities through... sacred sites... that express shared values and/or traditions.' The example is somewhat unusual but conveys the concept of religious/spiritual beliefs being reflected in how people interact with landscape features.",
+            "reasoning": "The task verb is 'explain,' requiring a causal mechanism. The student explains that cultures may attribute religious significance to landscape features (a tree as a sacred site), which leads to worship practices at that location, contributing to sense of place and identity. While the example is somewhat unconventional, it demonstrates the concept that landscape features can embody and reflect cultural/religious beliefs. The causal chain is: cultural belief about a landscape feature \u2192 worship practices at that location \u2192 sense of place and identity. This aligns with the rubric's acceptable response about religious traits reflecting beliefs through sacred sites.",
+            "precedent": "In 2025 Set 2 Q3, Sample 3A part F, College Board awarded the point for explaining that 'Architecture in an area can lead us to make assumptions about the religion practiced, the historical culture, or the effects of sequent occupance on the land.' The student here similarly connects a landscape feature to religious beliefs and cultural identity, earning the point.",
+            "college_board_justification": "College Board credits explain responses that provide a clear causal mechanism connecting the concept to the outcome. The student establishes that cultural beliefs about landscape features (sacred sites) lead to practices (worship) that reflect identity. This meets the threshold for an explanation, as it goes beyond mere description to show how and why landscape features reflect beliefs.",
+            "remediation": null
+          },
+          {
+            "part": "1D",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Describe",
+            "rubric_requirement": "Describe one effect of the diffusion of culture on society. Acceptable: acculturation, assimilation, syncretism, multiculturalism, spread of cultural traits.",
+            "student_quote": "One effect of the diffusion of culture on a society is multiculturalism. When cultural diffusion happens, it can lead to a new culture diffusing in with an existing culture. This can lead to multiple cultures existing within a society and having their own separate beliefs, language, and history.",
+            "rubric_code_matched": "Multiculturalism - promotes coexistence of diverse cultures",
+            "rubric_codes_considered": "The rubric lists acculturation, assimilation, syncretism, multiculturalism, and spread of cultural traits. The student explicitly names multiculturalism and describes it as multiple cultures coexisting within a society with their own beliefs, language, and history. This directly matches the rubric's description of multiculturalism as promoting 'the coexistence of diverse cultures.'",
+            "reasoning": "The task verb is 'describe,' requiring the student to provide characteristics of an effect. The student identifies multiculturalism and describes it as the result of cultural diffusion leading to multiple cultures coexisting within a society. This directly matches the rubric's acceptable response about multiculturalism promoting coexistence of diverse cultures.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part D, College Board awarded the point for describing an environmental effect with a clear identification and description. Similarly here, the student names the effect (multiculturalism) and describes its characteristics, meeting the 'describe' threshold.",
+            "college_board_justification": "College Board awards describe points when the student identifies a relevant concept and provides sufficient detail about its characteristics. The student names multiculturalism and explains how cultural diffusion leads to multiple cultures coexisting, which matches the rubric's acceptable response directly.",
+            "remediation": null
+          },
+          {
+            "part": "1E",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Describe",
+            "rubric_requirement": "Describe one factor that can lead to the devolution of states. Acceptable: physical geography, ethnic separatism/irredentism, ethnic cleansing/terrorism, economic/social problems, political fragmentation from weak governance.",
+            "student_quote": "One factor that can lead to the devolution of states is having a distinct culture. A distinct culture within a state can lead to that culture being more developed and distinct than other regions within a state. This can lead a distinct culture to push for independence to gain its own territory.",
+            "rubric_code_matched": "Ethnic separatism - distinct cultural/ethnic groups seek independence",
+            "rubric_codes_considered": "The rubric lists physical geography, ethnic separatism/irredentism, ethnic cleansing/terrorism, economic/social problems, and political fragmentation. The student describes a distinct culture pushing for independence, which aligns with 'Ethnic separatism... when distinct cultural and/or ethnic groups seek independence.' The student's description of a distinct culture pushing for its own territory matches this concept.",
+            "reasoning": "The task verb is 'describe.' The student identifies having a distinct culture as a factor and describes how this distinctiveness can lead to pushes for independence. This aligns with the rubric's acceptable response about ethnic separatism where distinct cultural groups seek independence. The description is adequate for the 'describe' task verb.",
+            "precedent": "In 2022 Set 2 Q3, Sample 3A part C, College Board awarded the point for explaining devolution providing autonomy. The student here describes the factor leading to devolution (distinct culture seeking independence), which is a different but related concept that matches the rubric.",
+            "college_board_justification": "College Board credits responses that identify a relevant factor and provide sufficient descriptive detail. The student's response about a distinct culture pushing for independence clearly maps to the rubric's ethnic separatism category. The description is specific enough to earn the point.",
+            "remediation": null
+          },
+          {
+            "part": "1F",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Explain",
+            "rubric_requirement": "Explain how devolution may challenge state sovereignty. Acceptable: complete disintegration, transferring power to subnational units reducing centralized control, strengthening regional identities/separatist movements, transferring control over economic resources, allowing subnational units to engage in international relations.",
+            "student_quote": "Devolution may challenge state sovereignty. A push for devolution within a state can lead to power being transferred from a central government down to subnational units. For example, the Catalans have a distinct economy and culture from the rest of Spain and want some level of independence. So, they pushed for devolution and that led to a independence referendum to have control over their own territory. However, Spain invoked Article 155 to declare the independence referendum illegal and stop the devolution.",
+            "rubric_code_matched": "Transferring political power from national government to subnational units, reducing centralized control; also strengthening regional identities/encouraging separatist movements",
+            "rubric_codes_considered": "The rubric lists five acceptable explanations. The student addresses two: (1) transferring power from central government to subnational units, reducing centralized control, and (2) strengthening regional identities and encouraging separatist movements seeking independence. The Catalonia example effectively illustrates both concepts.",
+            "reasoning": "The task verb is 'explain,' requiring a causal mechanism. The student explains that devolution transfers power from central government to subnational units and uses the Catalonia example to show how this challenges sovereignty through separatist movements and independence referendums. The causal chain is clear: devolution \u2192 power transfer to subnational units \u2192 separatist movements \u2192 challenges to state sovereignty. This meets the explain threshold.",
+            "precedent": "In 2022 Set 2 Q3, Sample 3A part C, College Board awarded the point for explaining that 'devolution provides Northern Ireland a degree of autonomy from the United Kingdom.' The student here provides a more detailed explanation with a specific example, clearly meeting the threshold.",
+            "college_board_justification": "College Board awards explain points when the student provides a clear causal mechanism. The student's response establishes the mechanism (power transfer from central to subnational government) and illustrates it with a specific example (Catalonia), demonstrating understanding of how devolution challenges sovereignty. This exceeds the threshold demonstrated in scored samples.",
+            "remediation": null
+          },
+          {
+            "part": "1G",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Explain",
+            "rubric_requirement": "Explain the degree to which advances in communication technologies may affect cultural patterns. Must indicate degree (low, moderate, high) AND provide an explanation. High/moderate: time-space convergence, cultural convergence, reshaping interactions, promoting dominant languages/loss of indigenous languages, enabling global access to shared media. Low/moderate: promoting both convergence and divergence equally, limited infrastructure/access restricting impact.",
+            "student_quote": "There is a high degree to which advances in communication technologies may affect cultural patterns. Because of new advances in communication technologies such as smartphones, cultural traits are able to be spread across the world through things like social media. For example, news about tariffs between the United States and China can spread to people all around the world instantly.",
+            "rubric_code_matched": "Statement of high degree AND communication technologies reshaping/accelerating interactions among people",
+            "rubric_codes_considered": "The rubric requires a statement of degree AND an explanation. The student states 'high degree' (meeting the degree requirement) and explains that smartphones and social media enable cultural traits to spread globally. This aligns with 'reshaping and/or accelerating interactions among people' and partially with 'enabling global access to shared media content.' The tariff example is about news rather than cultural patterns specifically, but the broader statement about cultural traits spreading through social media provides the necessary explanation.",
+            "reasoning": "The task verb is 'explain' with a required degree statement. The student clearly states 'high degree' and explains that communication technologies like smartphones enable cultural traits to spread globally through social media. While the tariff example is more about information than cultural patterns per se, the preceding statement about cultural traits spreading through social media is sufficient. The rubric accepts that communication technologies may have a high degree of impact by 'reshaping and/or accelerating interactions among people,' which the student's response about global spread of cultural traits through social media addresses.",
+            "precedent": "In 2023 Set 2 Q3, Sample 3A part G, College Board awarded the point for explaining 'the degree to which the increased use of communication technologies exposes the nomadic herders to more external communities.' The student here similarly explains how communication technologies enable global spread of cultural traits, meeting the same threshold. In 2022 Set 1 Q3, Sample 3A part F, the point was earned for stating a degree and providing supporting explanation.",
+            "college_board_justification": "College Board requires both a degree statement and a supporting explanation for degree-based questions. The student provides both: 'high degree' and an explanation about smartphones/social media enabling global spread of cultural traits. While the tariff example is tangential, the core explanation about cultural traits spreading through social media is sufficient. College Board has shown in scored samples (2022 Set 1 Q3 part F, 2023 Set 2 Q3 part G) that the explanation need not be perfectly targeted as long as it conveys the mechanism.",
+            "remediation": null
+          },
+          {
+            "part": "2A",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Identify",
+            "rubric_requirement": "Using the information shown in the graph, identify the country with the highest life expectancy in 2019. Acceptable: South Korea.",
+            "student_quote": "From the information shown in the graph, the country with the highest life expectancy in 2019 is South Korea.",
+            "rubric_code_matched": "South Korea",
+            "rubric_codes_considered": "The only acceptable answer is South Korea. The student correctly identifies South Korea.",
+            "reasoning": "The task verb is 'identify,' requiring the student to name the correct country. The student correctly identifies South Korea as the country with the highest life expectancy in 2019, matching the rubric's only acceptable answer.",
+            "precedent": "In 2025 Set 2 Q3, Sample 3A part A, College Board awarded the point for correctly identifying 'a local scale of analysis.' Simple identification tasks are straightforward\u2014correct answer earns the point.",
+            "college_board_justification": "College Board awards identification points for correct answers. The student correctly names South Korea, matching the rubric exactly.",
+            "remediation": null
+          },
+          {
+            "part": "2B",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Identify",
+            "rubric_requirement": "Identify the scale of analysis used in the graph. Acceptable: National or country scale.",
+            "student_quote": "The scale of analysis used in the graph is national.",
+            "rubric_code_matched": "National",
+            "rubric_codes_considered": "The rubric accepts 'National or country scale.' The student states 'national,' which directly matches.",
+            "reasoning": "The task verb is 'identify.' The student correctly identifies the scale as 'national,' which matches the rubric's acceptable answer of 'National or country scale.'",
+            "precedent": "In 2025 Set 2 Q3, Sample 3B part A, College Board did NOT award the point for stating 'national' when the correct answer was 'local scale.' However, in this question, 'national' IS the correct answer per the rubric. The distinction matters\u2014the rubric here explicitly accepts 'national.'",
+            "college_board_justification": "The rubric explicitly lists 'National or country scale' as the acceptable identification. The student's answer of 'national' matches exactly.",
+            "remediation": null
+          },
+          {
+            "part": "2C",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Describe",
+            "rubric_requirement": "Describe one cause of an aging population. Acceptable: lower birth rates, lower death rates, increased life expectancy, advances in healthcare/medical technology/nutrition/sanitation, economic development/changing social norms associated with lower fertility, migration patterns leaving older populations.",
+            "student_quote": "One cause of an aging population of is healthcare. As a country develops, their access to healthcare increases and as a result, the life expectancy goes up. Having more access to healthcare can help treat diseases that occur in younger generations and help populations live longer. This can contribute to aging populations.",
+            "rubric_code_matched": "Advances in healthcare/medical technology increasing life expectancy",
+            "rubric_codes_considered": "The rubric lists several causes. The student identifies healthcare advances leading to increased life expectancy, which matches 'Advances in healthcare, medical technology, nutrition, sanitation, and/or overall living conditions can increase life expectancy and/or allow people to live longer.'",
+            "reasoning": "The task verb is 'describe.' The student describes how increased access to healthcare leads to higher life expectancy and longer-lived populations, contributing to aging. This directly matches the rubric's acceptable response about advances in healthcare increasing life expectancy.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part D, College Board awarded the point for describing an environmental effect with clear identification and supporting detail. The student here similarly identifies healthcare and describes the mechanism, meeting the describe threshold.",
+            "college_board_justification": "College Board awards describe points when the student identifies a relevant cause and provides sufficient detail. The student's response about healthcare increasing life expectancy directly matches the rubric's acceptable response.",
+            "remediation": null
+          },
+          {
+            "part": "2D",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Explain",
+            "rubric_requirement": "Explain how an aging population may affect society. Acceptable: increasing elder dependency ratio, political consequences, economic consequences (labor shortages, slow growth), social consequences (strained healthcare), increased demand for medical care/services.",
+            "student_quote": "An aging population may affect society. An aging population can increase the amount of working-age people supporting the elderly population, and resulting in a increased dependency ratio. It can also result in higher taxes for working-age people, to help support the aging population. For example, Japan has a large aging population and needs more working-age people to help pay for and sustain the aging population.",
+            "rubric_code_matched": "Increasing the elder dependency ratio; economic consequences",
+            "rubric_codes_considered": "The rubric lists dependency ratio, political consequences, economic consequences, social consequences, and increased demand for services. The student addresses the dependency ratio ('increase the amount of working-age people supporting the elderly population, and resulting in a increased dependency ratio') and economic consequences ('higher taxes for working-age people'). Both match acceptable responses.",
+            "reasoning": "The task verb is 'explain,' requiring a causal mechanism. The student explains that an aging population increases the dependency ratio (fewer working-age people supporting more elderly) and leads to higher taxes. The Japan example reinforces the explanation. The causal chain is clear: aging population \u2192 increased dependency ratio \u2192 economic burden on working-age people. This meets the explain threshold.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part E, College Board awarded the point for explaining how globalization affects local culture traits with a clear causal mechanism. The student here similarly provides a clear causal explanation of how aging populations affect society.",
+            "college_board_justification": "College Board awards explain points when the student provides a clear causal mechanism. The student explicitly names the dependency ratio and explains the economic burden, with a supporting example. This exceeds the threshold for earning the point.",
+            "remediation": null
+          },
+          {
+            "part": "2E",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Describe",
+            "rubric_requirement": "Describe one purpose of the demographic transition model. Acceptable: explain how population growth changes as countries develop, provide framework for comparing birth/death rates, help predict population structure changes, show relationship between economic development and population growth.",
+            "student_quote": "One purpose of the demographic transition model is to show the birth rates and death rates changing over time as a country develops.",
+            "rubric_code_matched": "Show the relationship between economic development and population growth over time / explain how population growth changes as countries develop",
+            "rubric_codes_considered": "The rubric lists four acceptable purposes. The student's response about showing birth and death rates changing over time as a country develops aligns with multiple acceptable responses: 'explain how population growth changes as countries develop' and 'show the relationship between economic development and population growth over time.' The mention of birth rates and death rates also touches on 'provide a framework for comparing birth rates, death rates, and population trends.'",
+            "reasoning": "The task verb is 'describe.' The student describes the DTM's purpose as showing how birth and death rates change over time as a country develops. This captures the core purpose of the model and matches multiple acceptable responses in the rubric.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part A, College Board awarded the point for a brief but accurate identification. The student here provides a concise but accurate description of the DTM's purpose.",
+            "college_board_justification": "College Board awards describe points for responses that capture the essential characteristics. The student's description of the DTM showing birth/death rate changes over time with development directly matches the rubric's acceptable responses.",
+            "remediation": null
+          },
+          {
+            "part": "2F",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Explain",
+            "rubric_requirement": "Explain how pronatalist population policies are intended to affect society. Acceptable: encouraging population growth/higher birth rates through incentives; addressing societal challenges (aging populations, labor shortages) by encouraging higher birth rates.",
+            "student_quote": "Pronatalist population policies are intended to affect society. The goal of pronatalist population policies in society is to increase the population growth within a country, through incentives. For example, France implemented a pronatalist population policy to increase their population growth through incentives like cash bonuses.",
+            "rubric_code_matched": "Encouraging population growth/higher birth rates through incentives",
+            "rubric_codes_considered": "The rubric lists two acceptable explanations. The student's response about increasing population growth through incentives (with the France/cash bonuses example) directly matches the first: 'encouraging population growth and/or higher birth rates through incentives (e.g., tax breaks, parental leave).'",
+            "reasoning": "The task verb is 'explain,' requiring a causal mechanism. The student explains that pronatalist policies aim to increase population growth through incentives and provides the France example with cash bonuses. The causal mechanism is: pronatalist policies \u2192 incentives (cash bonuses) \u2192 increased population growth. This meets the explain threshold.",
+            "precedent": "In 2025 Set 2 Q3, Sample 3A part E, College Board awarded the point for explaining how the EU may limit Finland's actions through trade policies. The student here similarly explains the mechanism (incentives) by which pronatalist policies affect society.",
+            "college_board_justification": "College Board awards explain points when the student provides a clear mechanism. The student identifies the mechanism (incentives like cash bonuses) and the intended outcome (increased population growth), with a specific country example. This meets the threshold.",
+            "remediation": null
+          },
+          {
+            "part": "2G",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Explain",
+            "rubric_requirement": "Explain why the graph is limited in its ability to show long-term trends in population change. Acceptable: single scale obscuring variations, doesn't show fertility/mortality/migration rates, focuses only on life expectancy excluding other indicators, data quality/comparability issues, doesn't show earlier/projected trends.",
+            "student_quote": "The graph is limited in its ability to show long-term trends in population change. From the graph, we can only see the average life expectancy at birth in 6 countries from 1960 to 2019. The issue of the graph is that long-term trends in population change can't be fully explained by life expectancy. The graph doesn't show any other factors that are related to population change, such as the birth and death rates. It also only shows trends from the past, in 1960, leading up to 2019, and doesn't show any future long-term trends to population change.",
+            "rubric_code_matched": "Focuses only on life expectancy excluding other key demographic indicators (fertility, migration); does not show projected trends",
+            "rubric_codes_considered": "The rubric lists five acceptable explanations. The student addresses multiple: (1) the graph focuses only on life expectancy and excludes other indicators like birth and death rates, matching 'focuses only on life expectancy at birth and excludes other key demographic indicators'; (2) it doesn't show future/projected trends, matching 'does not show earlier and/or projected trends in population change.' Either alone would earn the point.",
+            "reasoning": "The task verb is 'explain.' The student explains that the graph is limited because it only shows life expectancy and doesn't include other demographic indicators (birth/death rates) needed to understand population change, and it doesn't show future projections. Both points match acceptable responses in the rubric. The explanation is thorough and demonstrates understanding of the graph's limitations.",
+            "precedent": "In 2022 Set 2 Q3, Sample 3A part G, College Board awarded the point for explaining that 'the scale of analysis of Map 1 does not allow the viewer to see the political conflict on the island of Ireland.' The student here similarly identifies specific limitations of the data source, meeting the same threshold.",
+            "college_board_justification": "College Board awards points for source analysis when the student identifies specific limitations and explains why they matter. The student identifies two clear limitations (missing demographic indicators, no future projections) and explains why they limit the graph's ability to show population change trends. This exceeds the threshold.",
+            "remediation": null
+          },
+          {
+            "part": "3A",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Identify",
+            "rubric_requirement": "Identify one type of intensive farming practice. Acceptable: market gardening, mixed crop/livestock systems, commercial dairy or feedlot livestock farming, greenhouse/hydroponic/vertical farming.",
+            "student_quote": "One type of intensive farming practice is wet rice paddy farming.",
+            "rubric_code_matched": "Acceptable - intensive farming practice",
+            "rubric_codes_considered": "The rubric lists market gardening, mixed crop/livestock, commercial dairy/feedlot, and greenhouse/hydroponic/vertical farming as examples. Wet rice paddy farming is not explicitly listed but is a well-known intensive farming practice characterized by high labor inputs per unit of land. The rubric says 'Examples of acceptable responses may include the following,' indicating the list is not exhaustive. Wet rice paddy farming is a classic example of intensive subsistence agriculture taught in AP Human Geography.",
+            "reasoning": "The task verb is 'identify.' The student identifies wet rice paddy farming as an intensive farming practice. While not explicitly listed in the rubric's examples, the rubric uses 'may include' language indicating the list is not exhaustive. Wet rice paddy farming is universally recognized in AP Human Geography as a type of intensive subsistence agriculture, characterized by high labor inputs per unit of land. This is a valid identification of an intensive farming practice.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part A, College Board awarded the point for identifying 'a specific language spoken in a culture, such as Flemish in the Flanders region' as a culture trait, even though the rubric listed general categories. College Board accepts valid examples that fall within the concept even if not explicitly listed.",
+            "college_board_justification": "College Board's rubrics use 'Examples of acceptable responses may include' language, indicating non-exhaustive lists. Wet rice paddy farming is a standard AP Human Geography example of intensive agriculture. College Board would accept this as a valid identification of an intensive farming practice, consistent with their pattern of accepting correct examples not explicitly listed in rubric examples.",
+            "remediation": null
+          },
+          {
+            "part": "3B",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Describe",
+            "rubric_requirement": "Describe the spatial pattern of allotments in Metropolitan London, as shown in Source 1. Acceptable: dispersed across London, clustered/overlapping in certain areas, most located outside ring road, many near major roads, many near river/upriver from city center, some inner boroughs lack allotments.",
+            "student_quote": "From Source 1, the spatial pattern of allotments in Metropolitan London are clustered along major roads, with some allotments locating along rivers, and some more allotments clustered in parts of London boroughs.",
+            "rubric_code_matched": "Many allotments are located near major roads; many near the river; clustered in certain areas",
+            "rubric_codes_considered": "The rubric lists several acceptable descriptions. The student mentions clustering along major roads (matching 'Many allotments are located near major roads'), location along rivers (matching 'Many of the allotments are located near the river'), and clustering in parts of London boroughs (matching 'Many allotments are clustered or overlapping in certain areas'). Any one of these would earn the point.",
+            "reasoning": "The task verb is 'describe.' The student describes multiple spatial patterns: clustering along major roads, location along rivers, and clustering in London boroughs. Each of these matches an acceptable response in the rubric. The description demonstrates the student read and interpreted Source 1 correctly.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part B, College Board awarded the point for describing 'mostly low production volume in western and central Africa, with medium production volume located in eastern Africa, South Africa, and northwest Africa.' The student here similarly provides specific spatial descriptions that match the rubric.",
+            "college_board_justification": "College Board awards describe points for spatial patterns when the student identifies specific patterns visible in the source. The student identifies multiple valid patterns (near roads, near rivers, clustered in boroughs), any one of which would earn the point.",
+            "remediation": null
+          },
+          {
+            "part": "3C",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Describe",
+            "rubric_requirement": "Describe one environmental consequence of agricultural practices. Acceptable: pollution (water/air), habitat loss/reduced biodiversity from monocropping, desertification/soil salinization, conservation practices reducing environmental damage.",
+            "student_quote": "One environmental consequence of agricultural practices is the soil degradation due to heavy chemical use. When farms use chemical fertilizers and pesticides, it can deplete soil nutrients and cause chemical runoff, leading to the degradation of soil.",
+            "rubric_code_matched": "Pollution (water pollution from runoff) and soil degradation",
+            "rubric_codes_considered": "The rubric lists pollution (water pollution from runoff, air pollution), habitat loss/reduced biodiversity, desertification/soil salinization, and conservation practices. The student describes soil degradation from chemical use (matching soil-related consequences) and chemical runoff (matching water pollution from runoff). Both are valid environmental consequences.",
+            "reasoning": "The task verb is 'describe.' The student describes soil degradation from chemical fertilizers and pesticides, including nutrient depletion and chemical runoff. This matches the rubric's acceptable responses about pollution (water pollution from runoff) and can also be seen as related to soil degradation. The description is specific and accurate.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part D, College Board awarded the point for describing 'pollution of water sources through the use of herbicides.' The student here provides a very similar response about chemical runoff and soil degradation, which would earn the point by the same standard.",
+            "college_board_justification": "College Board awarded the point in 2025 Set 1 Q3 Sample 3A for a nearly identical response about chemical pollution from agricultural practices. The student's response about soil degradation from chemical use and runoff clearly meets the same threshold.",
+            "remediation": null
+          },
+          {
+            "part": "3D",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Explain",
+            "rubric_requirement": "Explain how economic forces, such as high land costs, can affect agricultural production. Acceptable: land costs influence farming practices (intensive vs. extensive), bid-rent theory, high land costs encourage intensive farming/high-value crops, low land costs support extensive farming, rising land costs displace small farmers, high urban land costs encourage space-saving practices, rising land values reduce agricultural production if farmland converted.",
+            "student_quote": "Economic forces can affect agricultural production. Different agricultural land uses locate at different places from the central market, depending on things like land cost and perishability. For example, dairy farmers will locate close to the market because they have products that are highly perishable. So, they will outbid others for small, expensive plots of land where they will make dairy products, like milk and cheese. It can affect agricultural production by characterizing land close to the central market as dairy farming, which is a type of intensive agriculture, characterized by high inputs of labor or capital and small plots of land, to produce dairy products that they can sell at market for a profit.",
+            "rubric_code_matched": "Farmers near cities use land more intensively to maximize value in response to high land costs (bid-rent theory); high land costs encourage intensive farming",
+            "rubric_codes_considered": "The rubric lists several acceptable explanations. The student's response about dairy farmers locating near markets on expensive land and using intensive practices aligns with 'Farmers near cities use land more intensively to maximize value in response to high land costs (as explained by bid-rent theory)' and 'High land costs can encourage intensive farming and/or the cultivation of high-value crops to maximize profit.' The student effectively describes bid-rent theory without naming it.",
+            "reasoning": "The task verb is 'explain,' requiring a causal mechanism. The student explains that land costs near markets are high, so dairy farmers (who need proximity due to perishability) outbid others for expensive plots and use intensive farming methods. The causal chain is: high land costs near market \u2192 farmers use intensive methods on small plots \u2192 affects what type of agriculture occurs where. This is essentially bid-rent theory applied to agriculture, which directly matches the rubric.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part F, College Board awarded the point for explaining interdependence through climate differences and trade. The student here similarly provides a detailed causal explanation connecting economic forces to agricultural production patterns.",
+            "college_board_justification": "College Board awards explain points for clear causal mechanisms. The student provides a thorough explanation of how land costs affect agricultural production through bid-rent dynamics, with a specific example (dairy farming). This exceeds the threshold for earning the point.",
+            "remediation": null
+          },
+          {
+            "part": "3E",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Explain",
+            "rubric_requirement": "Explain how urban design initiatives, such as the allotments shown in the sources, can affect urban areas. Acceptable: improve livability/sustainability, reduce sprawl, promote sustainability through local food production/community ties, enhance resilience through greenbelts, affect housing access, alter urban character.",
+            "student_quote": "Urban design initatives, such as the allotments shown in the sources, can affect urban land areas. A urban design initative, like New Urbanism, can make urban areas more walkable and neighborhood-friendly. In Source 2, we can see that the Rosendale and Knight's Hill allotments are very small and dense, with close proximity to the South London Railway Line, making these allotments very walkable and promoting New Urbanism. In Source 1, we can see that a majority of the allotments in Metropolitan London are within close proximity to major roads, making allotments easy to access and walkable distance.",
+            "rubric_code_matched": "Improve livability / reduce sprawl by integrating housing, commerce, and/or public transit and/or improve walkability",
+            "rubric_codes_considered": "The rubric lists several acceptable explanations. The student discusses walkability and proximity to transit (railway line), which aligns with 'reduce sprawl by integrating housing, commerce, and/or public transit and/or improve walkability through pedestrian-friendly infrastructure.' The connection to New Urbanism and walkability is relevant to how urban design initiatives affect urban areas.",
+            "reasoning": "The task verb is 'explain.' The student explains that urban design initiatives like allotments, combined with New Urbanism principles, make urban areas more walkable by placing them near transit and roads. While the connection between allotments specifically and walkability is somewhat loose, the broader point about urban design initiatives improving walkability and accessibility matches the rubric's acceptable response about reducing sprawl and improving walkability. The student uses evidence from both sources to support the explanation.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part E, College Board awarded the point for explaining how globalization of agriculture affects local culture traits through commercialization displacing small farms. The student here similarly provides a mechanism (walkability/transit access) by which urban design initiatives affect urban areas.",
+            "college_board_justification": "College Board awards explain points when the student provides a causal mechanism connecting the initiative to an urban outcome. The student explains that allotments near transit and roads improve walkability, which matches the rubric's acceptable response about improving walkability through pedestrian-friendly infrastructure. While the New Urbanism framing is somewhat tangential, the core explanation about accessibility and walkability is valid.",
+            "remediation": null
+          },
+          {
+            "part": "3F",
+            "earned": false,
+            "score": 0,
+            "task_verb": "Describe",
+            "rubric_requirement": "Describe one potential challenge of feeding an urban population. Acceptable: food deserts with lack of access to affordable/nutritious food, inefficient food distribution creating unequal access/waste/supply chain disruptions, adverse weather disrupting food production/transportation, agricultural land lost to suburbanization/urban expansion.",
+            "student_quote": "One potential challenge of feeding an urban population is the sustainability. Urban populations are very large, and feeding them requires lots of food that cannot be produced without increasing the natural resource use, which isn't sustainable for future generations.",
+            "rubric_code_matched": null,
+            "rubric_codes_considered": "The rubric lists food deserts, inefficient distribution systems, adverse weather events, and loss of agricultural land to urban expansion. The student discusses 'sustainability' and increasing natural resource use, which is a vague and general statement about resource consumption. This does not clearly match any of the specific acceptable responses. It does not describe food deserts, distribution inefficiencies, weather disruptions, or loss of farmland to urbanization. The response is too general and abstract to match any rubric code.",
+            "reasoning": "The task verb is 'describe,' requiring the student to provide characteristics of a specific challenge. The student's response about sustainability and natural resource use is vague and does not describe a specific challenge of feeding urban populations as outlined in the rubric. The rubric requires concrete challenges like food deserts, distribution problems, weather disruptions, or loss of farmland. The student's response about sustainability is too abstract and does not identify a specific mechanism or challenge. While one could argue that resource depletion is related to agricultural sustainability, the response does not connect this to a specific urban feeding challenge as the rubric requires.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3C part F, College Board did NOT award the point for a vague response about interdependence ('some things cannot be done alone. If you need to get a certain job done on your farm, but you cannot accomplish that job alone, you could have somebody by your side who is able to help'). College Board consistently denies points for vague, general responses that fail to identify specific geographic concepts or mechanisms. The student's response here is similarly vague about 'sustainability' without identifying a specific challenge.",
+            "college_board_justification": "College Board denies points for responses that are too vague or general to match specific rubric codes. In 2025 Set 1 Q3 Sample 3C, multiple parts were denied for vague responses that failed to identify specific geographic concepts. The student's response about 'sustainability' and 'natural resource use' does not describe a specific challenge of feeding urban populations as the rubric requires. It lacks the specificity needed to match any acceptable response code.",
+            "remediation": "The response would have earned the point if it had described a specific challenge such as food deserts (where urban residents lack access to affordable, nutritious food), inefficient food distribution systems creating unequal access or supply chain disruptions, adverse weather events disrupting food production or transportation, or the loss of agricultural land to suburbanization and urban expansion. The student needs to understand that 'describe' requires identifying specific, concrete challenges rather than making general statements about sustainability."
+          },
+          {
+            "part": "3G",
+            "earned": true,
+            "score": 1,
+            "task_verb": "Explain",
+            "rubric_requirement": "Explain how the spatial patterns shown in Source 2 illustrate urban land use. Acceptable: medium-to-high density residential characteristics, location of infrastructure (railways, roads), high-density development patterns, open areas surrounded by high-density development, mixed land use with residential areas coexisting with agricultural/recreational functions.",
+            "student_quote": "The spatial patterns shown in Source 2 illustrate urban land use. From Source 2, we can see that the Knight's Hill and Rosendale allotments are clustered near a transportation corridor, which is the South London Railway Line. This corresponds to urban land use because it shows how allotments are clustered near a transportation corridor and it shows how they are being used.",
+            "rubric_code_matched": "Location of infrastructure (railways, roads)",
+            "rubric_codes_considered": "The rubric lists several acceptable explanations. The student identifies the South London Railway Line as a transportation corridor near the allotments, which matches 'The spatial patterns shown in Source 2 illustrate urban land use by showing the location of infrastructure (e.g., railways, roads).' The student could also be seen as describing mixed land use (allotments near transportation), but the infrastructure identification is the clearest match.",
+            "reasoning": "The task verb is 'explain.' The student explains that the spatial patterns in Source 2 show allotments clustered near the South London Railway Line, a transportation corridor, illustrating urban land use through the presence of infrastructure. This matches the rubric's acceptable response about showing the location of infrastructure like railways. While the explanation could be more detailed about why this illustrates urban land use specifically, the identification of the railway as urban infrastructure and the spatial relationship between allotments and the transportation corridor is sufficient.",
+            "precedent": "In 2025 Set 1 Q3, Sample 3A part B, College Board awarded the point for describing spatial patterns with specific geographic references. The student here similarly references specific features from the source (South London Railway Line, Knight's Hill and Rosendale allotments) to explain urban land use patterns.",
+            "college_board_justification": "College Board awards explain points when the student connects source evidence to the geographic concept. The student identifies the railway line as infrastructure and explains its spatial relationship to the allotments, illustrating urban land use. This meets the threshold for the infrastructure-based acceptable response.",
+            "remediation": null
+          }
+        ],
+        "total_score": 20,
+        "max_score": 21,
+        "overall_analysis": {
+          "strengths": "Pfiester Branson demonstrates strong performance across all three FRQs, earning 20 of 21 possible points. Key strengths include: (1) Excellent definitional knowledge in Q1 parts A and B, providing concise but accurate definitions of cultural relativism and ethnocentrism. (2) Strong use of specific examples throughout (Catalonia for devolution in 1F, Japan for aging populations in 2D, France for pronatalist policies in 2F, bid-rent theory application in 3D). (3) Effective source analysis skills, correctly interpreting graphs (Q2) and maps (Q3) and connecting observations to geographic concepts. (4) Strong causal reasoning in explain tasks, consistently providing clear mechanisms rather than just descriptions. (5) Thorough responses to degree-based questions (1G, though the tariff example was tangential, the core explanation was sufficient).",
+          "critical_gaps": "The only point lost was 3F, where the student provided a vague response about 'sustainability' rather than describing a specific challenge of feeding urban populations. This reflects a tendency toward abstraction when a concrete, specific answer was needed. The student should practice identifying specific geographic challenges (food deserts, supply chain disruptions, loss of farmland) rather than defaulting to general sustainability language.",
+          "performance_level": "This response falls squarely in the Sample A range (high performance, 6-7 per question). The student earned 7/7 on Q1, 7/7 on Q2, and 6/7 on Q3, for a total of 20/21. This is comparable to the strongest scored samples in the references (e.g., 2025 Set 1 Q3 Sample 3A scoring 7/7, 2025 Set 2 Q3 Sample 3A scoring 7/7). The single lost point was on a describe task where the response was too vague, a minor issue in an otherwise excellent performance.",
+          "skill_recommendations": [
+            "When answering 'describe' questions about challenges or problems, practice listing specific, concrete examples rather than abstract concepts. For feeding urban populations, memorize key challenges: food deserts, supply chain disruptions, loss of farmland to urban expansion, and weather-related disruptions.",
+            "For degree-based questions (like 1G), ensure the supporting example directly relates to cultural patterns rather than general information spread. The tariff example was about news/information rather than cultural patterns specifically\u2014a more targeted example (e.g., K-pop spreading globally through social media) would have been stronger.",
+            "Continue the strong practice of using specific geographic examples (Catalonia, Japan, France) to support explanations\u2014this is a hallmark of high-scoring AP Human Geography responses.",
+            "When discussing sustainability in agricultural/urban contexts, connect the concept to specific geographic mechanisms (e.g., food deserts, bid-rent displacement of farmland) rather than leaving it as an abstract principle."
+          ]
+        }
+      },
+      "raw_text": null,
+      "thinking": [],
+      "elapsed_seconds": 218.4,
+      "error": null
+    }
+  ]
+}

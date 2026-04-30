@@ -1,0 +1,32 @@
+/Users/austinway/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[aphg·R5] submitting grade_batch...
+[aphg·R5] batch_id=20260416-224111-6d9cc8
+[aphg·R5] status: Loading AP Human Geography rubric and reference samples...
+[aphg·R5] status: Selecting reference samples for batch (one selector pass)...
+[aphg·R5] status: Selected 5 reference samples.
+[aphg·R5] status: Extracting canonical rubric structure (one-time pass)...
+[aphg·R5] status: Rubric structure locked: 3 question(s), total max = 21 points.
+[aphg·R5] status: Spawning 5 parallel graders for 18 students.
+[aphg·R5] Klein Evan: 19/21
+[aphg·R5] Castillo Gus: 11/21
+[aphg·R5] Barba Sydney: 17/21
+[aphg·R5] Kuchinsky Jacob: 18/21
+[aphg·R5] Dudarev Boris: 14/21
+[aphg·R5] Laswell Adrienne: 18/21
+[aphg·R5] Lin Austin: 16/21
+[aphg·R5] Li Vera: 18/21
+[aphg·R5] Owenby Jessica: 19/21
+[aphg·R5] Pfiester Branson: 10/21
+[aphg·R5] Rigby Erika: 14/21
+[aphg·R5] Sanchez Luca: 7/21
+[aphg·R5] Romman Ali: 14/21
+[aphg·R5] Swanson Grady: None/None
+[aphg·R5] Shah Aheli: None/None
+[aphg·R5] Szpitalak Zayen: 13/21
+[aphg·R5] Walker Grey: 11/21
+[aphg·R5] Valles Benny: 10/21
+[aphg·R5] batch_done id=20260416-224111-6d9cc8 in 816s
+
+=== Round 5 batch ids ===
+  aphg: 20260416-224111-6d9cc8

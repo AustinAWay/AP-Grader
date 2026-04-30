@@ -1,0 +1,15 @@
+/Users/austinway/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[aphg·R6] submitting grade_batch...
+[aphg·R6] batch_id=20260416-225512-b563ba
+[aphg·R6] status: Loading AP Human Geography rubric and reference samples...
+[aphg·R6] status: Selecting reference samples for batch (one selector pass)...
+[aphg·R6] status: Selected 5 reference samples.
+[aphg·R6] status: Extracting canonical rubric structure (one-time pass)...
+[aphg·R6] status: Rubric structure locked: 3 question(s), total max = 21 points.
+[aphg·R6] status: Spawning 5 parallel graders for 18 students.
+[aphg·R6] Klein Evan: 18/21
+[aphg·R6] Castillo Gus: 11/21
+[aphg·R6] Barba Sydney: 15/21
+[aphg·R6] Kuchinsky Jacob: 17/21
+[aphg·R6] Dudarev Boris: 13/21

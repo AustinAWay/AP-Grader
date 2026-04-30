@@ -39,6 +39,17 @@ APUSH uses three distinct FRQ families. **Identify which family the uploaded rub
 
 ---
 
+COLLEGE BOARD ALIGNMENT REQUIREMENT:
+
+For every scoring decision, you must explicitly justify why your scoring aligns with how College Board would score this response. This goes beyond stating what the rubric says — you must demonstrate that your interpretation and application of the rubric matches the rigor, thresholds, and judgment patterns that College Board readers apply. For each part or row, explain:
+- What specific College Board scoring standard, pattern, or threshold supports your verdict
+- How the scored sample references demonstrate that College Board would reach the same conclusion
+- Why your scoring threshold (the line between earned and not earned, or between scoring bands) matches College Board's threshold as evidenced by the samples
+
+This justification must appear in the "college_board_justification" field for each scored part or row.
+
+---
+
 OUTPUT FORMAT:
 
 Return **one JSON object**. Do not include any text outside the JSON.
@@ -81,13 +92,14 @@ Return **one JSON object**. Do not include any text outside the JSON.
     "student_quote": "Exact student text relevant to this part (full sentences)",
     "reasoning": "Analytic reasoning: rubric demand vs. what the student wrote; why the point is or is not earned; address describe vs explain scope when those verbs appear.",
     "precedent": "Analogous situation from <scored_sample_references> (year, question, sample letter, part)—quote commentary briefly—or null if none exists.",
+    "college_board_justification": "Justify why your scoring for this part aligns with how College Board would score it. Reference specific College Board scoring patterns, thresholds, or behaviors from the scored sample references that support your verdict. Show that your bar for earning or not earning this point matches the bar College Board applies — cite concrete examples from the samples where College Board made a comparable call and explain why the same logic governs this response.",
     "remediation": "If score 0: what the student would need to write to earn the point, rubric-aligned; else null"
   }
 ]
 
 `max_score` for the whole response is usually **3** for standard three-part SAQs unless the rubric states otherwise.
 
-**4) DBQ schema (`rows`):** seven points total across these **row ids** (use **exactly** these `row_id` values so downstream code can parse):
+**4) DBQ schema (`rows`):** seven points total across these **row ids** (use **exactly** these `row_id` values so downstream code can parse). **Every row must include a `college_board_justification` field** — justify why your scoring aligns with College Board standards by citing scored sample patterns/thresholds that support your verdict:
 
 "rows": [
   {
@@ -98,6 +110,7 @@ Return **one JSON object**. Do not include any text outside the JSON.
     "student_quote": string or null,
     "reasoning": string,
     "precedent": string or null,
+    "college_board_justification": "Justify why your scoring for this row aligns with how College Board would score it. Reference specific scoring patterns, thresholds, or behaviors from the scored sample references that support your verdict.",
     "remediation": string or null
   },
   {
@@ -154,7 +167,7 @@ Return **one JSON object**. Do not include any text outside the JSON.
 
 `total_score` should be the **sum** of row scores (1+1+2+1+1+1 = **7**). If the uploaded DBQ rubric uses different row names, **still output these `row_id`s** and map the rubric’s language into the `label` and `reasoning` fields.
 
-**5) LEQ schema (`rows`):** six points total across these **row ids**:
+**5) LEQ schema (`rows`):** six points total across these **row ids**. **Every row must include a `college_board_justification` field** as described for DBQ rows above:
 
 "rows": [
   {
@@ -165,6 +178,7 @@ Return **one JSON object**. Do not include any text outside the JSON.
     "student_quote": string or null,
     "reasoning": string,
     "precedent": string or null,
+    "college_board_justification": "Justify why your scoring for this row aligns with how College Board would score it. Reference specific scoring patterns, thresholds, or behaviors from the scored sample references that support your verdict.",
     "remediation": string or null
   },
   {

@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AP FRQ Grader</title>
+    <title>AP FRQ Batch Grader</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <div class="container">
     <header>
-        <h1 id="headerTitle">AP FRQ Grader</h1>
-        <div class="subtitle" id="headerSubtitle">FRQ Response Grader</div>
+        <h1 id="headerTitle">AP FRQ Batch Grader</h1>
+        <div class="subtitle" id="headerSubtitle">Batch grading for entire classes</div>
     </header>
 
     <div class="subject-selector">
@@ -20,46 +20,66 @@
         </select>
     </div>
 
-    <div class="upload-zone" id="uploadZone">
-        <p>Drop files here or click to upload</p>
-        <div class="hint">PDF, DOCX, images, spreadsheets, or any text file</div>
-        <input type="file" id="fileInput" multiple>
-    </div>
+    <!-- Batch mode -->
+    <div id="batchMode" class="mode-pane">
+        <div class="batch-intro">
+            Upload the FRQ question(s), the official scoring guidelines, and a single PDF that contains
+            every student's responses. Each student is detected automatically and graded in parallel.
+            When two or more student names appear together, the lowest (last) name is treated as the
+            actual student; the names above are recorded as absent/no-response.
+        </div>
 
-    <div class="file-list" id="fileList"></div>
+        <div class="batch-uploads">
+            <div class="batch-upload-slot">
+                <div class="slot-label">FRQ Question(s)</div>
+                <div class="slot-hint">The exam questions (PDF). Optional but recommended.</div>
+                <div class="upload-zone small" id="qUploadZone">
+                    <p>Drop or click</p>
+                    <input type="file" id="qFileInput" accept=".pdf,.png,.jpg,.jpeg" multiple>
+                </div>
+                <div class="file-list" id="qFileList"></div>
+            </div>
+            <div class="batch-upload-slot">
+                <div class="slot-label">Scoring Guidelines / Rubric</div>
+                <div class="slot-hint">Official rubric (PDF). Required.</div>
+                <div class="upload-zone small" id="rUploadZone">
+                    <p>Drop or click</p>
+                    <input type="file" id="rFileInput" accept=".pdf,.png,.jpg,.jpeg" multiple>
+                </div>
+                <div class="file-list" id="rFileList"></div>
+            </div>
+            <div class="batch-upload-slot">
+                <div class="slot-label">Student Responses</div>
+                <div class="slot-hint">A single PDF containing every student. Required.</div>
+                <div class="upload-zone small" id="sUploadZone">
+                    <p>Drop or click</p>
+                    <input type="file" id="sFileInput" accept=".pdf,.txt" multiple>
+                </div>
+                <div class="file-list" id="sFileList"></div>
+            </div>
+        </div>
 
-    <div class="actions">
-        <button class="btn-grade" id="gradeBtn" disabled>Grade</button>
-    </div>
+        <div class="actions batch-actions">
+            <button class="btn-grade" id="batchGradeBtn" disabled>Grade All Students</button>
+            <button class="btn-save" id="loadBatchBtn" type="button">Load Saved Batch</button>
+            <select id="savedBatchSelect" style="display:none"></select>
+        </div>
 
-    <div class="loading" id="loading">
-        <span class="spinner"></span>
-        <span id="loadingText">Starting...</span>
-        <div class="status-log" id="statusLog"></div>
+        <div class="batch-progress" id="batchProgress"></div>
+        <div class="batch-results" id="batchResults"></div>
     </div>
 
     <div class="error-msg" id="errorMsg"></div>
-
-    <div class="results" id="results"></div>
 </div>
 
 <script>
-const fileInput = document.getElementById("fileInput");
-const uploadZone = document.getElementById("uploadZone");
-const fileList = document.getElementById("fileList");
-const gradeBtn = document.getElementById("gradeBtn");
-const loading = document.getElementById("loading");
-const loadingText = document.getElementById("loadingText");
 const errorMsg = document.getElementById("errorMsg");
-const resultsDiv = document.getElementById("results");
 const subjectSelect = document.getElementById("subjectSelect");
 const headerTitle = document.getElementById("headerTitle");
 const headerSubtitle = document.getElementById("headerSubtitle");
 
-let selectedFiles = [];
 let subjectsLoaded = false;
 
-// Load subjects from API
 fetch("/subjects")
     .then(r => r.json())
     .then(subjects => {
@@ -72,12 +92,13 @@ fetch("/subjects")
         });
         subjectsLoaded = true;
         updateHeader();
-        updateGradeBtn();
+        updateBatchBtn();
     })
     .catch(() => {
         subjectSelect.innerHTML = '<option value="aphg">AP Human Geography</option>';
         subjectsLoaded = true;
         updateHeader();
+        updateBatchBtn();
     });
 
 subjectSelect.addEventListener("change", updateHeader);
@@ -85,170 +106,16 @@ subjectSelect.addEventListener("change", updateHeader);
 function updateHeader() {
     const sel = subjectSelect.options[subjectSelect.selectedIndex];
     if (sel) {
-        headerTitle.textContent = sel.textContent;
-        headerSubtitle.textContent = "FRQ Response Grader";
-        document.title = sel.textContent + " — FRQ Grader";
+        headerTitle.textContent = sel.textContent + " — Batch Grader";
+        headerSubtitle.textContent = "Batch grading for entire classes";
+        document.title = sel.textContent + " — Batch Grader";
     }
-}
-
-uploadZone.addEventListener("dragover", e => {
-    e.preventDefault();
-    uploadZone.classList.add("dragover");
-});
-uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("dragover"));
-uploadZone.addEventListener("drop", e => {
-    e.preventDefault();
-    uploadZone.classList.remove("dragover");
-    addFiles(e.dataTransfer.files);
-});
-
-fileInput.addEventListener("change", () => {
-    addFiles(fileInput.files);
-    fileInput.value = "";
-});
-
-function addFiles(fileListObj) {
-    for (const f of fileListObj) {
-        if (!selectedFiles.some(s => s.name === f.name && s.size === f.size)) {
-            selectedFiles.push(f);
-        }
-    }
-    renderFileList();
-}
-
-function removeFile(idx) {
-    selectedFiles.splice(idx, 1);
-    renderFileList();
 }
 
 function formatSize(bytes) {
     if (bytes < 1024) return bytes + " B";
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
     return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-}
-
-function renderFileList() {
-    fileList.innerHTML = "";
-    selectedFiles.forEach((f, i) => {
-        const pill = document.createElement("div");
-        pill.className = "file-pill";
-        pill.innerHTML = `
-            <span>${f.name}</span>
-            <span class="size">${formatSize(f.size)}</span>
-            <button class="remove" onclick="removeFile(${i})">&times;</button>
-        `;
-        fileList.appendChild(pill);
-    });
-    updateGradeBtn();
-}
-
-function updateGradeBtn() {
-    gradeBtn.disabled = selectedFiles.length === 0 || !subjectsLoaded;
-}
-
-const statusLog = document.getElementById("statusLog");
-
-gradeBtn.addEventListener("click", async () => {
-    if (selectedFiles.length === 0) return;
-
-    gradeBtn.disabled = true;
-    loading.classList.add("visible");
-    loadingText.textContent = "Uploading files...";
-    statusLog.innerHTML = "";
-    errorMsg.classList.remove("visible");
-    resultsDiv.classList.remove("visible");
-    resultsDiv.innerHTML = "";
-
-    const formData = new FormData();
-    formData.append("subject", subjectSelect.value);
-    selectedFiles.forEach(f => formData.append("files", f));
-
-    try {
-        const resp = await fetch("/grade", { method: "POST", body: formData });
-
-        if (resp.headers.get("content-type")?.includes("text/event-stream")) {
-            const reader = resp.body.getReader();
-            const decoder = new TextDecoder();
-            let buffer = "";
-
-            while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                buffer += decoder.decode(value, { stream: true });
-
-                const lines = buffer.split("\n");
-                buffer = lines.pop();
-
-                let eventType = null;
-                for (const line of lines) {
-                    if (line.startsWith("event: ")) {
-                        eventType = line.slice(7).trim();
-                    } else if (line.startsWith("data: ") && eventType) {
-                        try {
-                            const data = JSON.parse(line.slice(6));
-                            handleSSE(eventType, data);
-                        } catch (e) {}
-                        eventType = null;
-                    }
-                }
-            }
-        } else {
-            const data = await resp.json();
-            if (!resp.ok || data.error) {
-                showError(data.error || "Unknown error");
-            } else {
-                handleResult(data);
-            }
-        }
-    } catch (e) {
-        showError("Connection error: " + e.message);
-    } finally {
-        loading.classList.remove("visible");
-        updateGradeBtn();
-    }
-});
-
-function handleSSE(eventType, data) {
-    if (eventType === "status") {
-        loadingText.textContent = data.message || "Working...";
-        addStatusEntry(data.message);
-
-        if (data.references) {
-            const refNames = data.references.map(r => {
-                const p = r.replace('.md','').split('_');
-                return p.map(s => s.replace('set','Set ').replace('q','Q').replace('saq','SAQ').replace('dbq','DBQ').replace('leq','LEQ')).join(' ');
-            });
-            addStatusEntry("References: " + refNames.join(", "), "ref");
-        }
-    } else if (eventType === "result") {
-        handleResult(data);
-    } else if (eventType === "error") {
-        loading.classList.remove("visible");
-        showError(data.message || "An error occurred");
-    }
-}
-
-function addStatusEntry(msg, cls) {
-    const el = document.createElement("div");
-    el.className = "status-entry" + (cls ? " " + cls : "");
-    el.textContent = msg;
-    statusLog.appendChild(el);
-    statusLog.scrollTop = statusLog.scrollHeight;
-}
-
-function handleResult(data) {
-    loading.classList.remove("visible");
-    if (data.context_sufficient === false) {
-        renderMissingContext(data.missing_context || "Additional documents are needed.");
-    } else if (data.essays && data.essays.length) {
-        renderMultiEssay(data);
-    } else if (data.parts || data.rows) {
-        renderResults(data);
-    } else if (data.raw_text) {
-        renderRawText(data.raw_text);
-    } else {
-        renderRawText(JSON.stringify(data, null, 2));
-    }
 }
 
 function showError(msg) {
@@ -260,86 +127,6 @@ function esc(str) {
     const d = document.createElement("div");
     d.textContent = str || "";
     return d.innerHTML;
-}
-
-function renderMissingContext(msg) {
-    resultsDiv.innerHTML = `<div class="missing-context">${esc(msg)}</div>`;
-    resultsDiv.classList.add("visible");
-}
-
-function renderRawText(text) {
-    resultsDiv.innerHTML = `<div class="missing-context" style="text-align:left;white-space:pre-wrap;">${esc(text)}</div>`;
-    resultsDiv.classList.add("visible");
-}
-
-function renderPipeline(pipeline) {
-    if (!pipeline || !pipeline.length) return "";
-
-    let html = `<div class="pipeline-section">
-        <h3>Grading Pipeline</h3>
-        <p class="pipeline-intro">This assessment was produced through a multi-pass pipeline. All reasoning is disclosed below.</p>`;
-
-    pipeline.forEach(pass_info => {
-        const passNum = pass_info.pass;
-        const label = pass_info.label || `Pass ${passNum}`;
-        const desc = pass_info.description || "";
-        const elapsed = pass_info.elapsed_seconds ? ` (${pass_info.elapsed_seconds}s)` : "";
-
-        let statusClass = "";
-        if (pass_info.verdict) statusClass = "pass-ok";
-        else if (pass_info.correction_guidance) statusClass = "pass-correction";
-
-        html += `<div class="pipeline-pass ${statusClass}">
-            <div class="pass-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
-                <span class="pass-label">Pass ${passNum}: ${esc(label)}</span>
-                <span class="pass-meta">${esc(desc)}${elapsed}</span>
-            </div>
-            <div class="pass-body">`;
-
-        if (pass_info.references_used && pass_info.references_used.length) {
-            html += `<div class="references-section">
-                <div class="thinking-label">Scored Sample References Used</div>
-                <ul class="ref-list">`;
-            pass_info.references_used.forEach(ref => {
-                const parts = ref.replace('.md','').split('_');
-                const display = parts.map(s => s.replace('set','Set ').replace('q','Q')).join(' ');
-                html += `<li>${display}</li>`;
-            });
-            html += `</ul></div>`;
-        }
-
-        if (pass_info.thinking && pass_info.thinking.length) {
-            html += `<div class="thinking-section">
-                <div class="thinking-label">Thinking</div>`;
-            pass_info.thinking.forEach((t, i) => {
-                html += `<div class="thinking-block">${esc(t)}</div>`;
-            });
-            html += `</div>`;
-        }
-
-        if (pass_info.review_output) {
-            html += `<div class="review-section">
-                <div class="thinking-label">Review Output</div>
-                <div class="thinking-block">${esc(pass_info.review_output)}</div>
-            </div>`;
-        }
-
-        if (pass_info.verdict) {
-            html += `<div class="pass-verdict">${esc(pass_info.verdict)}</div>`;
-        }
-
-        if (pass_info.correction_guidance) {
-            html += `<div class="correction-section">
-                <div class="thinking-label">Correction Guidance Sent to Re-grader</div>
-                <div class="thinking-block">${esc(pass_info.correction_guidance)}</div>
-            </div>`;
-        }
-
-        html += `</div></div>`;
-    });
-
-    html += `</div>`;
-    return html;
 }
 
 function scoreBadgeClass(score, maxScore) {
@@ -418,133 +205,333 @@ function renderPartCard(item, isRow) {
     `;
 }
 
-function renderMultiEssay(data) {
-    let html = "";
+// =====================================================================
+// Batch grading
+// =====================================================================
+const batchSlots = {
+    question:   { files: [], inputId: "qFileInput", zoneId: "qUploadZone", listId: "qFileList" },
+    rubric:     { files: [], inputId: "rFileInput", zoneId: "rUploadZone", listId: "rFileList" },
+    responses:  { files: [], inputId: "sFileInput", zoneId: "sUploadZone", listId: "sFileList" },
+};
 
-    const total = data.total_score ?? 0;
-    const max = data.max_score ?? (data.essays.length * 6);
-    const pct = max > 0 ? (total / max * 100) : 0;
+function wireBatchSlot(slotName) {
+    const slot = batchSlots[slotName];
+    const input = document.getElementById(slot.inputId);
+    const zone = document.getElementById(slot.zoneId);
+    const list = document.getElementById(slot.listId);
 
-    html += `
-        <div class="score-banner">
-            <div class="score-value">${total} / ${max}</div>
-            <div class="score-bar-wrap">
-                <div class="score-bar-fill" style="width:${pct}%"></div>
-            </div>
-        </div>
-        <div class="topic-summary">${data.essays.length} essays graded individually</div>
-    `;
+    function render() {
+        list.innerHTML = "";
+        slot.files.forEach((f, i) => {
+            const pill = document.createElement("div");
+            pill.className = "file-pill";
+            pill.innerHTML = `<span>${esc(f.name)}</span><span class="size">${formatSize(f.size)}</span>`;
+            const btn = document.createElement("button");
+            btn.className = "remove";
+            btn.innerHTML = "&times;";
+            btn.addEventListener("click", () => { slot.files.splice(i, 1); render(); updateBatchBtn(); });
+            pill.appendChild(btn);
+            list.appendChild(pill);
+        });
+    }
 
-    data.essays.forEach((essay, idx) => {
-        const eTotal = essay.total_score ?? 0;
-        const eMax = essay.max_score ?? 6;
-        const ePct = eMax > 0 ? (eTotal / eMax * 100) : 0;
-        const label = essay.essay_label || `Essay ${idx + 1}`;
-
-        html += `<div class="essay-section">`;
-        html += `<div class="essay-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
-            <span class="essay-label">${esc(label)}</span>
-            <span class="essay-score">${eTotal} / ${eMax}</span>
-        </div>`;
-        html += `<div class="essay-body">`;
-
-        const topic = essay.question_metadata?.topic_summary;
-        if (topic) {
-            html += `<div class="topic-summary">${esc(topic)}</div>`;
+    input.addEventListener("change", () => {
+        for (const f of input.files) {
+            if (!slot.files.some(s => s.name === f.name && s.size === f.size)) slot.files.push(f);
         }
-
-        if (essay.rows && essay.rows.length) {
-            essay.rows.forEach(row => {
-                html += renderPartCard(row, true);
-            });
-        }
-
-        const oa = essay.overall_analysis;
-        if (oa) {
-            html += `<div class="overall-analysis"><h3>Overall Analysis</h3>`;
-            if (oa.strengths) html += `<div class="analysis-section"><h4>Strengths</h4><p>${esc(oa.strengths)}</p></div>`;
-            if (oa.critical_gaps) html += `<div class="analysis-section"><h4>Critical Gaps</h4><p>${esc(oa.critical_gaps)}</p></div>`;
-            if (oa.performance_level) html += `<div class="analysis-section"><h4>Performance Context</h4><p>${esc(oa.performance_level)}</p></div>`;
-            if (oa.skill_recommendations) html += `<div class="analysis-section"><h4>Recommendations</h4><p>${esc(oa.skill_recommendations)}</p></div>`;
-            html += `</div>`;
-        }
-
-        html += `</div></div>`;
+        input.value = "";
+        render();
+        updateBatchBtn();
     });
 
-    if (data._pipeline) {
-        html += renderPipeline(data._pipeline);
-    }
+    zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("dragover"); });
+    zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+    zone.addEventListener("drop", e => {
+        e.preventDefault();
+        zone.classList.remove("dragover");
+        for (const f of e.dataTransfer.files) {
+            if (!slot.files.some(s => s.name === f.name && s.size === f.size)) slot.files.push(f);
+        }
+        render();
+        updateBatchBtn();
+    });
+}
+wireBatchSlot("question");
+wireBatchSlot("rubric");
+wireBatchSlot("responses");
 
-    resultsDiv.innerHTML = html;
-    resultsDiv.classList.add("visible");
+const batchGradeBtn = document.getElementById("batchGradeBtn");
+function updateBatchBtn() {
+    batchGradeBtn.disabled =
+        !subjectsLoaded ||
+        batchSlots.responses.files.length === 0 ||
+        batchSlots.rubric.files.length === 0;
 }
 
-function renderResults(data) {
-    const total = data.total_score ?? 0;
-    const max = data.max_score ?? 7;
-    const pct = max > 0 ? (total / max * 100) : 0;
+let lastBatchPayload = null;
 
-    let html = "";
+batchGradeBtn.addEventListener("click", async () => {
+    const formData = new FormData();
+    formData.append("subject", subjectSelect.value);
+    batchSlots.question.files.forEach(f => formData.append("question_files", f));
+    batchSlots.rubric.files.forEach(f => formData.append("rubric_files", f));
+    batchSlots.responses.files.forEach(f => formData.append("responses_files", f));
 
-    html += `
-        <div class="score-banner">
-            <div class="score-value">${total} / ${max}</div>
-            <div class="score-bar-wrap">
-                <div class="score-bar-fill" style="width:${pct}%"></div>
-            </div>
+    batchGradeBtn.disabled = true;
+    document.getElementById("batchResults").innerHTML = "";
+    document.getElementById("batchProgress").innerHTML = `<div class="batch-status">Uploading and parsing responses...</div>`;
+    errorMsg.classList.remove("visible");
+
+    let studentsList = [];
+    let studentResults = {};
+    let batchInfo = null;
+
+    try {
+        const resp = await fetch("/grade_batch", { method: "POST", body: formData });
+        if (!resp.headers.get("content-type")?.includes("text/event-stream")) {
+            const data = await resp.json();
+            showError(data.error || "Unexpected response");
+            batchGradeBtn.disabled = false;
+            return;
+        }
+
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n");
+            buffer = lines.pop();
+
+            let eventType = null;
+            for (const line of lines) {
+                if (line.startsWith("event: ")) eventType = line.slice(7).trim();
+                else if (line.startsWith("data: ") && eventType) {
+                    let data;
+                    try { data = JSON.parse(line.slice(6)); } catch (e) { continue; }
+                    handleBatchEvent(eventType, data);
+                    eventType = null;
+                }
+            }
+        }
+    } catch (e) {
+        showError("Connection error: " + e.message);
+    } finally {
+        batchGradeBtn.disabled = false;
+        updateBatchBtn();
+    }
+
+    function handleBatchEvent(eventType, data) {
+        if (eventType === "batch_init") {
+            batchInfo = data;
+            studentsList = data.students;
+            studentResults = {};
+            renderBatchProgress();
+        } else if (eventType === "status") {
+            const note = document.createElement("div");
+            note.className = "batch-status";
+            note.textContent = data.message || "";
+            document.getElementById("batchProgress").prepend(note);
+        } else if (eventType === "student_start") {
+            updateStudentRow(data.name, "in_progress", "Grading…");
+        } else if (eventType === "student_done") {
+            studentResults[data.name] = data;
+            const score = data.grading?.total_score;
+            const max = data.grading?.max_score;
+            const summary = data.error
+                ? `Error: ${data.error}`
+                : (score != null ? `${score} / ${max}` : "Done");
+            updateStudentRow(data.name, data.error ? "error" : "done", summary, data);
+        } else if (eventType === "batch_done") {
+            const banner = document.createElement("div");
+            banner.className = "batch-status batch-status-success";
+            banner.textContent = `All ${data.total_students} students graded. Saved to ${data.saved_to}.` +
+                (data.total_errors ? ` (${data.total_errors} errors)` : "");
+            document.getElementById("batchProgress").prepend(banner);
+            lastBatchPayload = { batch_id: data.batch_id, students: studentsList.map(s => studentResults[s.name]).filter(Boolean) };
+            renderBatchResults(lastBatchPayload);
+        } else if (eventType === "error") {
+            showError(data.message || "Batch error");
+        }
+    }
+
+    function renderBatchProgress() {
+        const container = document.getElementById("batchProgress");
+        container.innerHTML = "";
+        const intro = document.createElement("div");
+        intro.className = "batch-status";
+        intro.textContent = `Detected ${studentsList.length} students. Running ${batchInfo.concurrency} graders in parallel…`;
+        container.appendChild(intro);
+
+        const grid = document.createElement("div");
+        grid.className = "student-grid";
+        grid.id = "studentGrid";
+        studentsList.forEach(s => {
+            const row = document.createElement("div");
+            row.className = "student-row pending";
+            row.dataset.name = s.name;
+            row.innerHTML = `
+                <div class="student-name">${esc(s.name)}</div>
+                <div class="student-status">Queued</div>
+                <div class="student-score">—</div>
+            `;
+            if (s.absent_or_skipped_names?.length) {
+                row.querySelector(".student-name").innerHTML +=
+                    ` <span class="absent-tag">absent: ${esc(s.absent_or_skipped_names.join(", "))}</span>`;
+            }
+            grid.appendChild(row);
+        });
+        container.appendChild(grid);
+    }
+
+    function updateStudentRow(name, state, statusText, data) {
+        const grid = document.getElementById("studentGrid");
+        if (!grid) return;
+        const row = grid.querySelector(`.student-row[data-name="${CSS.escape(name)}"]`);
+        if (!row) return;
+        row.classList.remove("pending", "in_progress", "done", "error");
+        row.classList.add(state);
+        row.querySelector(".student-status").textContent = statusText;
+        if (data) {
+            const score = data.grading?.total_score;
+            const max = data.grading?.max_score;
+            const elapsed = data.elapsed_seconds ? ` · ${data.elapsed_seconds}s` : "";
+            row.querySelector(".student-score").textContent =
+                (score != null ? `${score}/${max}` : "—") + elapsed;
+            row.style.cursor = "pointer";
+            row.addEventListener("click", () => {
+                document.getElementById(`student-detail-${cssId(name)}`)
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        }
+    }
+});
+
+function cssId(s) { return s.replace(/[^a-zA-Z0-9]/g, "_"); }
+
+function renderBatchResults(payload) {
+    const container = document.getElementById("batchResults");
+    container.innerHTML = "";
+
+    const header = document.createElement("div");
+    header.className = "batch-results-header";
+
+    const totals = payload.students.reduce((acc, s) => {
+        if (s.grading?.total_score != null) {
+            acc.score += s.grading.total_score;
+            acc.max += s.grading.max_score || 0;
+            acc.graded += 1;
+        }
+        return acc;
+    }, { score: 0, max: 0, graded: 0 });
+
+    header.innerHTML = `
+        <div>
+            <h2 style="margin:0;font-size:18px">Batch Results</h2>
+            <div class="topic-summary">${totals.graded} of ${payload.students.length} graded · class total ${totals.score} / ${totals.max}</div>
+        </div>
+        <div>
+            <button class="btn-save" id="saveBatchBtn">Download JSON</button>
         </div>
     `;
+    container.appendChild(header);
 
-    const perf = data.overall_analysis?.performance_level;
-    if (perf) {
-        html += `<div class="performance-tag">${esc(perf)}</div>`;
-    }
+    payload.students.forEach(s => {
+        if (!s) return;
+        const card = document.createElement("div");
+        card.className = "student-detail";
+        card.id = `student-detail-${cssId(s.name)}`;
 
-    const topic = data.question_metadata?.topic_summary;
-    if (topic) {
-        html += `<div class="topic-summary">${esc(topic)}</div>`;
-    }
+        const score = s.grading?.total_score;
+        const max = s.grading?.max_score;
+        const pct = (score != null && max) ? (score / max * 100) : 0;
 
-    // Render parts (checklist-based: APHG, Gov Q1-Q3, History SAQ, Art History Q3-Q6)
-    if (data.parts && data.parts.length) {
-        data.parts.forEach(part => {
-            html += renderPartCard(part, false);
-        });
-    }
+        card.innerHTML = `
+            <div class="student-detail-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+                <div class="student-detail-name">${esc(s.name)}</div>
+                <div class="student-detail-score">${score != null ? `${score} / ${max}` : (s.error ? "ERROR" : "—")}</div>
+            </div>
+            <div class="student-detail-body collapsed"></div>
+        `;
 
-    // Render rows (analytical rubric: English, Gov Q4, History DBQ/LEQ, Art History Q1-Q2)
-    if (data.rows && data.rows.length) {
-        data.rows.forEach(row => {
-            html += renderPartCard(row, true);
-        });
-    }
+        const body = card.querySelector(".student-detail-body");
+        if (s.error) {
+            body.innerHTML = `<div class="error-msg visible">${esc(s.error)}</div>`;
+        } else if (s.grading) {
+            const banner = document.createElement("div");
+            banner.className = "score-banner";
+            banner.innerHTML = `
+                <div class="score-value">${score} / ${max}</div>
+                <div class="score-bar-wrap"><div class="score-bar-fill" style="width:${pct}%"></div></div>
+            `;
+            body.appendChild(banner);
 
-    const oa = data.overall_analysis;
-    if (oa) {
-        html += `<div class="overall-analysis"><h3>Overall Analysis</h3>`;
-        if (oa.strengths) {
-            html += `<div class="analysis-section"><h4>Strengths</h4><p>${esc(oa.strengths)}</p></div>`;
+            const partsHtml = (s.grading.parts || []).map(p => renderPartCard(p, false)).join("");
+            const rowsHtml = (s.grading.rows || []).map(r => renderPartCard(r, true)).join("");
+            body.insertAdjacentHTML("beforeend", partsHtml + rowsHtml);
+
+            const oa = s.grading.overall_analysis;
+            if (oa) {
+                let html = `<div class="overall-analysis"><h3>Overall Analysis</h3>`;
+                if (oa.strengths) html += `<div class="analysis-section"><h4>Strengths</h4><p>${esc(oa.strengths)}</p></div>`;
+                if (oa.critical_gaps) html += `<div class="analysis-section"><h4>Critical Gaps</h4><p>${esc(oa.critical_gaps)}</p></div>`;
+                if (oa.performance_level) html += `<div class="analysis-section"><h4>Performance Level</h4><p>${esc(oa.performance_level)}</p></div>`;
+                if (oa.skill_recommendations) html += `<div class="analysis-section"><h4>Recommendations</h4><p>${esc(oa.skill_recommendations)}</p></div>`;
+                html += `</div>`;
+                body.insertAdjacentHTML("beforeend", html);
+            }
+        } else if (s.raw_text) {
+            body.innerHTML = `<pre class="thinking-block">${esc(s.raw_text)}</pre>`;
         }
-        if (oa.critical_gaps) {
-            html += `<div class="analysis-section"><h4>Critical Gaps</h4><p>${esc(oa.critical_gaps)}</p></div>`;
-        }
-        if (oa.performance_level) {
-            html += `<div class="analysis-section"><h4>Performance Context</h4><p>${esc(oa.performance_level)}</p></div>`;
-        }
-        if (oa.skill_recommendations) {
-            html += `<div class="analysis-section"><h4>Recommendations</h4><p>${esc(oa.skill_recommendations)}</p></div>`;
-        }
-        html += `</div>`;
-    }
 
-    if (data._pipeline) {
-        html += renderPipeline(data._pipeline);
-    }
+        container.appendChild(card);
+    });
 
-    resultsDiv.innerHTML = html;
-    resultsDiv.classList.add("visible");
+    document.getElementById("saveBatchBtn")?.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `batch_${payload.batch_id || Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+    });
 }
+
+async function refreshSavedBatches() {
+    const sel = document.getElementById("savedBatchSelect");
+    try {
+        const r = await fetch("/batch_results");
+        const items = await r.json();
+        sel.innerHTML = '<option value="">— Saved batches —</option>';
+        items.forEach(it => {
+            const opt = document.createElement("option");
+            opt.value = it.filename;
+            opt.textContent = `${it.created_at || it.batch_id} · ${it.subject_name} · ${it.total_students} students`;
+            sel.appendChild(opt);
+        });
+    } catch (e) { /* ignore */ }
+}
+
+document.getElementById("loadBatchBtn").addEventListener("click", async () => {
+    const sel = document.getElementById("savedBatchSelect");
+    if (sel.style.display === "none") {
+        await refreshSavedBatches();
+        sel.style.display = "";
+        return;
+    }
+    if (!sel.value) return;
+    const r = await fetch(`/batch_results/${encodeURIComponent(sel.value)}`);
+    const data = await r.json();
+    lastBatchPayload = data;
+    document.getElementById("batchProgress").innerHTML =
+        `<div class="batch-status">Loaded ${data.students?.length || 0} students from ${sel.value}</div>`;
+    renderBatchResults(data);
+});
+
+refreshSavedBatches();
 </script>
 </body>
 </html>

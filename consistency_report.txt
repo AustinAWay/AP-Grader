@@ -1,0 +1,53 @@
+
+### APHG
+Student                            R1     R2     R3     R4     R5    final  status
+----------------------------------------------------------------------------------
+Barba Sydney                       14     13     16     18     17       15  FLOOR_4
+Castillo Gus                       11     10     12     11     11       11  EXACT_3
+Dudarev Boris                      14     14     14     12     14       14  EXACT_3
+Klein Evan                         19     19     19     19     19       19  EXACT_3
+Kuchinsky Jacob                    18     18     18     18     18       18  EXACT_3
+Laswell Adrienne                   18     18     18     18     18       18  EXACT_3
+Li Vera                            19     18     18     18     18       18  FLOOR_4
+Lin Austin                         15     16     17     16     16       16  EXACT_3
+Owenby Jessica                     19     19     19     20     19       19  EXACT_3
+Pfiester Branson                   10     10     10     10     10       10  EXACT_3
+Rigby Erika                        16      —      —      —     14       15  EXACT_2
+Romman Ali                         12     15     14     14     14       13  FLOOR_4
+Sanchez Luca                        7      7      7      7      7        7  EXACT_3
+Shah Aheli                          —     13     13     13      —       13  EXACT_3
+Swanson Grady                      18     17     18     18      —       17  FLOOR_4
+Szpitalak Zayen                    11     12      —     11     13       11  FLOOR_4
+Valles Benny                       10     10     10     10     10       10  EXACT_3
+Walker Grey                         —     12     10     11     11       11  EXACT_3
+
+
+### APUSH
+Student                            R1     R2     R3     R4     R5    final  status
+----------------------------------------------------------------------------------
+Grams Maddy                        20     20     20     20      —       20  EXACT_3
+Gremont Ella                       20     20     19     20      —       19  FLOOR_4
+Kakarlapudi Ananya                 22     22     22     22      —       22  EXACT_3
+Margain Paty                       18     19     19     19      —       18  FLOOR_4
+Parelly Geetesh                    19     19     19     19      —       19  EXACT_3
+Vudumu Sloka                       18     18     18     18      —       18  EXACT_3
+Walker Caleb                       18     19     18     18      —       18  FLOOR_4
+Way Austin                         18     18     18     17      —       18  EXACT_3
+Way Sara Beth                      15     15     14     14      —       14  FLOOR_4
+
+
+### APWH
+Student                            R1     R2     R3     R4     R5    final  status
+----------------------------------------------------------------------------------
+Cai Michael                        15     15     15     14      —       15  EXACT_3
+Cole Stella                        17     16     17     17      —       16  FLOOR_4
+Cotner Emma                        16     16     17     17      —       16  FLOOR_4
+Dietz Ella                         19     18     19     16      —       18  EXACT_4
+Grams Stella                       19     19     19     19      —       19  EXACT_3
+Lenhardt Liamek                    19     20     19     18      —       19  EXACT_4
+Lingham Kavin                      12     12     12     12      —       12  EXACT_3
+Price Jackson                      15     15     15     15      —       15  EXACT_3
+Tarawneh Saeed                     16     15     17     15      —       16  EXACT_3
+
+
+All students have a finalized score.

@@ -39,6 +39,17 @@ STRUCTURAL FACTS ABOUT AP U.S. GOVERNMENT AND POLITICS FRQ SCORING:
 
 ---
 
+COLLEGE BOARD ALIGNMENT REQUIREMENT:
+
+For every scoring decision, you must explicitly justify why your scoring aligns with how College Board would score this response. This goes beyond stating what the rubric says — you must demonstrate that your interpretation and application of the rubric matches the rigor, thresholds, and judgment patterns that College Board readers apply. For each part or row, explain:
+- What specific College Board scoring standard, pattern, or threshold supports your verdict
+- How the scored sample references demonstrate that College Board would reach the same conclusion
+- Why your scoring threshold (the line between earned and not earned, or between scoring bands) matches College Board's threshold as evidenced by the samples
+
+This justification must appear in the "college_board_justification" field for each scored part or row.
+
+---
+
 OUTPUT FORMAT:
 
 Return **one JSON object**. Do not include any text outside the JSON.
@@ -87,6 +98,7 @@ Return **one JSON object**. Do not include any text outside the JSON.
     "rubric_codes_considered": "Codes/descriptors evaluated and why each did or did not match.",
     "reasoning": "Deep analytic reasoning: rubric demand vs. what the student wrote; for Q2, address use/lack of specific data when required; for Q3, address comparison, principle, facts, and implications as the rubric specifies.",
     "precedent": "Analogous scoring situation from <scored_sample_references> (year, question, sample letter, part)—quote commentary briefly—or null only if none exists.",
+    "college_board_justification": "Justify why your scoring for this part aligns with how College Board would score it. Reference specific College Board scoring patterns, thresholds, or behaviors from the scored sample references that support your verdict. Show that your bar for earning or not earning this point matches the bar College Board applies — cite concrete examples from the samples where College Board made a comparable call and explain why the same logic governs this response.",
     "remediation": "If the point is not earned: what the student would need to write, rubric-aligned ('would have earned the point if…'). Null when earned."
   }
 ]
@@ -109,6 +121,7 @@ When `context_sufficient` is false, populate `missing_context`, set the unused a
     "rubric_requirement": "What this row demands—especially specificity rules for documents/evidence and what counts as addressing an alternative perspective.",
     "reasoning": "Why this row’s points are or are not earned; trace evidence to the student’s wording.",
     "precedent": string or null,
+    "college_board_justification": "Justify why your scoring for this row aligns with how College Board would score it. Reference specific scoring patterns, thresholds, or behaviors from the scored sample references that support your verdict.",
     "remediation": string or null
   }
 ]
